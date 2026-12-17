@@ -1,0 +1,6 @@
+{
+  "name": "Family Memory Space | Warstreet",
+  "description": "Our memories, our story. A family memory space by Warstreet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

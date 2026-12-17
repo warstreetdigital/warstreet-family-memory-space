@@ -1,0 +1,4140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#252321">
+<title>Warstreet Memory</title>
+<meta name="description" content="A private digital archive by Warstreet.">
+<meta property="og:title" content="Warstreet Memory">
+<meta property="og:description" content="A private digital archive by Warstreet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#252321;
+  --panel:#2e2a26;
+  --panel2:#39342e;
+  --ink:#f5f0e8;
+  --muted:#c8bfb2;
+  --accent:#c9b58d;
+  --line:rgba(201,181,141,.16);
+  --line-strong:rgba(201,181,141,.42);
+  --glow:rgba(201,181,141,.09);
+  --error:#d99b8c;
+  --ok:#a6c49f;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Manrope',-apple-system,BlinkMacSystemFont,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;padding:0;background-color:var(--bg);
+  background-image:
+    radial-gradient(ellipse 92% 460px at 50% -90px, rgba(201,181,141,.085), transparent 72%),
+    radial-gradient(ellipse 72% 320px at 50% 105%, rgba(201,181,141,.045), transparent 74%);
+  background-attachment:fixed;
+  color:var(--ink);font-family:var(--sans);font-weight:400;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+
+.app{width:min(100%,800px);margin:auto;min-height:100vh;padding:24px 18px 96px;display:flex;flex-direction:column}
+.main-content{flex:1}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;margin-bottom:34px}
+.brand{font-size:11px;font-weight:600;letter-spacing:2.6px;color:var(--accent);text-align:center;flex:1;text-transform:uppercase;opacity:.92}
+
+.iconbtn,.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:10px 18px;font-size:14px;font-weight:500;line-height:1.2;transition:background-color .22s ease,border-color .22s ease,transform .2s ease,box-shadow .22s ease,opacity .2s ease}
+.iconbtn{width:40px;height:40px;padding:0;border-radius:999px;font-size:19px;display:inline-flex;align-items:center;justify-content:center}
+.iconbtn:hover,.mutedbtn:hover{background:var(--panel2);border-color:var(--line-strong)}
+.primary{background:var(--accent);color:#252321;border:0;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.primary:hover{opacity:.93;transform:translateY(-1px)}
+.primary:disabled,.btn:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.mutedbtn{background:var(--panel2);color:var(--ink);border:1px solid rgba(201,181,141,.22)}
+.dangerbtn{background:transparent;color:var(--error);border:1px solid rgba(217,155,140,.38)}
+.dangerbtn:hover{background:rgba(217,155,140,.12)}
+.btn.small{padding:7px 13px;font-size:12.5px}
+
+/* Scroll reveal & living motion */
+.reveal-item{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.reveal-item.is-visible{opacity:1;transform:none}
+
+/* Editorial typography & hero stage */
+.serif{font-family:var(--serif)}
+.hero{text-align:center}
+.family{font-family:var(--serif);font-size:clamp(36px,8vw,56px);font-weight:600;line-height:1.05;margin:4px 0 12px;letter-spacing:-0.015em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.tagline{color:var(--muted);font-weight:400;line-height:1.65;margin:0 auto 30px;max-width:54ch;font-size:15.5px}
+.heroimage{width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:0 20px 48px rgba(0,0,0,.38);display:block;margin:0 auto;transition:transform .5s ease,box-shadow .4s ease}
+.heroimage-fallback{
+  width:100%;min-height:clamp(210px,46vw,340px);border-radius:14px;
+  background:radial-gradient(circle at 50% 32%, rgba(201,181,141,.1), transparent 64%),linear-gradient(155deg,#312d28 0%,#24211e 100%);
+  border:1px solid var(--line);
+  box-shadow:0 20px 46px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.04);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:30px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6
+}
+.heroimage-fallback strong{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--ink);letter-spacing:.3px}
+.feature-title{font-family:var(--serif);font-size:clamp(28px,6.2vw,38px);font-weight:600;line-height:1.15;letter-spacing:-0.01em;margin:30px 0 10px}
+.feature-copy{color:var(--muted);font-weight:400;line-height:1.65;margin:0 auto 36px;max-width:56ch;font-size:15px}
+
+.section-block{margin-top:46px;padding-top:30px;position:relative}
+.section-block::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent 0%,rgba(201,181,141,.38) 50%,transparent 100%);
+}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 20px}
+.section-head h2{font-family:var(--serif);font-size:27px;font-weight:600;letter-spacing:-0.01em;margin:0}
+.section-submeta{font-size:11.5px;color:var(--accent);letter-spacing:1.4px;text-transform:uppercase;opacity:.88}
+.section-kicker{font-size:11px;font-weight:600;letter-spacing:2.2px;color:var(--accent);text-transform:uppercase;margin:0 0 18px}
+
+/* Four primary collections (luminous 2x2 gallery cards) */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tile{
+  min-width:0;cursor:pointer;display:flex;flex-direction:column;
+  background:linear-gradient(168deg, rgba(50,46,41,.94) 0%, rgba(38,35,31,.98) 100%);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:0 12px 28px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.04);
+  transition:transform .34s cubic-bezier(.22,1,.36,1),border-color .3s ease,box-shadow .34s ease;
+}
+.tile:hover{
+  transform:translateY(-4px);
+  border-color:var(--line-strong);
+  box-shadow:0 20px 42px rgba(0,0,0,.38),0 0 28px rgba(201,181,141,.08);
+}
+.tile:active{transform:translateY(-1px) scale(.99)}
+.cover-wrap{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#211e1b}
+.cover{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+.tile:hover .cover{transform:scale(1.05)}
+.cover-fallback{
+  width:100%;height:100%;
+  background:radial-gradient(circle at 50% 35%,rgba(201,181,141,.11),transparent 66%),linear-gradient(158deg,#34302a 0%,#24211d 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;text-align:center;color:var(--ink);
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+.tile:hover .cover-fallback{transform:scale(1.03)}
+.cover-fallback-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);opacity:.9}
+.cover-fallback-title{font-family:var(--serif);font-size:20px;font-weight:500;color:var(--ink);line-height:1.2}
+.tile-body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
+.tile-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.tile h3{font-family:var(--serif);font-size:clamp(18px,4.5vw,21px);font-weight:600;line-height:1.2;margin:0;min-width:0}
+.tile-count{font-size:11.5px;font-weight:600;letter-spacing:1.1px;color:var(--accent);font-variant-numeric:tabular-nums;flex-shrink:0;opacity:.92}
+.tile p{color:var(--muted);font-weight:400;margin:2px 0 0;line-height:1.48;font-size:13.5px}
+
+/* Moments & Collection Gallery (object-fit: cover + natural proportion preservation + captions) */
+.viewhead{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin:0 0 18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.back-nav{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;font-size:13px;font-weight:500;transition:background-color .22s ease,border-color .22s ease,transform .2s ease}
+.back-nav:hover{background:var(--panel2);border-color:var(--line-strong);transform:translateX(-2px)}
+.viewhead h1{font-family:var(--serif);font-size:clamp(30px,6vw,42px);font-weight:600;line-height:1.12;margin:0}
+.description{color:var(--muted);font-weight:400;line-height:1.65;margin:0 0 26px;max-width:58ch;font-size:15px}
+.gallery{column-count:2;column-gap:14px}
+.media-card{
+  position:relative;break-inside:avoid;margin-bottom:14px;border-radius:12px;overflow:hidden;
+  background:linear-gradient(170deg, rgba(49,45,40,.94), rgba(37,34,30,.98));
+  border:1px solid var(--line);cursor:pointer;
+  box-shadow:0 10px 24px rgba(0,0,0,.24);
+  transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s ease,box-shadow .3s ease;
+}
+.media-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--line-strong);
+  box-shadow:0 16px 36px rgba(0,0,0,.36),0 0 22px rgba(201,181,141,.07);
+}
+.media-card:active{transform:scale(.99)}
+.media-stage{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#1e1b18}
+.media-card.is-video .media-stage{aspect-ratio:16/10;background:#1a1815}
+.photo{width:100%;height:100%;object-fit:cover;display:block;transition:transform .52s cubic-bezier(.22,1,.36,1)}
+.media-card:hover .photo{transform:scale(1.04)}
+.media-caption{padding:11px 13px 12px;border-top:1px solid rgba(201,181,141,.1)}
+.media-caption-title{font-family:var(--serif);font-size:17.5px;font-weight:500;line-height:1.25;margin:0;color:var(--ink)}
+.media-caption-sub{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4}
+.media-preview-slot{
+  width:100%;height:100%;min-height:150px;
+  background:radial-gradient(circle at 50% 35%,rgba(201,181,141,.09),transparent 65%),linear-gradient(160deg,#332f2a 0%,#25221e 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 14px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.45;
+}
+.media-preview-slot strong{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lightbox-preview-frame{width:min(82vw,540px);aspect-ratio:4/3;border-radius:12px;background:radial-gradient(circle at 50% 35%,rgba(201,181,141,.1),transparent 65%),linear-gradient(160deg,#302d29 0%,#252321 100%);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
+.lightbox-preview-frame strong{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--ink)}
+.video-chip{position:absolute;top:10px;left:10px;padding:3px 8px;border-radius:4px;background:rgba(24,22,20,.82);border:1px solid rgba(201,181,141,.45);color:var(--accent);font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;z-index:2}
+.video-badge{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 50% 50%,rgba(20,18,16,.24),rgba(18,16,14,.52));color:var(--ink);padding:12px;text-align:center;transition:background-color .3s ease}
+.media-card:hover .video-badge{background:rgba(18,16,14,.28)}
+.play-circle{width:48px;height:48px;border-radius:999px;background:rgba(37,35,33,.84);backdrop-filter:blur(6px);border:1px solid var(--accent);box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:15px;padding-left:3px;color:var(--accent);transition:transform .28s ease,background-color .28s ease}
+.media-card:hover .play-circle{transform:scale(1.08);background:rgba(201,181,141,.18)}
+.video-label{font-size:12.5px;font-weight:500;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.media-fallback{width:100%;aspect-ratio:4/3;margin-bottom:14px;break-inside:avoid;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;color:var(--muted);font-size:13px;line-height:1.4}
+
+/* VOICES & SOUNDS audio player + waveform */
+.audio-list{display:flex;flex-direction:column;gap:14px}
+.audio-card{
+  background:linear-gradient(168deg, rgba(50,46,41,.92) 0%, rgba(38,35,31,.98) 100%);
+  border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;
+  display:flex;flex-direction:column;gap:12px;
+  box-shadow:0 10px 24px rgba(0,0,0,.22);
+  transition:border-color .3s ease,box-shadow .3s ease,transform .25s ease;
+}
+.audio-card:hover{border-color:rgba(201,181,141,.3);transform:translateY(-2px)}
+.audio-card.is-playing{border-color:var(--line-strong);box-shadow:0 14px 32px rgba(0,0,0,.32),0 0 24px rgba(201,181,141,.1)}
+.audio-top{display:flex;align-items:center;gap:14px}
+.audio-play{width:42px;height:42px;flex-shrink:0;border-radius:999px;border:1px solid var(--accent);background:var(--bg);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:13px;transition:background-color .22s ease,color .22s ease,transform .2s ease}
+.audio-play:hover:not(:disabled){transform:scale(1.05)}
+.audio-play.playing{background:var(--accent);color:var(--bg)}
+.audio-play:disabled{opacity:.52;cursor:default}
+.audio-info{min-width:0;flex:1}
+.audio-title{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.2;margin:0;color:var(--ink)}
+.audio-desc{color:var(--muted);font-size:13.5px;line-height:1.45;margin:4px 0 0}
+.audio-wave{display:flex;align-items:center;gap:3px;height:20px;flex-shrink:0;padding-left:6px}
+.audio-wave span{width:2.5px;height:14px;border-radius:999px;background:rgba(201,181,141,.32);transform-origin:center;transform:scaleY(.38);transition:background-color .25s ease,transform .25s ease}
+.audio-wave span:nth-child(2){transform:scaleY(.62)}
+.audio-wave span:nth-child(3){transform:scaleY(.88)}
+.audio-wave span:nth-child(4){transform:scaleY(.54)}
+.audio-wave span:nth-child(5){transform:scaleY(.42)}
+.audio-card.is-playing .audio-wave span{background:var(--accent);animation:wavePulse 1.05s ease-in-out infinite}
+.audio-card.is-playing .audio-wave span:nth-child(2){animation-delay:.16s}
+.audio-card.is-playing .audio-wave span:nth-child(3){animation-delay:.32s}
+.audio-card.is-playing .audio-wave span:nth-child(4){animation-delay:.48s}
+.audio-card.is-playing .audio-wave span:nth-child(5){animation-delay:.24s}
+@keyframes wavePulse{0%,100%{transform:scaleY(.32);opacity:.62}50%{transform:scaleY(1);opacity:1}}
+.audio-progress-row{display:flex;align-items:center;gap:10px}
+.audio-range{flex:1;-webkit-appearance:none;appearance:none;height:3px;border-radius:999px;background:var(--panel2);outline:none;cursor:pointer}
+.audio-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:11px;height:11px;border-radius:999px;background:var(--accent);cursor:pointer}
+.audio-range::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:999px;background:var(--accent);cursor:pointer}
+.audio-range:disabled{opacity:.45;cursor:default}
+.audio-time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:82px;text-align:right}
+
+/* Empty & status states */
+.empty{border:1px dashed rgba(201,181,141,.28);padding:30px 20px;text-align:center;border-radius:12px;color:var(--muted);font-size:14.5px;line-height:1.6;grid-column:1/-1;column-span:all}
+.status-card{margin:40px auto;padding:32px 24px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.28);text-align:center;max-width:500px;animation:fadeIn .35s ease}
+.status-card h2{font-family:var(--serif);margin:0 0 10px;font-size:26px;font-weight:600}
+.status-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.status-card .actions{justify-content:center;margin-top:20px}
+
+/* Order entry & Footer */
+.order-entry{margin-top:48px;text-align:center}
+.order-btn{padding:12px 28px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14px;font-weight:500;letter-spacing:.35px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.order-btn:hover{border-color:var(--line-strong);background:var(--panel2);transform:translateY(-1px)}
+.footer{text-align:center;color:var(--accent);font-size:11px;font-weight:500;letter-spacing:1.2px;margin:42px 0 8px;opacity:.9}
+
+/* Modal & Lightbox */
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(18,16,14,.82);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;padding:14px;z-index:20}
+.dialog{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;width:min(100%,520px);max-height:90vh;overflow:auto;box-shadow:0 24px 56px rgba(0,0,0,.45)}
+.dialog h2{font-family:var(--serif);margin:0 0 8px;font-size:26px;font-weight:600}
+.modal-copy{color:var(--muted);font-weight:400;margin:0 0 18px;line-height:1.55;font-size:14.5px}
+.field{display:block;margin:14px 0}
+.field span{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-bottom:7px}
+.field input,.field textarea,.field select{width:100%;padding:11px 13px;border-radius:8px;border:1px solid #4a443d;background:var(--bg);color:var(--ink);font-size:14.5px;outline:none;transition:border-color .2s ease}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
+.field textarea{min-height:84px;resize:vertical}
+.form-error{color:var(--error);font-size:13.5px;line-height:1.45;margin:10px 0 0}
+.form-ok{color:var(--ok);font-size:13.5px;line-height:1.45;margin:10px 0 0}
+.actions{display:flex;gap:9px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+
+.lightbox{position:fixed;inset:0;background:rgba(16,14,12,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:30;padding:16px;touch-action:pan-y}
+.lightbox-top{position:absolute;top:16px;left:18px;right:18px;display:flex;align-items:center;justify-content:space-between;z-index:2;pointer-events:none}
+.lightbox-counter{font-size:13px;font-weight:500;letter-spacing:.8px;color:var(--muted);background:rgba(37,35,33,.78);padding:7px 14px;border-radius:8px;border:1px solid var(--line);pointer-events:auto}
+.lightbox-close{pointer-events:auto}
+.lightbox-stage{position:relative;width:100%;flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:42px 0 12px}
+.lightbox-media{max-width:100%;max-height:74vh;object-fit:contain;border-radius:8px;background:#1a1816;box-shadow:0 20px 56px rgba(0,0,0,.5)}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:rgba(37,35,33,.78)}
+.lightbox-prev{left:6px}
+.lightbox-next{right:6px}
+.lightbox-caption{text-align:center;max-width:560px;padding:6px 12px 10px}
+.lightbox-caption h3{font-family:var(--serif);font-size:22px;font-weight:600;margin:0 0 4px}
+.lightbox-caption p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+
+/* Owner Inline Controls, Preview Bar, Auth Tabs & Admin Panels */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:18px;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.panel h2{font-family:var(--serif);font-size:26px;font-weight:600;margin:0 0 6px}
+.panel h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:0 0 10px}
+.panel-sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 16px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.auth-tab{flex:1;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:13.5px;font-weight:500;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.auth-tab.active{background:var(--accent);color:#252321;border-color:var(--accent);font-weight:600}
+.manage-bar,.owner-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px;padding:10px 14px;border-radius:10px;background:rgba(46,42,38,.78);border:1px solid var(--line)}
+.owner-preview-exit{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
+.owner-inline-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 8px}
+.section-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.owner-card-bar{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;padding:8px 12px 10px;border-top:1px solid rgba(201,181,141,.1);background:rgba(30,27,24,.45)}
+.edit-chip{border:1px solid rgba(201,181,141,.3);background:rgba(46,42,38,.92);color:var(--ink);border-radius:6px;padding:6px 11px;font-size:12px;font-weight:500;line-height:1.2;transition:border-color .2s ease,background-color .2s ease,color .2s ease}
+.edit-chip:hover{border-color:var(--accent);background:var(--panel2)}
+.edit-chip.accent{border-color:var(--accent);color:var(--accent)}
+.edit-chip.danger{border-color:rgba(217,155,140,.4);color:var(--error)}
+.edit-chip.danger:hover{background:rgba(217,155,140,.12)}
+.edit-chip:disabled{opacity:.42;cursor:not-allowed}
+.inline-title-edit{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.hero .inline-title-edit{justify-content:center}
+.inline-title-input{flex:1;min-width:160px;max-width:340px;padding:7px 10px;border-radius:6px;border:1px solid var(--accent);background:var(--bg);color:var(--ink);font-size:14px;outline:none}
+.upload-status{margin:10px 0 0;padding:9px 12px;border-radius:8px;background:rgba(30,27,24,.72);border:1px solid var(--line);font-size:12.5px;color:var(--muted);text-align:left}
+.upload-status.is-error{border-color:rgba(217,155,140,.45);color:var(--error)}
+.upload-status.is-ok{border-color:rgba(166,196,159,.45);color:var(--ok)}
+.upload-status-text{margin:0;line-height:1.4}
+.upload-bar-track{width:100%;height:5px;border-radius:999px;background:var(--bg);overflow:hidden;border:1px solid var(--line);margin-top:7px}
+.upload-bar-fill{height:100%;background:var(--accent);transition:width .15s ease}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:6px;background:var(--panel);border:1px solid var(--line);font-size:11.5px;font-weight:600;letter-spacing:1px;color:var(--accent);text-transform:uppercase}
+.manage-list{display:flex;flex-direction:column;gap:10px}
+.manage-item{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:13px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.manage-item-body{min-width:160px;flex:1}
+.manage-item-title{font-weight:600;font-size:14.5px;margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.manage-item-meta{font-size:12.5px;color:var(--muted);line-height:1.45}
+.manage-item-actions{display:flex;gap:8px;flex-wrap:wrap}
+.password-row{position:relative;display:flex;align-items:center}
+.password-row input{padding-right:68px}
+.password-toggle{position:absolute;right:8px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:6px;padding:5px 9px;font-size:11.5px;font-weight:500}
+.password-toggle:hover{color:var(--ink);border-color:var(--line-strong)}
+.claim-status{padding:10px 13px;border-radius:8px;border:1px solid var(--line);background:rgba(30,27,24,.65);color:var(--muted);font-size:13.5px;line-height:1.45;margin:0 0 16px}
+.claim-status.is-ok{border-color:rgba(166,196,159,.45);color:var(--ok)}
+.claim-status.is-error{border-color:rgba(217,155,140,.45);color:var(--error)}
+.occasion-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.occasion-card{text-align:left;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);transition:border-color .2s ease,background-color .2s ease,transform .2s ease}
+.occasion-card:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.occasion-card.selected{border-color:var(--accent);background:rgba(201,181,141,.1);box-shadow:0 0 0 1px rgba(201,181,141,.28)}
+.occasion-card-title{font-family:var(--serif);font-size:20px;font-weight:600;margin:0 0 3px;color:var(--ink)}
+.occasion-card-desc{font-size:13px;color:var(--muted);margin:0;line-height:1.45}
+
+.qr-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px}
+.qr-card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:18px;text-align:center}
+.qr-card h4{font-family:var(--serif);font-size:21px;margin:0 0 4px}
+.qr-card p{color:var(--muted);font-size:13px;margin:0 0 12px;word-break:break-all}
+.qr-box{display:inline-block;padding:12px;background:#ffffff;border-radius:8px}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+@media(min-width:620px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .gallery{column-count:3;column-gap:16px}
+  .app{padding-top:36px}
+  .modal{align-items:center}
+  .dialog{border-radius:14px}
+  .qr-grid,.occasion-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .reveal-item{opacity:1!important;transform:none!important;transition:none!important}
+  .tile,.tile .cover,.tile .cover-fallback,.media-card,.media-card .photo,.audio-card,.play-circle,.btn,.iconbtn,.back-nav,.order-btn{transition:none!important}
+  .audio-card.is-playing .audio-wave span{animation:none!important;transform:scaleY(.75)}
+}
+
+@media print{
+  body{background:#fff;color:#111}
+  .no-print,.topbar,.footer,.modal,.lightbox{display:none!important}
+  .panel,.qr-card{background:#fff;border:1px solid #ccc;color:#111}
+  .qr-card p{color:#444}
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar no-print">
+    <div class="brand" id="brandHeader">WARSTREET PRESENTS</div>
+  </header>
+
+  <div class="main-content">
+    <section id="statusView" class="hidden" aria-live="polite"></section>
+
+    <div id="ownerBar" class="owner-bar hidden"></div>
+    <div id="previewExitBar" class="owner-preview-exit hidden">
+      <button class="btn small mutedbtn" id="backToEditBtn" type="button">‹ Back to Editing</button>
+    </div>
+
+    <!-- PUBLIC & OWNER IN-TEMPLATE HOME VIEW -->
+    <section id="homeView" class="hidden">
+      <div class="hero">
+        <h1 class="family" id="familyName"></h1>
+        <div id="heroTitleControls" class="owner-inline-row hidden"></div>
+        <p class="tagline" id="familyTagline"></p>
+        <div id="heroMediaContainer"></div>
+        <div id="heroMediaEditBar" class="owner-inline-row hidden"></div>
+        <div id="heroUploadStatus" class="hidden"></div>
+        <h2 class="feature-title" id="featureTitle"></h2>
+        <div id="occasionTitleControls" class="owner-inline-row hidden"></div>
+        <p class="feature-copy" id="featureCopy"></p>
+      </div>
+
+      <div id="collectionsSection" class="section-block">
+        <div class="section-head">
+          <h2 id="collectionsHeading">Collections</h2>
+          <span class="section-submeta" id="collectionsSubmeta"></span>
+        </div>
+        <div class="grid" id="collectionGrid"></div>
+      </div>
+
+      <div id="standaloneSection" class="section-block hidden">
+        <div class="section-head">
+          <h2 id="momentsHeading">Moments</h2>
+          <div id="momentsControls" class="section-actions hidden"></div>
+        </div>
+        <div id="momentsUploadStatus" class="hidden"></div>
+        <div class="gallery" id="standaloneGallery"></div>
+      </div>
+
+      <div id="audioSection" class="section-block hidden">
+        <div class="section-head" style="margin-bottom:16px">
+          <p class="section-kicker" id="voicesHeading" style="margin:0">VOICES &amp; SOUNDS</p>
+          <div id="audioControls" class="section-actions hidden"></div>
+        </div>
+        <div id="audioUploadStatus" class="hidden"></div>
+        <div class="audio-list" id="audioList"></div>
+      </div>
+
+      <div class="order-entry" id="orderEntry">
+        <button class="btn order-btn" id="orderMemoryBtn" type="button">Order Memory</button>
+      </div>
+    </section>
+
+    <!-- PUBLIC & OWNER COLLECTION VIEW -->
+    <section id="collectionView" class="hidden">
+      <div class="viewhead">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;flex-wrap:wrap">
+          <button class="back-nav" id="backBtn" type="button" aria-label="Return to memory space">‹ Back to Memory Space</button>
+          <div id="collectionOwnerActions" class="owner-inline-row hidden" style="margin:0"></div>
+        </div>
+        <div style="width:100%">
+          <h1 id="collectionTitle"></h1>
+          <div id="collectionTitleEditor" class="hidden"></div>
+          <div class="brand" id="collectionFamilyBrand" style="text-align:left;margin-top:6px"></div>
+        </div>
+        <div id="collectionUploadStatus" class="hidden" style="width:100%"></div>
+      </div>
+      <p class="description" id="collectionDescription"></p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- OWNER MANAGEMENT VIEW (/:frameCode/manage) -->
+    <section id="manageView" class="hidden"></section>
+
+    <!-- WARSTREET ADMIN VIEW (/admin) -->
+    <section id="adminView" class="hidden"></section>
+  </div>
+
+  <footer class="footer">POWERED BY WARSTREET EXPERIENCE MODEL</footer>
+</main>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="dialog">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Memory viewer">
+  <div class="lightbox-top">
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+    <button class="iconbtn lightbox-close" id="closeLightbox" type="button" aria-label="Close viewer">×</button>
+  </div>
+  <div class="lightbox-stage" id="lightboxStage">
+    <button class="iconbtn lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous memory">‹</button>
+    <div id="lightboxMediaWrap"></div>
+    <button class="iconbtn lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next memory">›</button>
+  </div>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+/* ==========================================================================
+   1. CONFIGURATION & CONSTANTS
+   ========================================================================== */
+const WORKER_API_BASE = "https://warstreet-memory-api.warstreett.workers.dev";
+const MAX_STORAGE_BYTES = 500 * 1024 * 1024; // 500 MB per frame
+const MAX_COLLECTION_PHOTOS = 10;
+const MAX_FRAME_PHOTOS = 40;
+const PRIMARY_COLLECTION_COUNT = 4;
+const MAX_IMAGE_TARGET_BYTES = 2 * 1024 * 1024; // Compressed target preserving visual quality
+const MAX_IMAGE_DIMENSION = 2048;
+const DEFAULT_COLLECTION_NAMES = [
+  "Collection One",
+  "Collection Two",
+  "Collection Three",
+  "Collection Four"
+];
+const OWNER_SESSION_KEY = "warstreet_owner_session_v1";
+const OCCASION_CHOICES = [
+  { key: "family_memories", label: "Family Memories", description: "Shared generations, portraits and stories kept together." },
+  { key: "wedding", label: "Wedding", description: "Vows, ceremony portraits and shared celebration." },
+  { key: "birthday", label: "Birthday", description: "Milestones, messages and treasured moments." },
+  { key: "anniversary", label: "Anniversary", description: "Years together held in one lasting archive." },
+  { key: "graduation", label: "Graduation", description: "Academic achievement and proud family keepsakes." },
+  { key: "something_else", label: "Special Occasion", description: "A personal archive shaped around your story." }
+];
+const ORDER_OCCASIONS = [
+  "Birthday",
+  "Wedding",
+  "Family Memories",
+  "Anniversary",
+  "Graduation",
+  "Something Else"
+];
+
+const appState = {
+  route: { mode: "landing", frameCode: "", claimToken: "" },
+  publicData: null,
+  manageData: null,
+  activeCollectionId: null,
+  lightbox: { items: [], index: 0 },
+  activeAudio: null,
+  adminSecret: "",
+  ownerEditMode: false,
+  ownerPreviewMode: false,
+  ownerSession: null,
+  ownerFrameCode: "",
+  activeTitleEditor: null,
+  uploadStatus: {},
+  modalCleanup: null
+};
+
+const $ = id => document.getElementById(id);
+
+/* ==========================================================================
+   2. ROUTE PARSING & NAVIGATION
+   ========================================================================== */
+function getClaimTokenFromUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search || "");
+    return (params.get("claim") || "").trim();
+  } catch {
+    return "";
+  }
+}
+
+function stripClaimTokenFromUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search || "");
+    if (!params.has("claim")) return;
+    params.delete("claim");
+    const qs = params.toString();
+    const nextUrl = window.location.pathname + (qs ? `?${qs}` : "");
+    window.history.replaceState({}, "", nextUrl);
+  } catch {}
+}
+
+function parseRoute() {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  const params = new URLSearchParams(window.location.search);
+  const claimToken = (params.get("claim") || "").trim();
+
+  if (path === "/admin") {
+    return { mode: "admin", frameCode: "", claimToken: "" };
+  }
+
+  const manageMatch = path.match(/^\/([^/]+)\/manage$/i);
+  if (manageMatch) {
+    return { mode: "manage", frameCode: decodeURIComponent(manageMatch[1]), claimToken };
+  }
+
+  const frameMatch = path.match(/^\/([^/]+)$/);
+  if (frameMatch) {
+    return { mode: "public", frameCode: decodeURIComponent(frameMatch[1]), claimToken };
+  }
+
+  // Query parameter fallback for static hosts without path rewrites
+  const qFrame = (params.get("frame") || "").trim();
+  const qMode = (params.get("mode") || "").trim().toLowerCase();
+  if (qMode === "admin") return { mode: "admin", frameCode: "", claimToken: "" };
+  if (qFrame) {
+    return { mode: qMode === "manage" ? "manage" : "public", frameCode: qFrame, claimToken };
+  }
+
+  return { mode: "landing", frameCode: "", claimToken };
+}
+
+function navigateTo(pathname) {
+  window.history.pushState({}, "", pathname);
+  bootstrap();
+}
+
+window.addEventListener("popstate", () => bootstrap());
+
+/* ==========================================================================
+   3. WORKER API CLIENT & SESSION HELPERS
+   ========================================================================== */
+function getOwnerSession() {
+  try {
+    if (typeof localStorage !== "undefined") {
+      localStorage.removeItem(OWNER_SESSION_KEY);
+    }
+  } catch {}
+  try {
+    if (typeof sessionStorage !== "undefined") {
+      const raw = sessionStorage.getItem(OWNER_SESSION_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.token === "string" && parsed.token) {
+          return parsed;
+        }
+      }
+    }
+  } catch {}
+  return appState.ownerSession && appState.ownerSession.token ? appState.ownerSession : null;
+}
+
+function saveOwnerSession(session) {
+  appState.ownerSession = session || null;
+  try {
+    if (typeof localStorage !== "undefined") {
+      localStorage.removeItem(OWNER_SESSION_KEY);
+    }
+  } catch {}
+  try {
+    if (typeof sessionStorage !== "undefined" && session) {
+      sessionStorage.setItem(OWNER_SESSION_KEY, JSON.stringify(session));
+    }
+  } catch {}
+}
+
+function clearOwnerSession() {
+  appState.ownerSession = null;
+  try {
+    if (typeof sessionStorage !== "undefined") {
+      sessionStorage.removeItem(OWNER_SESSION_KEY);
+    }
+  } catch {}
+  try {
+    if (typeof localStorage !== "undefined") {
+      localStorage.removeItem(OWNER_SESSION_KEY);
+    }
+  } catch {}
+}
+
+function resolveMediaUrl(raw) {
+  if (typeof raw !== "string") return "";
+  const val = raw.trim();
+  if (!val) return "";
+  if (/^https?:\/\//i.test(val) || val.startsWith("data:") || val.startsWith("blob:")) {
+    return val;
+  }
+  if (val.startsWith("/")) {
+    return WORKER_API_BASE + val;
+  }
+  return `${WORKER_API_BASE}/api/media/${encodeURIComponent(val)}`;
+}
+
+async function apiRequest(path, options = {}) {
+  const headers = new Headers(options.headers || {});
+  if (options.token) {
+    headers.set("Authorization", `Bearer ${options.token}`);
+  }
+  if (options.adminSecret) {
+    headers.set("X-Admin-Secret", options.adminSecret);
+  }
+  if (options.json !== undefined) {
+    headers.set("Content-Type", "application/json");
+  }
+
+  const response = await fetch(`${WORKER_API_BASE}${path}`, {
+    method: options.method || "GET",
+    headers,
+    body: options.json !== undefined ? JSON.stringify(options.json) : options.body
+  });
+
+  const text = await response.text();
+  let data = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = { success: false, error: text || "Unexpected server response." };
+  }
+
+  if (!response.ok || (data && data.success === false)) {
+    const err = new Error((data && (data.error || data.message)) || `Request failed (${response.status}).`);
+    err.status = response.status;
+    err.payload = data;
+    throw err;
+  }
+
+  return data;
+}
+
+/* ==========================================================================
+   4. PAYLOAD NORMALIZATION (Adapts Worker D1/R2 responses safely)
+   ========================================================================== */
+function detectMediaKind(item) {
+  const rawType = String(item.mediaType || item.media_type || item.mimeType || item.mime_type || item.type || item.contentType || "").toLowerCase();
+  if (rawType.startsWith("audio") || rawType === "voice" || rawType === "sound") return "audio";
+  if (rawType.startsWith("video")) return "video";
+  if (rawType.startsWith("image") || rawType === "photo") return "image";
+
+  const nameOrUrl = String(item.filename || item.url || item.src || item.mediaKey || item.r2_key || "").toLowerCase();
+  if (/\.(mp3|wav|m4a|ogg|aac|webm|opus)(\?|$)/.test(nameOrUrl)) return "audio";
+  if (/\.(mp4|mov|m4v|webm)(\?|$)/.test(nameOrUrl)) return "video";
+  return "image";
+}
+
+function normalizeMemoryItem(raw, fallbackSpaceId) {
+  if (!raw || typeof raw !== "object") return null;
+  const mediaSrc = resolveMediaUrl(
+    raw.url || raw.src || raw.mediaUrl || raw.media_url || (raw.r2_key ? `/api/media/${raw.r2_key}` : "") || (raw.mediaKey ? `/api/media/${raw.mediaKey}` : "") || (raw.key ? `/api/media/${raw.key}` : "")
+  );
+
+  return {
+    id: String(raw.id ?? raw.memory_id ?? ""),
+    spaceId: String(raw.memory_space_id ?? raw.spaceId ?? fallbackSpaceId ?? ""),
+    collectionId: raw.collection_id != null ? String(raw.collection_id) : (raw.collectionId != null ? String(raw.collectionId) : ""),
+    kind: detectMediaKind(raw),
+    mimeType: String(raw.mime_type || raw.mimeType || raw.contentType || raw.type || ""),
+    title: String(raw.title ?? raw.caption ?? raw.name ?? raw.filename ?? "").trim(),
+    description: String(raw.description ?? "").trim(),
+    src: mediaSrc,
+    sizeBytes: Number(raw.size_bytes ?? raw.sizeBytes ?? raw.file_size ?? raw.fileSize ?? raw.size ?? 0) || 0,
+    createdAt: raw.created_at || raw.createdAt || ""
+  };
+}
+
+function normalizeFrameResponse(payload, fallbackFrameCode) {
+  const root = payload && payload.data && typeof payload.data === "object" ? payload.data : (payload || {});
+  const frame = root.frame && typeof root.frame === "object" ? root.frame : {};
+  const space = root.space && typeof root.space === "object"
+    ? root.space
+    : (root.memorySpace && typeof root.memorySpace === "object" ? root.memorySpace : root);
+  const family = root.family && typeof root.family === "object" ? root.family : {};
+  const occasion = root.occasion && typeof root.occasion === "object" ? root.occasion : {};
+
+  const frameCode = String(frame.frame_code || frame.frameCode || frame.code || root.frameCode || fallbackFrameCode || "").trim();
+  const frameId = String(frame.id || root.frameId || "").trim();
+  const spaceId = String(space.id || root.spaceId || frame.memory_space_id || "").trim();
+
+  const claimed = Boolean(
+    frame.claimed ??
+    frame.is_claimed ??
+    frame.isClaimed ??
+    (frame.status ? String(frame.status).toLowerCase() === "claimed" || String(frame.status).toLowerCase() === "active" : false) ??
+    (frame.owner_user_id || frame.ownerId || root.ownerId)
+  );
+
+  const rawCollections = Array.isArray(root.collections)
+    ? root.collections
+    : (Array.isArray(space.collections) ? space.collections : []);
+
+  const rawMemories = Array.isArray(root.memories)
+    ? root.memories
+    : (Array.isArray(space.memories) ? space.memories : []);
+
+  const allMemories = rawMemories
+    .map(m => normalizeMemoryItem(m, spaceId))
+    .filter(m => m && (!spaceId || !m.spaceId || m.spaceId === spaceId));
+
+  const mappedCollections = rawCollections
+    .filter(c => c && typeof c === "object")
+    .slice(0, PRIMARY_COLLECTION_COUNT)
+    .map((c, idx) => {
+      const colId = String(c.id ?? `collection-${idx + 1}`);
+      const nestedMedia = Array.isArray(c.memories || c.media)
+        ? (c.memories || c.media)
+            .map(m => normalizeMemoryItem(m, spaceId))
+            .filter(m => m && (!spaceId || !m.spaceId || m.spaceId === spaceId))
+        : [];
+      const linkedMedia = nestedMedia.length
+        ? nestedMedia
+        : allMemories.filter(m => m.collectionId === colId && m.kind !== "audio");
+
+      const visualMedia = linkedMedia.filter(m => m.kind !== "audio");
+      const firstImage = visualMedia.find(m => m.kind === "image" && m.src);
+      const coverSrc = resolveMediaUrl(c.cover_url || c.coverUrl || c.cover || "") || (firstImage ? firstImage.src : "");
+
+      return {
+        id: colId,
+        slotIndex: idx,
+        persisted: Boolean(c.id),
+        name: String(c.name ?? c.title ?? DEFAULT_COLLECTION_NAMES[idx]).trim() || DEFAULT_COLLECTION_NAMES[idx],
+        description: String(c.description ?? "").trim(),
+        cover: coverSrc,
+        media: visualMedia,
+        photoCount: visualMedia.filter(m => m.kind === "image").length
+      };
+    });
+
+  // Always present exactly 4 primary collections
+  const collections = [];
+  for (let i = 0; i < PRIMARY_COLLECTION_COUNT; i++) {
+    if (mappedCollections[i]) {
+      collections.push(mappedCollections[i]);
+    } else {
+      collections.push({
+        id: `collection-${i + 1}`,
+        slotIndex: i,
+        persisted: false,
+        name: DEFAULT_COLLECTION_NAMES[i],
+        description: "",
+        cover: "",
+        media: [],
+        photoCount: 0
+      });
+    }
+  }
+
+  // Collect memories from nested collections if top-level memories list wasn't included
+  const mergedMemories = allMemories.length
+    ? allMemories
+    : collections.flatMap(c => c.media);
+
+  const collectionIds = new Set(collections.map(c => c.id));
+  const standaloneVisual = mergedMemories.filter(
+    m => m.kind !== "audio" && (!m.collectionId || !collectionIds.has(m.collectionId))
+  );
+  const audioMemories = mergedMemories.filter(m => m.kind === "audio");
+
+  const storageObj = root.storage || space.storage || {};
+  const computedUsed = mergedMemories.reduce((sum, m) => sum + (m.sizeBytes || 0), 0);
+  const usedBytes = Number(storageObj.usedBytes ?? storageObj.used_bytes ?? space.storage_used_bytes ?? computedUsed) || 0;
+  const serverLimit = Number(storageObj.limitBytes ?? storageObj.limit_bytes ?? space.storage_limit_bytes ?? MAX_STORAGE_BYTES) || MAX_STORAGE_BYTES;
+  const limitBytes = Math.min(MAX_STORAGE_BYTES, serverLimit);
+  const totalPhotos = mergedMemories.filter(m => m.kind === "image").length;
+  const hasRealMemories = mergedMemories.length > 0;
+
+  const featuredRaw = space.featured_photo_url || space.featuredPhoto || space.heroImage || occasion.featuredPhoto || "";
+  const firstVisual = mergedMemories.find(m => m.kind === "image" && m.src);
+
+  return {
+    frame: {
+      id: frameId,
+      code: frameCode,
+      claimed,
+      activated: Boolean(frame.activated ?? frame.is_activated ?? claimed),
+      activationStatus: String(frame.activation_status || frame.activationStatus || (claimed ? "confirmed" : "unclaimed")),
+      status: String(frame.status || (claimed ? "claimed" : "unclaimed")),
+      claimValid: root.claimValid ?? frame.claimValid ?? null,
+      claimError: String(root.claimError || frame.claimError || "").trim()
+    },
+    space: {
+      id: spaceId,
+      familyName: String(space.title || space.family_name || family.name || space.name || "Memory Space").trim(),
+      tagline: String(space.tagline || space.subtitle || family.tagline || "").trim(),
+      occasionTitle: String(space.occasion_title || space.occasionTitle || occasion.name || "").trim(),
+      description: String(space.description || occasion.description || "").trim(),
+      featuredPhoto: resolveMediaUrl(featuredRaw) || (firstVisual ? firstVisual.src : "")
+    },
+    storage: {
+      usedBytes,
+      limitBytes,
+      remainingBytes: Math.max(0, limitBytes - usedBytes),
+      totalPhotos
+    },
+    hasRealMemories,
+    collections,
+    standaloneVisual,
+    audioMemories,
+    allMemories: mergedMemories
+  };
+}
+
+/* ==========================================================================
+   5. UTILITY HELPERS
+   ========================================================================== */
+function formatBytes(bytes) {
+  const b = Math.max(0, Number(bytes) || 0);
+  if (b < 1024) return `${b} B`;
+  if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
+  if (b < 1024 * 1024 * 1024) {
+    const mb = b / (1024 * 1024);
+    return mb >= 100 && Math.abs(mb - Math.round(mb)) < 0.05 ? `${Math.round(mb)} MB` : `${mb.toFixed(1)} MB`;
+  }
+  return `${(b / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+}
+
+function formatDuration(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return "--:--";
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+}
+
+function hideAllViews() {
+  stopActiveAudio();
+  ["statusView", "homeView", "collectionView", "manageView", "adminView", "ownerBar", "previewExitBar"].forEach(id => {
+    $(id).classList.add("hidden");
+  });
+}
+
+function isEditingActive() {
+  return Boolean(appState.ownerEditMode && !appState.ownerPreviewMode);
+}
+
+function syncOwnerBars() {
+  const ownerBar = $("ownerBar");
+  const previewExitBar = $("previewExitBar");
+  ownerBar.classList.add("hidden");
+  previewExitBar.classList.add("hidden");
+
+  if (!appState.ownerEditMode) return;
+
+  if (appState.ownerPreviewMode) {
+    previewExitBar.classList.remove("hidden");
+    return;
+  }
+
+  ownerBar.innerHTML = "";
+  const left = document.createElement("div");
+  left.style.display = "flex";
+  left.style.alignItems = "center";
+  left.style.gap = "8px";
+
+  const badge = document.createElement("span");
+  badge.className = "badge";
+  badge.textContent = appState.ownerFrameCode ? `Frame ${appState.ownerFrameCode}` : "Memory Space";
+  left.append(badge);
+
+  const right = document.createElement("div");
+  right.className = "manage-item-actions";
+
+  const previewBtn = document.createElement("button");
+  previewBtn.type = "button";
+  previewBtn.className = "btn small mutedbtn";
+  previewBtn.textContent = "Preview";
+  previewBtn.addEventListener("click", () => {
+    appState.ownerPreviewMode = true;
+    if (appState.activeCollectionId) {
+      openCollection(appState.activeCollectionId);
+    } else {
+      renderPublicHome();
+    }
+  });
+  right.append(previewBtn);
+
+  if (appState.ownerSession) {
+    const signOutBtn = document.createElement("button");
+    signOutBtn.type = "button";
+    signOutBtn.className = "btn small mutedbtn";
+    signOutBtn.textContent = "Sign out";
+    signOutBtn.addEventListener("click", async () => {
+      try {
+        await apiRequest("/api/auth/logout", { method: "POST", token: appState.ownerSession.token });
+      } catch {}
+      clearOwnerSession();
+      loadManageRoute(appState.ownerFrameCode);
+    });
+    right.append(signOutBtn);
+  }
+
+  ownerBar.append(left, right);
+  ownerBar.classList.remove("hidden");
+}
+
+function showStatus(title, message, actions = []) {
+  hideAllViews();
+  const container = $("statusView");
+  container.innerHTML = "";
+  const card = document.createElement("div");
+  card.className = "status-card";
+
+  const h2 = document.createElement("h2");
+  h2.textContent = title;
+  card.append(h2);
+
+  if (message) {
+    const p = document.createElement("p");
+    p.textContent = message;
+    card.append(p);
+  }
+
+  if (actions.length) {
+    const row = document.createElement("div");
+    row.className = "actions";
+    actions.forEach(a => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = a.primary ? "btn primary" : "btn mutedbtn";
+      btn.textContent = a.label;
+      btn.addEventListener("click", a.onClick);
+      row.append(btn);
+    });
+    card.append(row);
+  }
+
+  container.append(card);
+  container.classList.remove("hidden");
+}
+
+function createFallbackElement(className, text) {
+  const div = document.createElement("div");
+  div.className = className;
+  div.textContent = text;
+  return div;
+}
+
+/* ==========================================================================
+   6. PUBLIC MEMORY VIEWER (/:frameCode)
+   ========================================================================== */
+function renderFeaturedMedia(src, altText) {
+  const container = $("heroMediaContainer");
+  container.innerHTML = "";
+  if (!src) {
+    const box = document.createElement("div");
+    box.className = "heroimage-fallback";
+    const strong = document.createElement("strong");
+    strong.textContent = "Featured Photograph";
+    box.append(strong);
+    container.append(box);
+    return;
+  }
+
+  const img = document.createElement("img");
+  img.className = "heroimage";
+  img.alt = altText || "Featured memory photograph";
+  img.src = src;
+  img.addEventListener("error", () => {
+    container.innerHTML = "";
+    container.append(createFallbackElement("heroimage-fallback", "Featured photograph unavailable."));
+  }, { once: true });
+  container.append(img);
+}
+
+function observeReveals(rootEl) {
+  const scope = rootEl || document;
+  const targets = scope.querySelectorAll
+    ? Array.from(scope.querySelectorAll(".hero, .section-block, .tile, .media-card, .audio-card, .order-entry"))
+    : [];
+  if (!targets.length) return;
+
+  targets.forEach((el, i) => {
+    el.classList.add("reveal-item");
+    el.style.transitionDelay = `${Math.min(i % 6, 5) * 45}ms`;
+  });
+
+  if (typeof IntersectionObserver === "undefined" ||
+      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    targets.forEach(el => el.classList.add("is-visible"));
+    return;
+  }
+
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: "0px 0px -20px 0px" });
+
+  targets.forEach(el => io.observe(el));
+}
+
+function createVisualMediaCard(item, list, index, options = {}) {
+  const editing = isEditingActive();
+  const data = appState.publicData;
+  const session = appState.ownerSession;
+  const frameCode = appState.ownerFrameCode;
+
+  function appendOwnerControls(cardEl) {
+    if (!editing || item.isPreview) return cardEl;
+    const editorKey = `memory-${item.id}`;
+    const bar = document.createElement("div");
+    bar.className = "owner-card-bar";
+
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "edit-chip";
+    editBtn.textContent = "Edit Title";
+    editBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      appState.activeTitleEditor = { key: editorKey, value: item.title || "" };
+      if (options.collectionContext) {
+        openCollection(options.collectionContext.id);
+      } else {
+        renderPublicHome();
+      }
+    });
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "edit-chip danger";
+    delBtn.textContent = options.collectionContext ? "Remove" : "Delete";
+    delBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      if (options.collectionContext) {
+        openRemoveFromCollectionModal(frameCode, data, session, item);
+      } else {
+        openDeleteMemoryModal(frameCode, data, session, item);
+      }
+    });
+
+    bar.append(editBtn, delBtn);
+    cardEl.append(bar);
+
+    if (appState.activeTitleEditor && appState.activeTitleEditor.key === editorKey) {
+      const editorEl = createInlineTitleEditor({
+        key: editorKey,
+        initialValue: appState.activeTitleEditor.value,
+        placeholder: "Title",
+        onCancel: () => {
+          appState.activeTitleEditor = null;
+          if (options.collectionContext) openCollection(options.collectionContext.id);
+          else renderPublicHome();
+        },
+        onSave: async newTitle => {
+          await apiRequest(`/api/memories/${encodeURIComponent(item.id)}`, {
+            method: "PUT",
+            token: session.token,
+            json: {
+              title: newTitle,
+              caption: newTitle,
+              description: item.description || "",
+              collectionId: item.collectionId || null,
+              collection_id: item.collectionId || null
+            }
+          });
+          appState.activeTitleEditor = null;
+          await enterAuthenticatedWorkspace(frameCode, data, session, true);
+        }
+      });
+      cardEl.append(editorEl);
+    }
+
+    return cardEl;
+  }
+
+  if (item.isPreview) {
+    const card = document.createElement("article");
+    card.className = item.kind === "video" ? "media-card is-video" : "media-card";
+
+    const stage = document.createElement("div");
+    stage.className = "media-stage";
+    if (item.aspect) stage.style.aspectRatio = item.aspect;
+
+    if (item.kind === "video") {
+      const chip = document.createElement("div");
+      chip.className = "video-chip";
+      chip.textContent = "Video";
+      const slot = document.createElement("div");
+      slot.className = "media-preview-slot";
+      const badge = document.createElement("div");
+      badge.className = "video-badge";
+      badge.style.background = "transparent";
+      const play = document.createElement("div");
+      play.className = "play-circle";
+      play.textContent = "▶";
+      badge.append(play);
+      stage.append(chip, slot, badge);
+    } else {
+      const slot = document.createElement("div");
+      slot.className = "media-preview-slot";
+      const strong = document.createElement("strong");
+      strong.textContent = item.slotLabel || "Photograph";
+      slot.append(strong);
+      stage.append(slot);
+    }
+
+    card.append(stage);
+    if (item.title) {
+      const cap = document.createElement("div");
+      cap.className = "media-caption";
+      const h = document.createElement("p");
+      h.className = "media-caption-title";
+      h.textContent = item.title;
+      cap.append(h);
+      card.append(cap);
+    }
+
+    card.addEventListener("click", () => openLightbox(list, index));
+    return appendOwnerControls(card);
+  }
+
+  if (!item.src) {
+    return createFallbackElement("media-fallback", "Memory unavailable");
+  }
+
+  const card = document.createElement("article");
+  card.className = item.kind === "video" ? "media-card is-video" : "media-card";
+
+  const stage = document.createElement("div");
+  stage.className = "media-stage";
+
+  if (item.kind === "video") {
+    const chip = document.createElement("div");
+    chip.className = "video-chip";
+    chip.textContent = "Video";
+
+    const vid = document.createElement("video");
+    vid.className = "photo";
+    vid.src = item.src;
+    vid.preload = "metadata";
+    vid.muted = true;
+    vid.playsInline = true;
+
+    const badge = document.createElement("div");
+    badge.className = "video-badge";
+    const play = document.createElement("div");
+    play.className = "play-circle";
+    play.textContent = "▶";
+    badge.append(play);
+
+    stage.append(chip, vid, badge);
+  } else {
+    const img = document.createElement("img");
+    img.className = "photo";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.alt = item.title || "Family memory photograph";
+    img.src = item.src;
+    img.addEventListener("load", () => {
+      if (img.naturalWidth && img.naturalHeight) {
+        const ratio = Math.max(0.65, Math.min(1.85, img.naturalWidth / img.naturalHeight));
+        stage.style.aspectRatio = String(ratio);
+      }
+    }, { once: true });
+    img.addEventListener("error", () => {
+      card.replaceWith(createFallbackElement("media-fallback", "Photograph unavailable"));
+    }, { once: true });
+    stage.append(img);
+  }
+
+  card.append(stage);
+
+  if (item.title || item.description) {
+    const cap = document.createElement("div");
+    cap.className = "media-caption";
+    if (item.title) {
+      const h = document.createElement("p");
+      h.className = "media-caption-title";
+      h.textContent = item.title;
+      cap.append(h);
+    }
+    if (item.description) {
+      const sub = document.createElement("p");
+      sub.className = "media-caption-sub";
+      sub.textContent = item.description;
+      cap.append(sub);
+    }
+    card.append(cap);
+  }
+
+  card.addEventListener("click", () => openLightbox(list, index));
+  return appendOwnerControls(card);
+}
+
+function stopActiveAudio() {
+  if (appState.activeAudio) {
+    if (appState.activeAudio.timer) clearInterval(appState.activeAudio.timer);
+    if (appState.activeAudio.audio) appState.activeAudio.audio.pause();
+    if (appState.activeAudio.card) appState.activeAudio.card.classList.remove("is-playing");
+    appState.activeAudio.button.classList.remove("playing");
+    appState.activeAudio.button.textContent = "▶";
+    appState.activeAudio = null;
+  }
+}
+
+function renderUploadStatusBox(containerEl, statusKey) {
+  if (!containerEl) return;
+  const st = appState.uploadStatus[statusKey];
+  if (!st || !isEditingActive()) {
+    containerEl.innerHTML = "";
+    containerEl.className = "hidden";
+    return;
+  }
+  containerEl.className = `upload-status${st.state === "error" ? " is-error" : st.state === "ok" ? " is-ok" : ""}`;
+  containerEl.innerHTML = "";
+  const p = document.createElement("p");
+  p.className = "upload-status-text";
+  p.textContent = st.message || "";
+  containerEl.append(p);
+  if (typeof st.progress === "number" && st.state === "uploading") {
+    const track = document.createElement("div");
+    track.className = "upload-bar-track";
+    const fill = document.createElement("div");
+    fill.className = "upload-bar-fill";
+    fill.style.width = `${Math.max(0, Math.min(100, st.progress))}%`;
+    track.append(fill);
+    containerEl.append(track);
+  }
+}
+
+function createInlineTitleEditor({ key, initialValue, placeholder, onSave, onCancel }) {
+  const row = document.createElement("div");
+  row.className = "inline-title-edit";
+  row.addEventListener("click", e => e.stopPropagation());
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.className = "inline-title-input";
+  input.value = initialValue || "";
+  input.placeholder = placeholder || "Enter title";
+  input.addEventListener("input", () => {
+    if (appState.activeTitleEditor && appState.activeTitleEditor.key === key) {
+      appState.activeTitleEditor.value = input.value;
+    }
+  });
+
+  const saveBtn = document.createElement("button");
+  saveBtn.type = "button";
+  saveBtn.className = "btn small primary";
+  saveBtn.textContent = "Save";
+
+  const cancelBtn = document.createElement("button");
+  cancelBtn.type = "button";
+  cancelBtn.className = "btn small mutedbtn";
+  cancelBtn.textContent = "Cancel";
+  cancelBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    onCancel();
+  });
+
+  const errEl = document.createElement("p");
+  errEl.className = "form-error hidden";
+  errEl.style.width = "100%";
+  errEl.style.margin = "4px 0 0";
+
+  saveBtn.addEventListener("click", async e => {
+    e.stopPropagation();
+    const val = input.value.trim();
+    if (!val) {
+      errEl.textContent = "Title cannot be empty.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+    errEl.classList.add("hidden");
+    saveBtn.disabled = true;
+    try {
+      await onSave(val);
+    } catch (err) {
+      saveBtn.disabled = false;
+      errEl.textContent = err.message || "Could not save title.";
+      errEl.classList.remove("hidden");
+    }
+  });
+
+  row.append(input, saveBtn, cancelBtn, errEl);
+  return row;
+}
+
+function createNativeUploadButton({ label, accept, multiple = false, statusKey, onFiles }) {
+  const wrap = document.createElement("span");
+  wrap.style.display = "inline-flex";
+  wrap.style.alignItems = "center";
+
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = accept;
+  input.multiple = Boolean(multiple);
+  input.className = "hidden";
+  input.addEventListener("click", e => e.stopPropagation());
+  input.addEventListener("change", async () => {
+    const files = input.files ? Array.from(input.files) : [];
+    input.value = "";
+    if (!files.length) return;
+    await onFiles(files);
+  });
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "edit-chip accent";
+  btn.textContent = label;
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    input.click();
+  });
+
+  wrap.append(btn, input);
+  return wrap;
+}
+
+async function handleDirectSectionUpload({ files, kind, statusKey, collectionId = "", isFeaturedPhoto = false }) {
+  const data = appState.publicData;
+  const session = appState.ownerSession;
+  const frameCode = appState.ownerFrameCode;
+  if (!data || !session || !data.space?.id) return;
+
+  const setStatus = (state, message, progress = null) => {
+    appState.uploadStatus[statusKey] = { state, message, progress };
+    if (appState.activeCollectionId) {
+      renderUploadStatusBox($("collectionUploadStatus"), statusKey);
+    } else if (statusKey === "hero") {
+      renderUploadStatusBox($("heroUploadStatus"), statusKey);
+    } else if (statusKey === "moments") {
+      renderUploadStatusBox($("momentsUploadStatus"), statusKey);
+    } else if (statusKey === "audio") {
+      renderUploadStatusBox($("audioUploadStatus"), statusKey);
+    } else {
+      const targetEl = document.querySelector(`[data-status-key="${statusKey}"]`);
+      if (targetEl) renderUploadStatusBox(targetEl, statusKey);
+    }
+  };
+
+  // Validate file types & quotas before uploading
+  for (const f of files) {
+    if (!f || f.size <= 0) {
+      setStatus("error", "Selected file is empty.");
+      return;
+    }
+    const mime = (f.type || "").toLowerCase();
+    if (kind === "photo" && mime && !mime.startsWith("image/")) {
+      setStatus("error", `${f.name} is not an image file.`);
+      return;
+    }
+    if (kind === "video" && mime && !mime.startsWith("video/")) {
+      setStatus("error", `${f.name} is not a video file.`);
+      return;
+    }
+    if (kind === "audio" && mime && !mime.startsWith("audio/")) {
+      setStatus("error", `${f.name} is not an audio file.`);
+      return;
+    }
+  }
+
+  let targetCol = null;
+  let resolvedCollectionId = collectionId;
+  let currentCollections = data.collections;
+  if (kind === "photo") {
+    const totalPhotos = data.storage.totalPhotos ?? data.allMemories.filter(m => m.kind === "image").length;
+    if (totalPhotos + files.length > MAX_FRAME_PHOTOS) {
+      setStatus("error", `Frame limit of ${MAX_FRAME_PHOTOS} photographs reached (${totalPhotos}/${MAX_FRAME_PHOTOS}).`);
+      return;
+    }
+    if (collectionId) {
+      targetCol = data.collections.find(c => c.id === collectionId);
+      if (targetCol && targetCol.photoCount + files.length > MAX_COLLECTION_PHOTOS) {
+        const avail = Math.max(0, MAX_COLLECTION_PHOTOS - targetCol.photoCount);
+        setStatus("error", `"${targetCol.name}" has ${targetCol.photoCount}/${MAX_COLLECTION_PHOTOS} photos (${avail} remaining).`);
+        return;
+      }
+    }
+  }
+
+  const namesList = files.map(f => f.name).join(", ");
+  let uploadedCount = 0;
+  let remainingBytes = data.storage.remainingBytes;
+
+  try {
+    if (targetCol && !targetCol.persisted) {
+      const seedCollections = data.collections.slice(0, PRIMARY_COLLECTION_COUNT).map(c => ({
+        id: c.persisted ? c.id : undefined,
+        name: c.name,
+        description: c.description || "",
+        cover: c.cover || undefined,
+        coverUrl: c.cover || undefined,
+        cover_url: c.cover || undefined
+      }));
+      try {
+        await apiRequest(`/api/spaces/${encodeURIComponent(data.space.id)}`, {
+          method: "PUT",
+          token: session.token,
+          json: { collections: seedCollections }
+        });
+        const refreshed = await apiRequest(`/api/frames/${encodeURIComponent(frameCode)}`);
+        const normalized = normalizeFrameResponse(refreshed, frameCode);
+        currentCollections = normalized.collections;
+        const matched = normalized.collections[targetCol.slotIndex];
+        if (matched && matched.id) {
+          resolvedCollectionId = matched.id;
+          targetCol = matched;
+          if (appState.activeCollectionId === collectionId) {
+            appState.activeCollectionId = matched.id;
+          }
+        }
+      } catch {}
+    }
+
+    for (let i = 0; i < files.length; i++) {
+      const rawFile = files[i];
+      const prefix = files.length > 1 ? `(${i + 1}/${files.length}) ` : "";
+      let uploadFile = rawFile;
+
+      if (kind === "photo") {
+        setStatus("uploading", `${prefix}Selected: ${rawFile.name} — preparing...`, 0);
+        uploadFile = await optimizeImageFile(rawFile);
+      }
+
+      if (uploadFile.size > remainingBytes) {
+        throw new Error(`${rawFile.name} (${formatBytes(uploadFile.size)}) exceeds remaining frame storage.`);
+      }
+
+      setStatus("uploading", `${prefix}Uploading ${rawFile.name}... 0%`, 0);
+      const upRes = await uploadMediaViaXhr({
+        spaceId: data.space.id,
+        token: session.token,
+        file: uploadFile,
+        mediaType: kind,
+        onProgress: pct => {
+          setStatus("uploading", `${prefix}Uploading ${rawFile.name}... ${pct}%`, pct);
+        }
+      });
+
+      remainingBytes = Math.max(0, remainingBytes - uploadFile.size);
+      const createdId = upRes.memory?.id || upRes.id || upRes.data?.id;
+      const uploadedUrl = resolveMediaUrl(
+        upRes.url || upRes.mediaUrl || upRes.memory?.url || upRes.data?.url || (upRes.r2_key ? `/api/media/${upRes.r2_key}` : "")
+      );
+      const cleanTitle = (rawFile.name || kind).replace(/\.[^.]+$/, "").trim() || rawFile.name;
+
+      if (createdId) {
+        await apiRequest(`/api/memories/${encodeURIComponent(createdId)}`, {
+          method: "PUT",
+          token: session.token,
+          json: {
+            title: cleanTitle,
+            caption: cleanTitle,
+            description: "",
+            collectionId: resolvedCollectionId || null,
+            collection_id: resolvedCollectionId || null
+          }
+        });
+      }
+
+      if (isFeaturedPhoto && uploadedUrl) {
+        await apiRequest(`/api/spaces/${encodeURIComponent(data.space.id)}`, {
+          method: "PUT",
+          token: session.token,
+          json: {
+            featuredPhoto: uploadedUrl,
+            featured_photo_url: uploadedUrl,
+            heroImage: uploadedUrl
+          }
+        });
+      } else if (targetCol && uploadedUrl && !targetCol.cover) {
+        targetCol.cover = uploadedUrl;
+        const updatedCollections = currentCollections.slice(0, PRIMARY_COLLECTION_COUNT).map(c => ({
+          id: c.persisted ? c.id : undefined,
+          name: c.name,
+          description: c.description,
+          cover: (c.id === targetCol.id || c.id === collectionId) ? uploadedUrl : (c.cover || undefined),
+          coverUrl: (c.id === targetCol.id || c.id === collectionId) ? uploadedUrl : (c.cover || undefined),
+          cover_url: (c.id === targetCol.id || c.id === collectionId) ? uploadedUrl : (c.cover || undefined)
+        }));
+        await apiRequest(`/api/spaces/${encodeURIComponent(data.space.id)}`, {
+          method: "PUT",
+          token: session.token,
+          json: { collections: updatedCollections }
+        });
+      }
+
+      uploadedCount++;
+    }
+
+    appState.uploadStatus[statusKey] = {
+      state: "ok",
+      message: `Uploaded: ${namesList}`,
+      progress: 100
+    };
+    await enterAuthenticatedWorkspace(frameCode, data, session, true);
+  } catch (err) {
+    appState.uploadStatus[statusKey] = {
+      state: "error",
+      message: err.message || `Upload failed for ${namesList}.`
+    };
+    if (uploadedCount > 0) {
+      await enterAuthenticatedWorkspace(frameCode, data, session, true);
+    } else {
+      setStatus("error", err.message || `Upload failed for ${namesList}.`);
+    }
+  }
+}
+
+function renderAudioSection(audioItems) {
+  const section = $("audioSection");
+  const listEl = $("audioList");
+  const controlsEl = $("audioControls");
+  const statusEl = $("audioUploadStatus");
+  const editing = isEditingActive();
+  const data = appState.publicData;
+  const session = appState.ownerSession;
+  const frameCode = appState.ownerFrameCode;
+
+  listEl.innerHTML = "";
+  controlsEl.innerHTML = "";
+
+  if (editing) {
+    controlsEl.append(createNativeUploadButton({
+      label: "Upload Audio",
+      accept: "audio/*",
+      multiple: false,
+      statusKey: "audio",
+      onFiles: files => handleDirectSectionUpload({
+        files,
+        kind: "audio",
+        statusKey: "audio"
+      })
+    }));
+    controlsEl.classList.remove("hidden");
+  } else {
+    controlsEl.classList.add("hidden");
+  }
+
+  renderUploadStatusBox(statusEl, "audio");
+
+  if (!audioItems.length && !editing) {
+    section.classList.add("hidden");
+    return;
+  }
+
+  section.classList.remove("hidden");
+
+  audioItems.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "audio-card";
+
+    const top = document.createElement("div");
+    top.className = "audio-top";
+
+    const playBtn = document.createElement("button");
+    playBtn.type = "button";
+    playBtn.className = "audio-play";
+    playBtn.setAttribute("aria-label", `Play ${item.title || "audio memory"}`);
+    playBtn.textContent = "▶";
+
+    const info = document.createElement("div");
+    info.className = "audio-info";
+    const titleEl = document.createElement("h3");
+    titleEl.className = "audio-title";
+    titleEl.textContent = item.title || "Voice Recording";
+    info.append(titleEl);
+    if (item.description) {
+      const descEl = document.createElement("p");
+      descEl.className = "audio-desc";
+      descEl.textContent = item.description;
+      info.append(descEl);
+    }
+
+    const wave = document.createElement("div");
+    wave.className = "audio-wave";
+    wave.setAttribute("aria-hidden", "true");
+    wave.innerHTML = "<span></span><span></span><span></span><span></span><span></span>";
+
+    top.append(playBtn, info, wave);
+
+    const progressRow = document.createElement("div");
+    progressRow.className = "audio-progress-row";
+
+    const range = document.createElement("input");
+    range.type = "range";
+    range.className = "audio-range";
+    range.min = "0";
+    range.max = "100";
+    range.value = "0";
+    range.setAttribute("aria-label", "Audio progress");
+
+    const timeEl = document.createElement("div");
+    timeEl.className = "audio-time";
+
+    progressRow.append(range, timeEl);
+    card.append(top, progressRow);
+
+    if (item.isPreview) {
+      playBtn.disabled = true;
+      playBtn.setAttribute("aria-label", "Audio player layout placeholder");
+      range.disabled = true;
+      timeEl.textContent = "--:-- / --:--";
+    } else {
+      timeEl.textContent = "0:00 / --:--";
+      const audio = new Audio();
+      audio.preload = "none";
+
+      let loaded = false;
+      function syncTime() {
+        const dur = Number.isFinite(audio.duration) ? audio.duration : 0;
+        const cur = audio.currentTime || 0;
+        if (dur > 0) {
+          range.value = String(Math.min(100, (cur / dur) * 100));
+          timeEl.textContent = `${formatDuration(cur)} / ${formatDuration(dur)}`;
+        } else {
+          timeEl.textContent = `${formatDuration(cur)} / --:--`;
+        }
+      }
+
+      audio.addEventListener("loadedmetadata", syncTime);
+      audio.addEventListener("timeupdate", syncTime);
+      audio.addEventListener("ended", () => {
+        card.classList.remove("is-playing");
+        playBtn.classList.remove("playing");
+        playBtn.textContent = "▶";
+        range.value = "0";
+        if (appState.activeAudio && appState.activeAudio.audio === audio) {
+          appState.activeAudio = null;
+        }
+      });
+      audio.addEventListener("error", () => {
+        card.classList.remove("is-playing");
+        playBtn.disabled = true;
+        playBtn.classList.remove("playing");
+        playBtn.textContent = "!";
+        timeEl.textContent = "Unavailable";
+      });
+
+      playBtn.addEventListener("click", async () => {
+        if (!item.src) return;
+        if (appState.activeAudio && appState.activeAudio.audio === audio) {
+          if (audio.paused) {
+            await audio.play().catch(() => {});
+            card.classList.add("is-playing");
+            playBtn.classList.add("playing");
+            playBtn.textContent = "❚❚";
+          } else {
+            audio.pause();
+            card.classList.remove("is-playing");
+            playBtn.classList.remove("playing");
+            playBtn.textContent = "▶";
+          }
+          return;
+        }
+
+        stopActiveAudio();
+        if (!loaded) {
+          audio.src = item.src;
+          loaded = true;
+        }
+        appState.activeAudio = { audio, timer: null, button: playBtn, card };
+        card.classList.add("is-playing");
+        playBtn.classList.add("playing");
+        playBtn.textContent = "❚❚";
+        try {
+          await audio.play();
+        } catch {
+          card.classList.remove("is-playing");
+          playBtn.classList.remove("playing");
+          playBtn.textContent = "▶";
+          if (appState.activeAudio && appState.activeAudio.audio === audio) {
+            appState.activeAudio = null;
+          }
+        }
+      });
+
+      range.addEventListener("input", () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = (Number(range.value) / 100) * audio.duration;
+        }
+      });
+    }
+
+    if (editing && !item.isPreview) {
+      const editorKey = `memory-${item.id}`;
+      const bar = document.createElement("div");
+      bar.className = "owner-card-bar";
+      bar.style.marginTop = "4px";
+      bar.style.background = "transparent";
+      bar.style.padding = "8px 0 0";
+
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "edit-chip";
+      editBtn.textContent = "Edit Title";
+      editBtn.addEventListener("click", () => {
+        appState.activeTitleEditor = { key: editorKey, value: item.title || "" };
+        renderPublicHome();
+      });
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "edit-chip danger";
+      delBtn.textContent = "Delete";
+      delBtn.addEventListener("click", () => {
+        openDeleteMemoryModal(frameCode, data, session, item);
+      });
+
+      bar.append(editBtn, delBtn);
+      card.append(bar);
+
+      if (appState.activeTitleEditor && appState.activeTitleEditor.key === editorKey) {
+        card.append(createInlineTitleEditor({
+          key: editorKey,
+          initialValue: appState.activeTitleEditor.value,
+          placeholder: "Recording title",
+          onCancel: () => {
+            appState.activeTitleEditor = null;
+            renderPublicHome();
+          },
+          onSave: async newTitle => {
+            await apiRequest(`/api/memories/${encodeURIComponent(item.id)}`, {
+              method: "PUT",
+              token: session.token,
+              json: {
+                title: newTitle,
+                caption: newTitle,
+                description: item.description || "",
+                collectionId: null,
+                collection_id: null
+              }
+            });
+            appState.activeTitleEditor = null;
+            await enterAuthenticatedWorkspace(frameCode, data, session, true);
+          }
+        }));
+      }
+    }
+
+    listEl.append(card);
+  });
+}
+
+function renderPublicHome() {
+  const data = appState.publicData;
+  if (!data) return;
+
+  hideAllViews();
+  appState.activeCollectionId = null;
+
+  const editing = isEditingActive();
+  const isEmptyArchive = Boolean(data.isPreview || !data.hasRealMemories);
+  const tpl = isEmptyArchive ? createTemplatePreviewData() : null;
+
+  const displayFamilyName = data.space.familyName || (tpl ? tpl.space.familyName : "Memory Space");
+  const displayTagline = data.space.tagline || (isEmptyArchive && tpl ? tpl.space.tagline : "");
+  const displayOccasion = data.space.occasionTitle || (isEmptyArchive && tpl ? tpl.space.occasionTitle : "");
+  const displayDescription = data.space.description || (isEmptyArchive && tpl ? tpl.space.description : "");
+
+  $("brandHeader").textContent = "WARSTREET PRESENTS";
+  document.title = editing
+    ? `Edit ${displayFamilyName} | Warstreet Memory`
+    : `${displayFamilyName} | Warstreet Memory`;
+
+  $("familyName").textContent = displayFamilyName;
+  const taglineEl = $("familyTagline");
+  taglineEl.textContent = displayTagline;
+  taglineEl.classList.toggle("hidden", !displayTagline);
+
+  // Main Hero Title Editor
+  const heroTitleControls = $("heroTitleControls");
+  heroTitleControls.innerHTML = "";
+  if (editing) {
+    if (appState.activeTitleEditor && appState.activeTitleEditor.key === "hero-title") {
+      heroTitleControls.append(createInlineTitleEditor({
+        key: "hero-title",
+        initialValue: appState.activeTitleEditor.value,
+        placeholder: "Memory space title",
+        onCancel: () => {
+          appState.activeTitleEditor = null;
+          renderPublicHome();
+        },
+        onSave: async newTitle => {
+          await apiRequest(`/api/spaces/${encodeURIComponent(data.space.id)}`, {
+            method: "PUT",
+            token: appState.ownerSession.token,
+            json: { title: newTitle, familyName: newTitle }
+          });
+          appState.activeTitleEditor = null;
+          await enterAuthenticatedWorkspace(appState.ownerFrameCode, data, appState.ownerSession, true);
+        }
+      }));
+    } else {
+      const editTitleBtn = document.createElement("button");
+      editTitleBtn.type = "button";
+      editTitleBtn.className = "edit-chip";
+      editTitleBtn.textContent = "Edit Title";
+      editTitleBtn.addEventListener("click", () => {
+        appState.activeTitleEditor = { key: "hero-title", value: displayFamilyName };
+        renderPublicHome();
+      });
+      heroTitleControls.append(editTitleBtn);
+    }
+    heroTitleControls.classList.remove("hidden");
+  } else {
+    heroTitleControls.classList.add("hidden");
+  }
+
+  // Featured Photograph + Direct Upload Image
+  renderFeaturedMedia(
+    data.space.featuredPhoto,
+    displayOccasion || displayFamilyName
+  );
+
+  const heroMediaEditBar = $("heroMediaEditBar");
+  heroMediaEditBar.innerHTML = "";
+  if (editing) {
+    heroMediaEditBar.append(createNativeUploadButton({
+      label: "Upload Image",
+      accept: "image/*",
+      multiple: false,
+      statusKey: "hero",
+      onFiles: files => handleDirectSectionUpload({
+        files: files.slice(0, 1),
+        kind: "photo",
+        statusKey: "hero",
+        isFeaturedPhoto: true
+      })
+    }));
+    heroMediaEditBar.classList.remove("hidden");
+  } else {
+    heroMediaEditBar.classList.add("hidden");
+  }
+  renderUploadStatusBox($("heroUploadStatus"), "hero");
+
+  // Occasion Title + Edit Title
+  const featureTitleEl = $("featureTitle");
+  featureTitleEl.textContent = displayOccasion;
+  featureTitleEl.classList.toggle("hidden", !displayOccasion && !editing);
+
+  const occasionTitleControls = $("occasionTitleControls");
+  occasionTitleControls.innerHTML = "";
+  if (editing) {
+    if (appState.activeTitleEditor && appState.activeTitleEditor.key === "hero-occasion") {
+      occasionTitleControls.append(createInlineTitleEditor({
+        key: "hero-occasion",
+        initialValue: appState.activeTitleEditor.value,
+        placeholder: "Occasion title",
+        onCancel: () => {
+          appState.activeTitleEditor = null;
+          renderPublicHome();
+        },
+        onSave: async newTitle => {
+          await apiRequest(`/api/spaces/${encodeURIComponent(data.space.id)}`, {
+            method: "PUT",
+            token: appState.ownerSession.token,
+            json: { occasionTitle: newTitle, occasion_title: newTitle }
+          });
+          appState.activeTitleEditor = null;
+          await enterAuthenticatedWorkspace(appState.ownerFrameCode, data, appState.ownerSession, true);
+        }
+      }));
+    } else {
+      const editOccBtn = document.createElement("button");
+      editOccBtn.type = "button";
+      editOccBtn.className = "edit-chip";
+      editOccBtn.textContent = "Edit Title";
+      editOccBtn.addEventListener("click", () => {
+        appState.activeTitleEditor = { key: "hero-occasion", value: displayOccasion };
+        renderPublicHome();
+      });
+      occasionTitleControls.append(editOccBtn);
+    }
+    occasionTitleControls.classList.remove("hidden");
+  } else {
+    occasionTitleControls.classList.add("hidden");
+  }
+
+  const featureCopyEl = $("featureCopy");
+  featureCopyEl.textContent = displayDescription;
+  featureCopyEl.classList.toggle("hidden", !displayDescription);
+
+  // Collections (4 primary cards with Edit Title & Upload Images)
+  const collectionsSection = $("collectionsSection");
+  const grid = $("collectionGrid");
+  grid.innerHTML = "";
+  collectionsSection.classList.remove("hidden");
+  $("collectionsHeading").textContent = "Collections";
+  $("collectionsSubmeta").textContent = "04 Collections";
+
+  data.collections.slice(0, PRIMARY_COLLECTION_COUNT).forEach((col, idx) => {
+    const fallbackCol = tpl ? tpl.collections[idx] : null;
+    const colTitle = col.name || (fallbackCol ? fallbackCol.name : DEFAULT_COLLECTION_NAMES[idx]);
+    const colDesc = col.description || (isEmptyArchive && fallbackCol ? fallbackCol.description : "");
+    const photoCountLabel = `${String(col.photoCount || 0).padStart(2, "0")}/${MAX_COLLECTION_PHOTOS}`;
+    const colEditorKey = `collection-${col.id}`;
+    const colStatusKey = `collection-${col.id}`;
+
+    const tile = document.createElement("article");
+    tile.className = "tile";
+
+    const coverWrap = document.createElement("div");
+    coverWrap.className = "cover-wrap";
+
+    if (col.cover) {
+      const img = document.createElement("img");
+      img.className = "cover";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.alt = colTitle;
+      img.src = col.cover;
+      img.addEventListener("error", () => {
+        const fb = document.createElement("div");
+        fb.className = "cover-fallback";
+        fb.innerHTML = `<span class="cover-fallback-label">Collection 0${idx + 1}</span>`;
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "cover-fallback-title";
+        titleSpan.textContent = colTitle;
+        fb.append(titleSpan);
+        img.replaceWith(fb);
+      }, { once: true });
+      coverWrap.append(img);
+    } else {
+      const coverBox = document.createElement("div");
+      coverBox.className = "cover-fallback";
+      const label = document.createElement("span");
+      label.className = "cover-fallback-label";
+      label.textContent = `Collection 0${idx + 1}`;
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "cover-fallback-title";
+      nameSpan.textContent = colTitle;
+      coverBox.append(label, nameSpan);
+      coverWrap.append(coverBox);
+    }
+    tile.append(coverWrap);
+
+    const body = document.createElement("div");
+    body.className = "tile-body";
+
+    const topRow = document.createElement("div");
+    topRow.className = "tile-top";
+    const h3 = document.createElement("h3");
+    h3.textContent = colTitle;
+    const countSpan = document.createElement("span");
+    countSpan.className = "tile-count";
+    countSpan.textContent = photoCountLabel;
+    topRow.append(h3, countSpan);
+    body.append(topRow);
+
+    if (colDesc) {
+      const p = document.createElement("p");
+      p.textContent = colDesc;
+      body.append(p);
+    }
+
+    if (editing && appState.activeTitleEditor && appState.activeTitleEditor.key === colEditorKey) {
+      body.append(createInlineTitleEditor({
+        key: colEditorKey,
+        initialValue: appState.activeTitleEditor.value,
+        placeholder: "Collection title",
+        onCancel: () => {
+          appState.activeTitleEditor = null;
+          renderPublicHome();
+        },
+        onSave: async newTitle => {
+          const updatedCollections = data.collections.slice(0, PRIMARY_COLLECTION_COUNT).map(c => ({
+            id: c.persisted ? c.id : undefined,
+            name: c.id === col.id ? newTitle : c.name,
+            description: c.description || "",
+            cover: c.cover || undefined,
+            coverUrl: c.cover || undefined,
+            cover_url: c.cover || undefined
+          }));
+          await apiRequest(`/api/spaces/${encodeURIComponent(data.space.id)}`, {
+            method: "PUT",
+            token: appState.ownerSession.token,
+            json: { collections: updatedCollections }
+          });
+          appState.activeTitleEditor = null;
+          await enterAuthenticatedWorkspace(appState.ownerFrameCode, data, appState.ownerSession, true);
+        }
+      }));
+    }
+
+    if (editing) {
+      const statusBox = document.createElement("div");
+      statusBox.setAttribute("data-status-key", colStatusKey);
+      renderUploadStatusBox(statusBox, colStatusKey);
+      body.append(statusBox);
+    }
+
+    tile.append(body);
+
+    if (editing) {
+      const cardBar = document.createElement("div");
+      cardBar.className = "owner-card-bar";
+
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "edit-chip";
+      editBtn.textContent = "Edit Title";
+      editBtn.addEventListener("click", e => {
+        e.stopPropagation();
+        appState.activeTitleEditor = { key: colEditorKey, value: colTitle };
+        renderPublicHome();
+      });
+
+      const uploadBtn = createNativeUploadButton({
+        label: col.photoCount >= MAX_COLLECTION_PHOTOS ? "10/10 Full" : "Upload Images",
+        accept: "image/*",
+        multiple: true,
+        statusKey: colStatusKey,
+        onFiles: files => handleDirectSectionUpload({
+          files,
+          kind: "photo",
+          statusKey: colStatusKey,
+          collectionId: col.id
+        })
+      });
+      if (col.photoCount >= MAX_COLLECTION_PHOTOS) {
+        const innerBtn = uploadBtn.querySelector("button");
+        if (innerBtn) innerBtn.disabled = true;
+      }
+
+      cardBar.append(editBtn, uploadBtn);
+      tile.append(cardBar);
+    }
+
+    tile.addEventListener("click", () => openCollection(col.id));
+    grid.append(tile);
+  });
+
+  // Moments visual gallery layout (keeps full template slots when empty)
+  const standaloneSection = $("standaloneSection");
+  const standaloneGallery = $("standaloneGallery");
+  const momentsControls = $("momentsControls");
+  standaloneGallery.innerHTML = "";
+  momentsControls.innerHTML = "";
+
+  const momentsItems = data.standaloneVisual.length > 0
+    ? data.standaloneVisual
+    : (isEmptyArchive ? tpl.standaloneVisual : []);
+
+  if (editing) {
+    momentsControls.append(
+      createNativeUploadButton({
+        label: "Upload Image",
+        accept: "image/*",
+        multiple: true,
+        statusKey: "moments",
+        onFiles: files => handleDirectSectionUpload({
+          files,
+          kind: "photo",
+          statusKey: "moments"
+        })
+      }),
+      createNativeUploadButton({
+        label: "Upload Video",
+        accept: "video/*",
+        multiple: false,
+        statusKey: "moments",
+        onFiles: files => handleDirectSectionUpload({
+          files: files.slice(0, 1),
+          kind: "video",
+          statusKey: "moments"
+        })
+      })
+    );
+    momentsControls.classList.remove("hidden");
+  } else {
+    momentsControls.classList.add("hidden");
+  }
+  renderUploadStatusBox($("momentsUploadStatus"), "moments");
+
+  if (momentsItems.length > 0 || editing) {
+    standaloneSection.classList.remove("hidden");
+    momentsItems.forEach((item, idx) => {
+      standaloneGallery.append(createVisualMediaCard(item, momentsItems, idx));
+    });
+  } else {
+    standaloneSection.classList.add("hidden");
+  }
+
+  // Dedicated VOICES & SOUNDS audio experience
+  const audioItems = data.audioMemories.length > 0
+    ? data.audioMemories
+    : (isEmptyArchive ? tpl.audioMemories : []);
+  renderAudioSection(audioItems);
+
+  syncOwnerBars();
+  $("homeView").classList.remove("hidden");
+  observeReveals($("homeView"));
+}
+
+function openCollection(collectionId) {
+  const data = appState.publicData;
+  if (!data) return;
+  const colIndex = data.collections.findIndex(c => c.id === collectionId);
+  if (colIndex === -1) {
+    renderPublicHome();
+    return;
+  }
+
+  const editing = isEditingActive();
+  const col = data.collections[colIndex];
+  const isEmptyArchive = Boolean(data.isPreview || !data.hasRealMemories);
+  const tpl = isEmptyArchive ? createTemplatePreviewData() : null;
+  const fallbackCol = tpl ? tpl.collections[colIndex] : null;
+  const colTitle = col.name || (fallbackCol ? fallbackCol.name : "Collection");
+  const colStatusKey = `collection-${col.id}`;
+  const colEditorKey = `collection-view-${col.id}`;
+
+  hideAllViews();
+  appState.activeCollectionId = collectionId;
+  $("collectionTitle").textContent = colTitle;
+  $("collectionFamilyBrand").textContent = (data.space.familyName || "Family Memory Space").toUpperCase();
+
+  const descEl = $("collectionDescription");
+  const colDesc = col.description || (isEmptyArchive && fallbackCol ? fallbackCol.description : "");
+  descEl.textContent = colDesc;
+  descEl.classList.toggle("hidden", !colDesc);
+
+  const colTitleEditor = $("collectionTitleEditor");
+  colTitleEditor.innerHTML = "";
+  if (editing && appState.activeTitleEditor && appState.activeTitleEditor.key === colEditorKey) {
+    colTitleEditor.append(createInlineTitleEditor({
+      key: colEditorKey,
+      initialValue: appState.activeTitleEditor.value,
+      placeholder: "Collection title",
+      onCancel: () => {
+        appState.activeTitleEditor = null;
+        openCollection(col.id);
+      },
+      onSave: async newTitle => {
+        const updatedCollections = data.collections.slice(0, PRIMARY_COLLECTION_COUNT).map(c => ({
+          id: c.persisted ? c.id : undefined,
+          name: c.id === col.id ? newTitle : c.name,
+          description: c.description || "",
+          cover: c.cover || undefined,
+          coverUrl: c.cover || undefined,
+          cover_url: c.cover || undefined
+        }));
+        await apiRequest(`/api/spaces/${encodeURIComponent(data.space.id)}`, {
+          method: "PUT",
+          token: appState.ownerSession.token,
+          json: { collections: updatedCollections }
+        });
+        appState.activeTitleEditor = null;
+        await enterAuthenticatedWorkspace(appState.ownerFrameCode, data, appState.ownerSession, true);
+      }
+    }));
+    colTitleEditor.classList.remove("hidden");
+  } else {
+    colTitleEditor.classList.add("hidden");
+  }
+
+  const colActions = $("collectionOwnerActions");
+  colActions.innerHTML = "";
+  if (editing) {
+    const countSpan = document.createElement("span");
+    countSpan.className = "badge";
+    countSpan.textContent = `${String(col.photoCount || 0).padStart(2, "0")}/${MAX_COLLECTION_PHOTOS}`;
+
+    const editColBtn = document.createElement("button");
+    editColBtn.type = "button";
+    editColBtn.className = "edit-chip";
+    editColBtn.textContent = "Edit Title";
+    editColBtn.addEventListener("click", () => {
+      appState.activeTitleEditor = { key: colEditorKey, value: colTitle };
+      openCollection(col.id);
+    });
+
+    const uploadBtn = createNativeUploadButton({
+      label: col.photoCount >= MAX_COLLECTION_PHOTOS ? "10/10 Full" : "Upload Images",
+      accept: "image/*",
+      multiple: true,
+      statusKey: colStatusKey,
+      onFiles: files => handleDirectSectionUpload({
+        files,
+        kind: "photo",
+        statusKey: colStatusKey,
+        collectionId: col.id
+      })
+    });
+    if (col.photoCount >= MAX_COLLECTION_PHOTOS) {
+      const innerBtn = uploadBtn.querySelector("button");
+      if (innerBtn) innerBtn.disabled = true;
+    }
+
+    colActions.append(countSpan, editColBtn, uploadBtn);
+    colActions.classList.remove("hidden");
+  } else {
+    colActions.classList.add("hidden");
+  }
+
+  renderUploadStatusBox($("collectionUploadStatus"), colStatusKey);
+
+  const gallery = $("gallery");
+  gallery.innerHTML = "";
+  const itemsToRender = col.media.length > 0
+    ? col.media
+    : (isEmptyArchive && fallbackCol ? fallbackCol.media : []);
+
+  if (!itemsToRender.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "No photographs in this collection yet.";
+    gallery.append(empty);
+  } else {
+    itemsToRender.forEach((item, idx) => {
+      gallery.append(createVisualMediaCard(item, itemsToRender, idx, { collectionContext: col }));
+    });
+  }
+
+  syncOwnerBars();
+  $("collectionView").classList.remove("hidden");
+  observeReveals($("collectionView"));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function loadPublicFrame(frameCode) {
+  appState.ownerEditMode = false;
+  appState.ownerPreviewMode = false;
+  appState.ownerSession = null;
+  appState.activeTitleEditor = null;
+  appState.uploadStatus = {};
+  appState.publicData = null;
+
+  showStatus("Loading memory space", "Opening archive...");
+  try {
+    const raw = await apiRequest(`/api/frames/${encodeURIComponent(frameCode)}`);
+    const normalized = normalizeFrameResponse(raw, frameCode);
+    appState.publicData = normalized;
+    renderPublicHome();
+  } catch (err) {
+    showStatus(
+      "Memory space unavailable",
+      err.message || "This memory frame could not be loaded right now.",
+      [{ label: "Try again", onClick: () => loadPublicFrame(frameCode) }]
+    );
+  }
+}
+
+/* ==========================================================================
+   7. IMMERSIVE FULL-SCREEN LIGHTBOX (Photos + Videos + Swipe + Position)
+   ========================================================================== */
+function openLightbox(items, startIndex) {
+  if (!items || !items.length) return;
+  appState.lightbox.items = items;
+  appState.lightbox.index = Math.max(0, Math.min(startIndex, items.length - 1));
+  renderLightboxItem();
+  $("lightbox").classList.remove("hidden");
+}
+
+function renderLightboxItem() {
+  const { items, index } = appState.lightbox;
+  const item = items[index];
+  if (!item) return;
+
+  $("lightboxCounter").textContent = `${index + 1} of ${items.length}`;
+  $("lightboxPrev").classList.toggle("hidden", items.length <= 1);
+  $("lightboxNext").classList.toggle("hidden", items.length <= 1);
+
+  const wrap = $("lightboxMediaWrap");
+  wrap.innerHTML = "";
+
+  if (item.isPreview) {
+    const box = document.createElement("div");
+    box.className = "lightbox-preview-frame";
+    const strong = document.createElement("strong");
+    strong.textContent = item.kind === "video" ? "Video Frame" : "Photograph Frame";
+    const span = document.createElement("span");
+    span.textContent = item.title || (item.kind === "video" ? "Video Memory" : "Photograph");
+    box.append(strong, span);
+    wrap.append(box);
+  } else if (item.kind === "video") {
+    const vid = document.createElement("video");
+    vid.className = "lightbox-media";
+    vid.src = item.src;
+    vid.controls = true;
+    vid.autoplay = true;
+    vid.playsInline = true;
+    vid.preload = "metadata";
+    wrap.append(vid);
+  } else {
+    const img = document.createElement("img");
+    img.className = "lightbox-media";
+    img.src = item.src;
+    img.alt = item.title || "Selected memory";
+    wrap.append(img);
+  }
+
+  const cap = $("lightboxCaption");
+  cap.innerHTML = "";
+  if (item.title) {
+    const h3 = document.createElement("h3");
+    h3.textContent = item.title;
+    cap.append(h3);
+  }
+  if (item.description) {
+    const p = document.createElement("p");
+    p.textContent = item.description;
+    cap.append(p);
+  }
+}
+
+function stepLightbox(delta) {
+  const { items, index } = appState.lightbox;
+  if (items.length <= 1) return;
+  appState.lightbox.index = (index + delta + items.length) % items.length;
+  renderLightboxItem();
+}
+
+function closeLightbox() {
+  $("lightbox").classList.add("hidden");
+  $("lightboxMediaWrap").innerHTML = "";
+}
+
+// Swipe support for mobile lightbox
+let touchStartX = null;
+$("lightboxStage").addEventListener("touchstart", e => {
+  if (e.touches && e.touches.length === 1) {
+    touchStartX = e.touches[0].clientX;
+  }
+}, { passive: true });
+
+$("lightboxStage").addEventListener("touchend", e => {
+  if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  touchStartX = null;
+  if (Math.abs(dx) > 45) {
+    stepLightbox(dx < 0 ? 1 : -1);
+  }
+}, { passive: true });
+
+$("lightboxPrev").addEventListener("click", () => stepLightbox(-1));
+$("lightboxNext").addEventListener("click", () => stepLightbox(1));
+$("closeLightbox").addEventListener("click", closeLightbox);
+$("lightbox").addEventListener("click", e => {
+  if (e.target === $("lightbox") || e.target === $("lightboxStage")) closeLightbox();
+});
+
+/* ==========================================================================
+   8. ORDER MEMORY MODAL (Preserved)
+   ========================================================================== */
+function closeModal() {
+  if (typeof appState.modalCleanup === "function") {
+    try { appState.modalCleanup(); } catch {}
+    appState.modalCleanup = null;
+  }
+  $("modal").classList.add("hidden");
+  $("modalBody").innerHTML = "";
+}
+
+function openOrderMemoryModal() {
+  $("modalTitle").textContent = "Another moment worth keeping.";
+  const body = $("modalBody");
+  body.innerHTML = "";
+
+  const intro = document.createElement("p");
+  intro.className = "modal-copy";
+  intro.textContent = "Request another personalised memory frame for a special occasion.";
+  body.append(intro);
+
+  const form = document.createElement("form");
+  form.noValidate = true;
+
+  const occasionField = document.createElement("label");
+  occasionField.className = "field";
+  occasionField.innerHTML = "<span>Occasion *</span>";
+  const occasionSelect = document.createElement("select");
+  occasionSelect.name = "occasion";
+  ORDER_OCCASIONS.forEach(name => {
+    const opt = document.createElement("option");
+    opt.value = name;
+    opt.textContent = name;
+    occasionSelect.append(opt);
+  });
+  occasionField.append(occasionSelect);
+
+  const nameField = document.createElement("label");
+  nameField.className = "field";
+  nameField.innerHTML = '<span>Full name *</span><input type="text" name="fullName" autocomplete="name" required>';
+
+  const phoneField = document.createElement("label");
+  phoneField.className = "field";
+  phoneField.innerHTML = '<span>Contact number *</span><input type="tel" name="contactNumber" autocomplete="tel" required>';
+
+  const descField = document.createElement("label");
+  descField.className = "field";
+  descField.innerHTML = '<span>Brief description *</span><textarea name="briefDescription" required></textarea>';
+
+  const notesField = document.createElement("label");
+  notesField.className = "field";
+  notesField.innerHTML = '<span>Additional instructions (optional)</span><textarea name="additionalInstructions"></textarea>';
+
+  const errorEl = document.createElement("p");
+  errorEl.className = "form-error hidden";
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "btn mutedbtn";
+  closeBtn.textContent = "Close";
+  closeBtn.addEventListener("click", closeModal);
+
+  const submitBtn = document.createElement("button");
+  submitBtn.type = "submit";
+  submitBtn.className = "btn primary";
+  submitBtn.textContent = "Submit Frame Request";
+  actions.append(closeBtn, submitBtn);
+
+  form.append(occasionField, nameField, phoneField, descField, notesField, errorEl, actions);
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const fullName = String(fd.get("fullName") || "").trim();
+    const contactNumber = String(fd.get("contactNumber") || "").trim();
+    const occasion = String(fd.get("occasion") || "").trim();
+    const briefDescription = String(fd.get("briefDescription") || "").trim();
+    const additionalInstructions = String(fd.get("additionalInstructions") || "").trim();
+
+    if (!fullName || !contactNumber || !occasion || !briefDescription) {
+      errorEl.textContent = "Please complete full name, contact number, occasion and brief description.";
+      errorEl.classList.remove("hidden");
+      return;
+    }
+
+    window.dispatchEvent(new CustomEvent("warstreet:frame-request", {
+      detail: {
+        frameCode: appState.publicData?.frame?.code || "",
+        frameId: appState.publicData?.frame?.id || "",
+        occasion,
+        fullName,
+        contactNumber,
+        briefDescription,
+        additionalInstructions
+      }
+    }));
+
+    body.innerHTML = "";
+    const msg = document.createElement("p");
+    msg.className = "modal-copy";
+    msg.textContent = `Your request details for ${occasion} have been prepared. Direct frame order submission requires a dedicated order endpoint on the Worker.`;
+    const doneActions = document.createElement("div");
+    doneActions.className = "actions";
+    const doneClose = document.createElement("button");
+    doneClose.type = "button";
+    doneClose.className = "btn mutedbtn";
+    doneClose.textContent = "Close";
+    doneClose.addEventListener("click", closeModal);
+    doneActions.append(doneClose);
+    body.append(msg, doneActions);
+  });
+
+  body.append(form);
+  $("modal").classList.remove("hidden");
+}
+
+/* ==========================================================================
+   9. OWNER EXPERIENCE (/:frameCode/manage — Same Template View & Edit Modes)
+   ========================================================================== */
+function attachPasswordToggle(rowEl) {
+  const input = rowEl && rowEl.querySelector("input");
+  const btn = rowEl && rowEl.querySelector(".password-toggle");
+  if (!input || !btn) return;
+  btn.addEventListener("click", () => {
+    const nextType = input.type === "password" ? "text" : "password";
+    input.type = nextType;
+    btn.textContent = nextType === "password" ? "Show" : "Hide";
+  });
+}
+
+function validateClaimTokenState(claimToken, frameData) {
+  const token = String(claimToken || "").trim();
+  if (!token) {
+    return {
+      present: false,
+      valid: false,
+      message: "Open your frame's activation link to register a new owner account."
+    };
+  }
+  if (/[\s<>"]/.test(token)) {
+    return {
+      present: true,
+      valid: false,
+      message: "This activation link appears malformed. Scan your frame QR code again."
+    };
+  }
+  if (frameData?.frame?.claimValid === false || frameData?.frame?.claimError) {
+    return {
+      present: true,
+      valid: false,
+      message: frameData.frame.claimError || "This activation link is invalid or has already been used."
+    };
+  }
+  return {
+    present: true,
+    valid: true,
+    token,
+    message: "Secure frame activation link verified."
+  };
+}
+
+async function loadManageRoute(frameCode = "", claimTokenArg = "") {
+  appState.ownerEditMode = false;
+  appState.ownerPreviewMode = false;
+  appState.ownerFrameCode = frameCode;
+  appState.activeTitleEditor = null;
+  appState.uploadStatus = {};
+
+  const claimToken = String(claimTokenArg || getClaimTokenFromUrl() || "").trim();
+  const existingSession = getOwnerSession();
+
+  // Enforce occasion confirmation before exposing owner memory dashboard
+  if (existingSession && existingSession.pendingActivation && !existingSession.activationConfirmed) {
+    appState.ownerSession = existingSession;
+    const pendingFrame = existingSession.frameCode || frameCode || existingSession.pendingActivation.frameCode || "";
+    renderOccasionSelection(pendingFrame, existingSession);
+    return;
+  }
+
+  showStatus("Opening owner space", "Validating frame status...");
+  $("brandHeader").textContent = "WARSTREET PRESENTS";
+  document.title = frameCode ? `Frame ${frameCode} | Warstreet Memory` : "Owner Portal | Warstreet Memory";
+
+  let frameData = null;
+  let unavailableMessage = "";
+  let frameAlreadyActivated = false;
+
+  if (frameCode) {
+    try {
+      const qs = claimToken ? `?claim=${encodeURIComponent(claimToken)}` : "";
+      const raw = await apiRequest(`/api/frames/${encodeURIComponent(frameCode)}${qs}`);
+      frameData = normalizeFrameResponse(raw, frameCode);
+      appState.manageData = frameData;
+      frameAlreadyActivated = Boolean(frameData.frame.claimed || frameData.frame.activated);
+    } catch (err) {
+      unavailableMessage = err.message || `Frame ${frameCode} is currently unavailable.`;
+      if (/already/i.test(unavailableMessage) && /activat|claim|used/i.test(unavailableMessage)) {
+        frameAlreadyActivated = true;
+      }
+    }
+  } else if (existingSession && (existingSession.frameCode || existingSession.spaceId)) {
+    const resolvedCode = existingSession.frameCode || "";
+    await enterAuthenticatedWorkspace(resolvedCode, null, existingSession, Boolean(resolvedCode));
+    return;
+  }
+
+  if (frameAlreadyActivated) {
+    if (existingSession) {
+      await enterAuthenticatedWorkspace(frameCode, frameData, existingSession);
+      return;
+    }
+    renderManageAuth(
+      frameCode,
+      frameData,
+      "login",
+      "",
+      claimToken ? "This frame has already been activated. Sign in to manage your memory space." : "",
+      { present: false, valid: false, message: "" }
+    );
+    return;
+  }
+
+  if (!frameCode && !claimToken) {
+    renderManageAuth("", null, "login", "", "", validateClaimTokenState("", null));
+    return;
+  }
+
+  const claimState = validateClaimTokenState(claimToken, frameData);
+  renderManageAuth(
+    frameCode,
+    frameData,
+    "register",
+    claimState.present && !claimState.valid ? claimState.message : "",
+    unavailableMessage,
+    claimState
+  );
+}
+
+function renderManageAuth(
+  frameCode,
+  frameData,
+  initialTab = "register",
+  errorNotice = "",
+  infoNotice = "",
+  claimState = null
+) {
+  hideAllViews();
+  const root = $("manageView");
+  root.innerHTML = "";
+
+  const resolvedClaimState = claimState || validateClaimTokenState(getClaimTokenFromUrl(), frameData);
+  const resolvedFrameLabel = frameCode ? `Frame ${frameCode}` : "Owner Portal";
+
+  const bar = document.createElement("div");
+  bar.className = "manage-bar";
+  const barBadge = document.createElement("span");
+  barBadge.className = "badge";
+  barBadge.textContent = resolvedFrameLabel;
+  bar.append(barBadge);
+  if (frameCode) {
+    const viewBtn = document.createElement("button");
+    viewBtn.type = "button";
+    viewBtn.className = "btn small mutedbtn";
+    viewBtn.textContent = "Public View";
+    viewBtn.addEventListener("click", () => navigateTo(`/${encodeURIComponent(frameCode)}`));
+    bar.append(viewBtn);
+  }
+  root.append(bar);
+
+  const panel = document.createElement("div");
+  panel.className = "panel";
+
+  const tabs = document.createElement("div");
+  tabs.className = "auth-tabs";
+  const regTabBtn = document.createElement("button");
+  regTabBtn.type = "button";
+  regTabBtn.className = `auth-tab${initialTab === "register" ? " active" : ""}`;
+  regTabBtn.textContent = "Create Account";
+
+  const loginTabBtn = document.createElement("button");
+  loginTabBtn.type = "button";
+  loginTabBtn.className = `auth-tab${initialTab === "login" ? " active" : ""}`;
+  loginTabBtn.textContent = "Sign In";
+  tabs.append(regTabBtn, loginTabBtn);
+
+  const body = document.createElement("div");
+  panel.append(tabs, body);
+
+  function renderRegisterForm(errText = errorNotice) {
+    body.innerHTML = "";
+    const heading = document.createElement("h2");
+    heading.textContent = frameCode ? `Activate Frame ${frameCode}` : "Activate Memory Frame";
+
+    const infoEl = infoNotice ? document.createElement("p") : null;
+    if (infoEl) {
+      infoEl.className = "panel-sub";
+      infoEl.textContent = infoNotice;
+    }
+
+    const claimNotice = document.createElement("div");
+    claimNotice.className = `claim-status${
+      resolvedClaimState.present
+        ? (resolvedClaimState.valid ? " is-ok" : " is-error")
+        : ""
+    }`;
+    claimNotice.textContent = resolvedClaimState.message;
+
+    const form = document.createElement("form");
+    form.noValidate = true;
+    form.innerHTML = `
+      <label class="field"><span>Full name *</span><input type="text" name="fullName" autocomplete="name" required placeholder="Your full name"></label>
+      <label class="field"><span>Phone number *</span><input type="tel" name="phone" autocomplete="tel" required placeholder="Phone number"></label>
+      <label class="field">
+        <span>Password (min. 8 characters) *</span>
+        <div class="password-row">
+          <input type="password" name="password" autocomplete="new-password" required placeholder="At least 8 characters">
+          <button type="button" class="password-toggle">Show</button>
+        </div>
+      </label>
+      <label class="field">
+        <span>Confirm password *</span>
+        <div class="password-row">
+          <input type="password" name="confirmPassword" autocomplete="new-password" required placeholder="Re-enter your password">
+          <button type="button" class="password-toggle">Show</button>
+        </div>
+      </label>
+      <p class="form-error ${errText ? "" : "hidden"}"></p>
+      <div class="actions">
+        <button type="submit" class="btn primary">Create Account</button>
+      </div>
+    `;
+    form.querySelectorAll(".password-row").forEach(attachPasswordToggle);
+
+    const errEl = form.querySelector(".form-error");
+    if (errText) errEl.textContent = errText;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (!resolvedClaimState.valid) {
+      submitBtn.disabled = true;
+    }
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const fullName = String(fd.get("fullName") || "").trim();
+      const phone = String(fd.get("phone") || "").replace(/\s+/g, "").trim();
+      const password = String(fd.get("password") || "");
+      const confirmPassword = String(fd.get("confirmPassword") || "");
+      const claimToken = resolvedClaimState.token || getClaimTokenFromUrl();
+
+      if (!claimToken || !resolvedClaimState.valid) {
+        errEl.textContent = resolvedClaimState.message || "Missing or invalid frame claim token.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (!fullName || !phone || !password || !confirmPassword) {
+        errEl.textContent = "Please complete all required fields.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (password.length < 8) {
+        errEl.textContent = "Password must contain at least 8 characters.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (password !== confirmPassword) {
+        errEl.textContent = "Passwords do not match.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      errEl.classList.add("hidden");
+      submitBtn.disabled = true;
+      try {
+        const res = await apiRequest("/api/auth/activate", {
+          method: "POST",
+          json: {
+            claimToken,
+            fullName,
+            phone,
+            password
+          }
+        });
+
+        const token = res.token || res.sessionToken || res.accessToken || res.session?.token || res.data?.token || "";
+        if (!token) {
+          throw new Error("Account created, but no session token was returned. Please sign in.");
+        }
+
+        const activationId = String(
+          res.activationId ||
+          res.activation_id ||
+          res.activation?.id ||
+          res.data?.activationId ||
+          res.data?.activation_id ||
+          res.frame?.activationId ||
+          ""
+        ).trim();
+
+        const resolvedCode = String(
+          res.frameCode ||
+          res.frame_code ||
+          res.frame?.frame_code ||
+          res.frame?.frameCode ||
+          res.frame?.code ||
+          res.data?.frameCode ||
+          frameCode ||
+          ""
+        ).trim();
+
+        const resolvedSpaceId = String(
+          res.spaceId ||
+          res.space_id ||
+          res.space?.id ||
+          res.data?.spaceId ||
+          frameData?.space?.id ||
+          ""
+        ).trim();
+
+        const returnedOccasions = Array.isArray(res.occasions)
+          ? res.occasions
+          : (Array.isArray(res.data?.occasions) ? res.data.occasions : null);
+
+        const session = {
+          token,
+          phone,
+          fullName,
+          frameCode: resolvedCode,
+          spaceId: resolvedSpaceId,
+          activationConfirmed: false,
+          pendingActivation: {
+            activationId,
+            frameCode: resolvedCode,
+            spaceId: resolvedSpaceId,
+            occasions: returnedOccasions
+          }
+        };
+
+        saveOwnerSession(session);
+        renderOccasionSelection(resolvedCode, session);
+      } catch (err) {
+        submitBtn.disabled = false;
+        const msg = err.message || "Could not create account.";
+        errEl.textContent = msg;
+        errEl.classList.remove("hidden");
+        if (/already.*(used|activated|claimed)/i.test(msg)) {
+          claimNotice.className = "claim-status is-error";
+          claimNotice.textContent = msg;
+        }
+      }
+    });
+
+    if (infoEl) body.append(heading, infoEl, claimNotice, form);
+    else body.append(heading, claimNotice, form);
+  }
+
+  function renderLoginForm(errText = errorNotice) {
+    body.innerHTML = "";
+    const heading = document.createElement("h2");
+    heading.textContent = "Sign In";
+    const sub = infoNotice && initialTab === "login" ? document.createElement("p") : null;
+    if (sub) {
+      sub.className = "panel-sub";
+      sub.textContent = infoNotice;
+    }
+
+    const form = document.createElement("form");
+    form.noValidate = true;
+    form.innerHTML = `
+      <label class="field"><span>Phone number *</span><input type="tel" name="phone" autocomplete="tel" required placeholder="Phone number"></label>
+      <label class="field">
+        <span>Password *</span>
+        <div class="password-row">
+          <input type="password" name="password" autocomplete="current-password" required>
+          <button type="button" class="password-toggle">Show</button>
+        </div>
+      </label>
+      <p class="form-error ${errText ? "" : "hidden"}"></p>
+      <div class="actions">
+        <button type="submit" class="btn primary">Sign In</button>
+      </div>
+    `;
+    attachPasswordToggle(form.querySelector(".password-row"));
+
+    const errEl = form.querySelector(".form-error");
+    if (errText) errEl.textContent = errText;
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const phone = String(fd.get("phone") || "").replace(/\s+/g, "").trim();
+      const password = String(fd.get("password") || "");
+
+      if (!phone || !password) {
+        errEl.textContent = "Enter your phone number and password.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      errEl.classList.add("hidden");
+      submitBtn.disabled = true;
+      try {
+        const res = await apiRequest("/api/auth/login", {
+          method: "POST",
+          json: { phone, password }
+        });
+        const token = res.token || res.sessionToken || res.accessToken || res.session?.token || res.data?.token || "";
+        if (!token) throw new Error("Sign in succeeded without a session token.");
+
+        const resolvedCode = String(
+          res.frameCode ||
+          res.frame_code ||
+          res.frame?.frame_code ||
+          res.frame?.frameCode ||
+          res.frame?.code ||
+          res.data?.frameCode ||
+          frameCode ||
+          ""
+        ).trim();
+
+        const resolvedSpaceId = String(
+          res.spaceId ||
+          res.space_id ||
+          res.space?.id ||
+          res.data?.spaceId ||
+          frameData?.space?.id ||
+          ""
+        ).trim();
+
+        const requiresConfirmation = Boolean(
+          res.requiresOccasionSelection ||
+          res.requiresConfirmation ||
+          res.activationStatus === "pending" ||
+          res.frame?.status === "pending_confirmation"
+        );
+
+        const activationId = String(
+          res.activationId ||
+          res.activation_id ||
+          res.activation?.id ||
+          res.data?.activationId ||
+          ""
+        ).trim();
+
+        const session = {
+          token,
+          phone,
+          fullName: res.user?.fullName || res.user?.full_name || "",
+          frameCode: resolvedCode,
+          spaceId: resolvedSpaceId,
+          activationConfirmed: !requiresConfirmation,
+          pendingActivation: requiresConfirmation
+            ? {
+                activationId,
+                frameCode: resolvedCode,
+                spaceId: resolvedSpaceId,
+                occasions: Array.isArray(res.occasions) ? res.occasions : null
+              }
+            : null
+        };
+
+        saveOwnerSession(session);
+
+        if (requiresConfirmation) {
+          renderOccasionSelection(resolvedCode, session);
+          return;
+        }
+
+        await enterAuthenticatedWorkspace(resolvedCode, frameData, session, Boolean(resolvedCode && !frameData));
+      } catch (err) {
+        submitBtn.disabled = false;
+        errEl.textContent = err.message || "Incorrect phone number or password.";
+        errEl.classList.remove("hidden");
+      }
+    });
+
+    if (sub) body.append(heading, sub, form);
+    else body.append(heading, form);
+  }
+
+  regTabBtn.addEventListener("click", () => {
+    regTabBtn.classList.add("active");
+    loginTabBtn.classList.remove("active");
+    renderRegisterForm("");
+  });
+  loginTabBtn.addEventListener("click", () => {
+    loginTabBtn.classList.add("active");
+    regTabBtn.classList.remove("active");
+    renderLoginForm("");
+  });
+
+  if (initialTab === "login") renderLoginForm(errorNotice);
+  else renderRegisterForm(errorNotice);
+
+  root.append(panel);
+  root.classList.remove("hidden");
+}
+
+function renderOccasionSelection(frameCode, session) {
+  hideAllViews();
+  const root = $("manageView");
+  root.innerHTML = "";
+  appState.ownerSession = session;
+  appState.ownerFrameCode = frameCode || session.frameCode || "";
+
+  const bar = document.createElement("div");
+  bar.className = "manage-bar";
+  const barBadge = document.createElement("span");
+  barBadge.className = "badge";
+  barBadge.textContent = appState.ownerFrameCode ? `Frame ${appState.ownerFrameCode}` : "Frame Activation";
+  bar.append(barBadge);
+
+  const signOutBtn = document.createElement("button");
+  signOutBtn.type = "button";
+  signOutBtn.className = "btn small mutedbtn";
+  signOutBtn.textContent = "Sign out";
+  signOutBtn.addEventListener("click", async () => {
+    try {
+      await apiRequest("/api/auth/logout", { method: "POST", token: session.token });
+    } catch {}
+    clearOwnerSession();
+    loadManageRoute(appState.ownerFrameCode);
+  });
+  bar.append(signOutBtn);
+  root.append(bar);
+
+  const panel = document.createElement("div");
+  panel.className = "panel";
+
+  const heading = document.createElement("h2");
+  heading.textContent = "Choose Your Occasion";
+  const sub = document.createElement("p");
+  sub.className = "panel-sub";
+  sub.textContent = "Select the theme for this memory space and confirm your activation to begin curating.";
+
+  const pending = session.pendingActivation || {};
+  const rawList = Array.isArray(pending.occasions) && pending.occasions.length
+    ? pending.occasions
+    : OCCASION_CHOICES;
+
+  const choices = rawList.map(item => {
+    if (typeof item === "string") {
+      return {
+        key: item.toLowerCase().replace(/[^a-z0-9]+/g, "_"),
+        label: item,
+        description: ""
+      };
+    }
+    return {
+      key: String(item.occasionKey || item.key || item.slug || item.id || item.name || "").trim(),
+      label: String(item.label || item.name || item.title || item.occasionKey || item.key || "").trim(),
+      description: String(item.description || item.subtitle || "").trim()
+    };
+  }).filter(c => c.key && c.label);
+
+  let selectedKey = "";
+  const grid = document.createElement("div");
+  grid.className = "occasion-grid";
+
+  const errEl = document.createElement("p");
+  errEl.className = "form-error hidden";
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const confirmBtn = document.createElement("button");
+  confirmBtn.type = "button";
+  confirmBtn.className = "btn primary";
+  confirmBtn.textContent = "Confirm Activation";
+  confirmBtn.disabled = true;
+  actions.append(confirmBtn);
+
+  const cardButtons = [];
+  choices.forEach(choice => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "occasion-card";
+    card.setAttribute("data-occasion-key", choice.key);
+    card.setAttribute("aria-pressed", "false");
+
+    const title = document.createElement("h3");
+    title.className = "occasion-card-title";
+    title.textContent = choice.label;
+    card.append(title);
+
+    if (choice.description) {
+      const desc = document.createElement("p");
+      desc.className = "occasion-card-desc";
+      desc.textContent = choice.description;
+      card.append(desc);
+    }
+
+    card.addEventListener("click", () => {
+      selectedKey = choice.key;
+      errEl.classList.add("hidden");
+      confirmBtn.disabled = false;
+      cardButtons.forEach(b => {
+        const isSel = b === card;
+        b.classList.toggle("selected", isSel);
+        b.setAttribute("aria-pressed", isSel ? "true" : "false");
+      });
+    });
+
+    cardButtons.push(card);
+    grid.append(card);
+  });
+
+  confirmBtn.addEventListener("click", async () => {
+    if (!selectedKey) {
+      errEl.textContent = "Please choose an occasion before confirming.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+
+    errEl.classList.add("hidden");
+    confirmBtn.disabled = true;
+    try {
+      const confirmRes = await apiRequest("/api/auth/confirm-activation", {
+        method: "POST",
+        token: session.token,
+        json: {
+          activationId: pending.activationId || "",
+          occasionKey: selectedKey,
+          confirm: true
+        }
+      });
+
+      const confirmedCode = String(
+        confirmRes.frameCode ||
+        confirmRes.frame_code ||
+        confirmRes.frame?.frame_code ||
+        confirmRes.frame?.frameCode ||
+        confirmRes.frame?.code ||
+        confirmRes.data?.frameCode ||
+        appState.ownerFrameCode ||
+        ""
+      ).trim();
+
+      const confirmedSpaceId = String(
+        confirmRes.spaceId ||
+        confirmRes.space_id ||
+        confirmRes.space?.id ||
+        confirmRes.data?.spaceId ||
+        session.spaceId ||
+        pending.spaceId ||
+        ""
+      ).trim();
+
+      const updatedSession = {
+        ...session,
+        frameCode: confirmedCode,
+        spaceId: confirmedSpaceId,
+        activationConfirmed: true,
+        pendingActivation: null
+      };
+      saveOwnerSession(updatedSession);
+      stripClaimTokenFromUrl();
+
+      const preloaded = (confirmRes.space || confirmRes.frame)
+        ? normalizeFrameResponse(confirmRes, confirmedCode)
+        : null;
+
+      await enterAuthenticatedWorkspace(
+        confirmedCode,
+        preloaded,
+        updatedSession,
+        Boolean(confirmedCode && !preloaded)
+      );
+    } catch (err) {
+      confirmBtn.disabled = false;
+      errEl.textContent = err.message || "Could not confirm frame activation.";
+      errEl.classList.remove("hidden");
+    }
+  });
+
+  panel.append(heading, sub, grid, errEl, actions);
+  root.append(panel);
+  root.classList.remove("hidden");
+}
+
+async function enterAuthenticatedWorkspace(frameCode, frameData, session, refreshFrame = false) {
+  if (session && session.pendingActivation && !session.activationConfirmed) {
+    renderOccasionSelection(frameCode || session.frameCode || "", session);
+    return;
+  }
+
+  const effectiveCode = String(frameCode || session?.frameCode || "").trim();
+  let latestFrameData = frameData;
+  if ((refreshFrame || !latestFrameData) && effectiveCode) {
+    try {
+      const freshRaw = await apiRequest(`/api/frames/${encodeURIComponent(effectiveCode)}`);
+      latestFrameData = normalizeFrameResponse(freshRaw, effectiveCode);
+    } catch {}
+  }
+
+  const spaceId = latestFrameData?.space?.id || session?.spaceId || "";
+  if (!spaceId) {
+    clearOwnerSession();
+    renderManageAuth(effectiveCode, latestFrameData, "login", "No memory space is linked to this account yet.");
+    return;
+  }
+
+  try {
+    const ownerPayload = await apiRequest(`/api/spaces/${encodeURIComponent(spaceId)}/memories`, {
+      token: session.token
+    });
+    const merged = normalizeFrameResponse({
+      ...ownerPayload,
+      frame: ownerPayload.frame || latestFrameData?.frame,
+      space: ownerPayload.space || latestFrameData?.space,
+      collections: ownerPayload.collections || latestFrameData?.collections
+    }, effectiveCode);
+
+    if (effectiveCode && merged.frame.code && merged.frame.code.toLowerCase() !== effectiveCode.toLowerCase()) {
+      clearOwnerSession();
+      renderManageAuth(effectiveCode, frameData, "login", "Frame mismatch detected. Please sign in again.");
+      return;
+    }
+
+    const activeCode = merged.frame.code || effectiveCode;
+    const syncedSession = {
+      ...session,
+      frameCode: activeCode,
+      spaceId: merged.space.id || spaceId,
+      activationConfirmed: true,
+      pendingActivation: null
+    };
+    saveOwnerSession(syncedSession);
+
+    appState.manageData = merged;
+    appState.publicData = merged;
+    appState.ownerEditMode = true;
+    appState.ownerPreviewMode = false;
+    appState.ownerSession = syncedSession;
+    appState.ownerFrameCode = activeCode;
+
+    if (appState.activeCollectionId) {
+      openCollection(appState.activeCollectionId);
+    } else {
+      renderPublicHome();
+    }
+  } catch (err) {
+    if (err.status === 401 || err.status === 403) {
+      clearOwnerSession();
+      renderManageAuth(
+        effectiveCode,
+        frameData,
+        "login",
+        err.status === 403
+          ? "Your account does not own this frame."
+          : "Your session has expired. Please sign in again."
+      );
+      return;
+    }
+    showStatus(
+      "Unable to load owner workspace",
+      err.message || "Could not verify ownership for this frame.",
+      [{ label: "Try again", onClick: () => loadManageRoute(effectiveCode) }]
+    );
+  }
+}
+
+function createInlineAudioWidget({ src, title, description }) {
+  const box = document.createElement("div");
+  box.className = "audio-card";
+  box.style.padding = "12px 14px";
+  box.style.margin = "0";
+
+  const top = document.createElement("div");
+  top.className = "audio-top";
+
+  const playBtn = document.createElement("button");
+  playBtn.type = "button";
+  playBtn.className = "audio-play";
+  playBtn.setAttribute("aria-label", `Play ${title || "audio recording"}`);
+  playBtn.textContent = "▶";
+
+  const info = document.createElement("div");
+  info.className = "audio-info";
+  const t = document.createElement("p");
+  t.className = "audio-title";
+  t.style.fontSize = "17px";
+  t.textContent = title || "Audio Recording";
+  info.append(t);
+  if (description) {
+    const d = document.createElement("p");
+    d.className = "audio-desc";
+    d.textContent = description;
+    info.append(d);
+  }
+
+  const wave = document.createElement("div");
+  wave.className = "audio-wave";
+  wave.setAttribute("aria-hidden", "true");
+  wave.innerHTML = "<span></span><span></span><span></span><span></span><span></span>";
+  top.append(playBtn, info, wave);
+
+  const progressRow = document.createElement("div");
+  progressRow.className = "audio-progress-row";
+  const range = document.createElement("input");
+  range.type = "range";
+  range.className = "audio-range";
+  range.min = "0";
+  range.max = "100";
+  range.value = "0";
+  range.setAttribute("aria-label", "Audio progress");
+  const timeEl = document.createElement("div");
+  timeEl.className = "audio-time";
+  timeEl.textContent = "0:00 / --:--";
+  progressRow.append(range, timeEl);
+
+  box.append(top, progressRow);
+
+  const audio = new Audio();
+  audio.preload = "metadata";
+  let loaded = false;
+  function syncTime() {
+    const dur = Number.isFinite(audio.duration) ? audio.duration : 0;
+    const cur = audio.currentTime || 0;
+    if (dur > 0) {
+      range.value = String(Math.min(100, (cur / dur) * 100));
+      timeEl.textContent = `${formatDuration(cur)} / ${formatDuration(dur)}`;
+    } else {
+      timeEl.textContent = `${formatDuration(cur)} / --:--`;
+    }
+  }
+  audio.addEventListener("loadedmetadata", syncTime);
+  audio.addEventListener("timeupdate", syncTime);
+  audio.addEventListener("ended", () => {
+    box.classList.remove("is-playing");
+    playBtn.classList.remove("playing");
+    playBtn.textContent = "▶";
+    range.value = "0";
+    if (appState.activeAudio && appState.activeAudio.audio === audio) appState.activeAudio = null;
+  });
+
+  playBtn.addEventListener("click", async () => {
+    if (!src) return;
+    if (appState.activeAudio && appState.activeAudio.audio === audio) {
+      if (audio.paused) {
+        await audio.play().catch(() => {});
+        box.classList.add("is-playing");
+        playBtn.classList.add("playing");
+        playBtn.textContent = "❚❚";
+      } else {
+        audio.pause();
+        box.classList.remove("is-playing");
+        playBtn.classList.remove("playing");
+        playBtn.textContent = "▶";
+      }
+      return;
+    }
+    stopActiveAudio();
+    if (!loaded) {
+      audio.src = src;
+      loaded = true;
+    }
+    appState.activeAudio = { audio, timer: null, button: playBtn, card: box };
+    box.classList.add("is-playing");
+    playBtn.classList.add("playing");
+    playBtn.textContent = "❚❚";
+    try {
+      await audio.play();
+    } catch {
+      box.classList.remove("is-playing");
+      playBtn.classList.remove("playing");
+      playBtn.textContent = "▶";
+      if (appState.activeAudio && appState.activeAudio.audio === audio) appState.activeAudio = null;
+    }
+  });
+
+  range.addEventListener("input", () => {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      audio.currentTime = (Number(range.value) / 100) * audio.duration;
+    }
+  });
+
+  return box;
+}
+
+function uploadMediaViaXhr({ spaceId, token, file, mediaType, onProgress }) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `${WORKER_API_BASE}/api/spaces/${encodeURIComponent(spaceId)}/media`);
+    xhr.setRequestHeader("Authorization", `Bearer ${token}`);
+    xhr.setRequestHeader("Content-Type", file.type || "application/octet-stream");
+    xhr.setRequestHeader("X-Filename", encodeURIComponent(file.name));
+    xhr.setRequestHeader("X-Media-Type", mediaType);
+
+    xhr.upload.onprogress = evt => {
+      if (evt.lengthComputable && typeof onProgress === "function") {
+        onProgress(Math.round((evt.loaded / evt.total) * 100));
+      }
+    };
+
+    xhr.onload = () => {
+      let json = null;
+      try { json = JSON.parse(xhr.responseText || "{}"); } catch {}
+      if (xhr.status >= 200 && xhr.status < 300 && (!json || json.success !== false)) {
+        resolve(json || {});
+      } else {
+        reject(new Error((json && (json.error || json.message)) || `Upload failed (${xhr.status}).`));
+      }
+    };
+
+    xhr.onerror = () => reject(new Error("Network error while uploading. Please check your connection."));
+    xhr.send(file);
+  });
+}
+
+async function optimizeImageFile(file) {
+  const mime = (file.type || "").toLowerCase();
+  if (!mime.startsWith("image/") || mime === "image/gif" || mime === "image/svg+xml") {
+    return file;
+  }
+  if (typeof document === "undefined" || typeof Image === "undefined") {
+    return file;
+  }
+  try {
+    const objectUrl = typeof URL !== "undefined" && URL.createObjectURL ? URL.createObjectURL(file) : "";
+    if (!objectUrl) return file;
+    const img = await new Promise((resolve, reject) => {
+      const i = new Image();
+      const timer = setTimeout(() => reject(new Error("Image decode timeout")), 4000);
+      i.onload = () => { clearTimeout(timer); resolve(i); };
+      i.onerror = err => { clearTimeout(timer); reject(err); };
+      i.src = objectUrl;
+    });
+    if (URL.revokeObjectURL) URL.revokeObjectURL(objectUrl);
+
+    const srcW = img.naturalWidth || img.width;
+    const srcH = img.naturalHeight || img.height;
+    if (!srcW || !srcH) return file;
+
+    const scale = Math.min(1, MAX_IMAGE_DIMENSION / Math.max(srcW, srcH));
+    if (scale === 1 && file.size <= MAX_IMAGE_TARGET_BYTES) {
+      return file;
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(srcW * scale));
+    canvas.height = Math.max(1, Math.round(srcH * scale));
+    const ctx = canvas.getContext && canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+    const qualities = [0.88, 0.82, 0.76, 0.70];
+    let bestBlob = null;
+    for (const q of qualities) {
+      const blob = await new Promise(res => canvas.toBlob(res, "image/jpeg", q));
+      if (!blob) continue;
+      bestBlob = blob;
+      if (blob.size <= MAX_IMAGE_TARGET_BYTES) break;
+    }
+
+    if (!bestBlob || bestBlob.size >= file.size) {
+      return file;
+    }
+    const cleanBase = (file.name || "photograph").replace(/\.[^.]+$/, "");
+    return new File([bestBlob], `${cleanBase}.jpg`, { type: "image/jpeg", lastModified: Date.now() });
+  } catch {
+    return file;
+  }
+}
+
+/* Obsolete modal uploaders replaced by direct native file pickers inside each section */
+
+function openRemoveFromCollectionModal(frameCode, data, session, item) {
+  $("modalTitle").textContent = "Remove from collection";
+  const body = $("modalBody");
+  body.innerHTML = "";
+
+  const copy = document.createElement("p");
+  copy.className = "modal-copy";
+  copy.textContent = `Move "${item.title || "this item"}" back to Moments Gallery, or delete it permanently from this frame?`;
+
+  const errEl = document.createElement("p");
+  errEl.className = "form-error hidden";
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const cancelBtn = document.createElement("button");
+  cancelBtn.type = "button";
+  cancelBtn.className = "btn mutedbtn";
+  cancelBtn.textContent = "Cancel";
+  cancelBtn.addEventListener("click", closeModal);
+
+  const moveBtn = document.createElement("button");
+  moveBtn.type = "button";
+  moveBtn.className = "btn mutedbtn";
+  moveBtn.textContent = "Remove from Collection";
+  moveBtn.addEventListener("click", async () => {
+    moveBtn.disabled = true;
+    errEl.classList.add("hidden");
+    try {
+      await apiRequest(`/api/memories/${encodeURIComponent(item.id)}`, {
+        method: "PUT",
+        token: session.token,
+        json: { collectionId: null, collection_id: null }
+      });
+      closeModal();
+      await enterAuthenticatedWorkspace(frameCode, data, session, true);
+    } catch (err) {
+      moveBtn.disabled = false;
+      errEl.textContent = err.message || "Could not remove from collection.";
+      errEl.classList.remove("hidden");
+    }
+  });
+
+  const delBtn = document.createElement("button");
+  delBtn.type = "button";
+  delBtn.className = "btn dangerbtn";
+  delBtn.textContent = "Delete Permanently";
+  delBtn.addEventListener("click", async () => {
+    delBtn.disabled = true;
+    errEl.classList.add("hidden");
+    try {
+      await apiRequest(`/api/memories/${encodeURIComponent(item.id)}`, {
+        method: "DELETE",
+        token: session.token
+      });
+      closeModal();
+      await enterAuthenticatedWorkspace(frameCode, data, session, true);
+    } catch (err) {
+      delBtn.disabled = false;
+      errEl.textContent = err.message || "Could not delete memory.";
+      errEl.classList.remove("hidden");
+    }
+  });
+
+  actions.append(cancelBtn, moveBtn, delBtn);
+  body.append(copy, errEl, actions);
+  $("modal").classList.remove("hidden");
+}
+
+function openDeleteMemoryModal(frameCode, data, session, item) {
+  $("modalTitle").textContent = "Delete memory";
+  const body = $("modalBody");
+  body.innerHTML = "";
+
+  const copy = document.createElement("p");
+  copy.className = "modal-copy";
+  copy.textContent = `Permanently delete "${item.title || "this memory"}"? This removes it from the frame and frees ${formatBytes(item.sizeBytes)}.`;
+
+  const errEl = document.createElement("p");
+  errEl.className = "form-error hidden";
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const cancelBtn = document.createElement("button");
+  cancelBtn.type = "button";
+  cancelBtn.className = "btn mutedbtn";
+  cancelBtn.textContent = "Cancel";
+  cancelBtn.addEventListener("click", closeModal);
+
+  const confirmBtn = document.createElement("button");
+  confirmBtn.type = "button";
+  confirmBtn.className = "btn dangerbtn";
+  confirmBtn.textContent = "Delete Memory";
+  confirmBtn.addEventListener("click", async () => {
+    confirmBtn.disabled = true;
+    errEl.classList.add("hidden");
+    try {
+      await apiRequest(`/api/memories/${encodeURIComponent(item.id)}`, {
+        method: "DELETE",
+        token: session.token
+      });
+      closeModal();
+      await enterAuthenticatedWorkspace(frameCode, data, session, true);
+    } catch (err) {
+      confirmBtn.disabled = false;
+      errEl.textContent = err.message || "Could not delete memory.";
+      errEl.classList.remove("hidden");
+    }
+  });
+
+  actions.append(cancelBtn, confirmBtn);
+  body.append(copy, errEl, actions);
+  $("modal").classList.remove("hidden");
+}
+
+/* ==========================================================================
+   10. WARSTREET PRIVATE ADMINISTRATION (/admin) + PURE JS QR SVG RENDERER
+   ========================================================================== */
+const QR = (() => {
+  // Minimal Byte-mode QR Code Generator (Versions 1..6, Error Correction L)
+  const EXP = new Uint8Array(512);
+  const LOG = new Uint8Array(256);
+  let v = 1;
+  for (let i = 0; i < 255; i++) {
+    EXP[i] = v;
+    LOG[v] = i;
+    v <<= 1;
+    if (v & 256) v ^= 0x11d;
+  }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+  function gfMul(a, b) {
+    return a && b ? EXP[LOG[a] + LOG[b]] : 0;
+  }
+
+  function rsGenPoly(deg) {
+    let p = [1];
+    for (let i = 0; i < deg; i++) {
+      const next = new Array(p.length + 1).fill(0);
+      for (let j = 0; j < p.length; j++) {
+        next[j] ^= p[j];
+        next[j + 1] ^= gfMul(p[j], EXP[i]);
+      }
+      p = next;
+    }
+    return p;
+  }
+
+  function rsEncode(data, ecCount) {
+    const gen = rsGenPoly(ecCount);
+    const res = new Uint8Array(data.length + ecCount);
+    res.set(data);
+    for (let i = 0; i < data.length; i++) {
+      const factor = res[i];
+      if (factor !== 0) {
+        for (let j = 0; j < gen.length; j++) {
+          res[i + j] ^= gfMul(gen[j], factor);
+        }
+      }
+    }
+    return res.slice(data.length);
+  }
+
+  // Version specs for EC Level L: [size, dataCodewords, ecCodewords, alignPos]
+  const SPECS = [
+    null,
+    [21, 19, 7, []],
+    [25, 34, 10, [6, 18]],
+    [29, 55, 15, [6, 22]],
+    [33, 80, 20, [6, 26]],
+    [37, 108, 26, [6, 30]],
+    [41, 136, 36, [6, 34]]
+  ];
+
+  function createMatrix(text) {
+    const bytes = new TextEncoder().encode(text);
+    let ver = 1;
+    while (ver < SPECS.length && bytes.length + 2 > SPECS[ver][1]) ver++;
+    if (ver >= SPECS.length) return null;
+
+    const [size, dataCap, ecCap, align] = SPECS[ver];
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
+
+    pushBits(0b0100, 4); // Byte mode
+    pushBits(bytes.length, 8);
+    for (const b of bytes) pushBits(b, 8);
+    const maxBits = dataCap * 8;
+    for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const pads = [0xec, 0x11];
+    let pi = 0;
+    while (bits.length < maxBits) {
+      pushBits(pads[pi++ % 2], 8);
+    }
+
+    const data = new Uint8Array(dataCap);
+    for (let i = 0; i < dataCap; i++) {
+      let byte = 0;
+      for (let b = 0; b < 8; b++) byte = (byte << 1) | bits[i * 8 + b];
+      data[i] = byte;
+    }
+
+    let finalBytes;
+    if (ver < 6) {
+      const ec = rsEncode(data, ecCap);
+      finalBytes = new Uint8Array(data.length + ec.length);
+      finalBytes.set(data);
+      finalBytes.set(ec, data.length);
+    } else {
+      // Version 6-L uses 2 blocks of 68 data + 18 ec
+      const b1 = data.slice(0, 68), b2 = data.slice(68, 136);
+      const e1 = rsEncode(b1, 18), e2 = rsEncode(b2, 18);
+      finalBytes = new Uint8Array(172);
+      let idx = 0;
+      for (let i = 0; i < 68; i++) { finalBytes[idx++] = b1[i]; finalBytes[idx++] = b2[i]; }
+      for (let i = 0; i < 18; i++) { finalBytes[idx++] = e1[i]; finalBytes[idx++] = e2[i]; }
+    }
+
+    const mat = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+    const fixed = Array.from({ length: size }, () => new Uint8Array(size));
+
+    const setFixed = (r, c, val) => {
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        mat[r][c] = val;
+        fixed[r][c] = 1;
+      }
+    };
+
+    const drawFinder = (r0, c0) => {
+      for (let r = -1; r <= 7; r++) {
+        for (let c = -1; c <= 7; c++) {
+          const rr = r0 + r, cc = c0 + c;
+          if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+          const on = (r >= 0 && r <= 6 && c >= 0 && c <= 6) &&
+            (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+          setFixed(rr, cc, on ? 1 : 0);
+        }
+      }
+    };
+
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    if (align.length) {
+      const ar = align[align.length - 1], ac = align[align.length - 1];
+      for (let r = -2; r <= 2; r++) {
+        for (let c = -2; c <= 2; c++) {
+          const on = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+          setFixed(ar + r, ac + c, on ? 1 : 0);
+        }
+      }
+    }
+
+    for (let i = 8; i < size - 8; i++) {
+      if (!fixed[6][i]) setFixed(6, i, i % 2 === 0 ? 1 : 0);
+      if (!fixed[i][6]) setFixed(i, 6, i % 2 === 0 ? 1 : 0);
+    }
+
+    setFixed(size - 8, 8, 1);
+    for (let i = 0; i < 9; i++) {
+      if (i !== 6) {
+        if (!fixed[8][i]) setFixed(8, i, 0);
+        if (!fixed[i][8]) setFixed(i, 8, 0);
+      }
+    }
+    for (let i = 0; i < 8; i++) {
+      if (!fixed[8][size - 1 - i]) setFixed(8, size - 1 - i, 0);
+      if (!fixed[size - 1 - i][8]) setFixed(size - 1 - i, 8, 0);
+    }
+
+    // Place data bits (mask 0: (r + c) % 2 === 0)
+    let bitIdx = 0;
+    const totalBits = finalBytes.length * 8;
+    let dir = -1;
+    for (let col = size - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (let i = 0; i < size; i++) {
+        const r = dir === -1 ? size - 1 - i : i;
+        for (let dc = 0; dc < 2; dc++) {
+          const c = col - dc;
+          if (fixed[r][c]) continue;
+          let bit = 0;
+          if (bitIdx < totalBits) {
+            bit = (finalBytes[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+            bitIdx++;
+          }
+          mat[r][c] = bit ^ (((r + c) % 2 === 0) ? 1 : 0);
+        }
+      }
+      dir = -dir;
+    }
+
+    // Format info for EC L (01) + Mask 0 (000) -> 0b01000 -> encoded = 0x77c4 (111011111000100)
+    const fmt = 0x77c4;
+    for (let i = 0; i < 15; i++) {
+      const bit = (fmt >> (14 - i)) & 1;
+      if (i < 6) mat[8][i] = bit;
+      else if (i < 8) mat[8][i + 1] = bit;
+      else mat[8][size - 15 + i] = bit;
+
+      if (i < 8) mat[size - 1 - i][8] = bit;
+      else if (i < 9) mat[7][8] = bit;
+      else mat[14 - i][8] = bit;
+    }
+
+    return mat;
+  }
+
+  return {
+    toSvg(text, px = 148) {
+      const mat = createMatrix(text);
+      if (!mat) return `<div style="font-size:12px;color:#111;padding:12px">${text}</div>`;
+      const size = mat.length;
+      let d = "";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (mat[r][c] === 1) d += `M${c},${r}h1v1h-1z`;
+        }
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${px}" height="${px}" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#fff"/><path d="${d}" fill="#111"/></svg>`;
+    }
+  };
+})();
+
+async function loadAdminRoute() {
+  $("brandHeader").textContent = "WARSTREET ADMINISTRATION";
+  document.title = "Warstreet Administration";
+
+  if (!appState.adminSecret) {
+    renderAdminLogin();
+    return;
+  }
+
+  showStatus("Loading administration", "Fetching frame registry...");
+  try {
+    const res = await apiRequest("/api/admin/frames", { adminSecret: appState.adminSecret });
+    renderAdminDashboard(res);
+  } catch (err) {
+    appState.adminSecret = "";
+    renderAdminLogin(err.message || "Admin authorization failed.");
+  }
+}
+
+function renderAdminLogin(errorMsg = "") {
+  hideAllViews();
+  const root = $("adminView");
+  root.innerHTML = "";
+
+  const panel = document.createElement("div");
+  panel.className = "panel";
+  panel.innerHTML = `
+    <h2>Warstreet Administration</h2>
+    <p class="panel-sub">Enter your administrator secret to manage physical memory frames and print QR sheets.</p>
+  `;
+
+  const form = document.createElement("form");
+  form.noValidate = true;
+  form.innerHTML = `
+    <label class="field"><span>Admin secret *</span><input type="password" name="adminSecret" required autocomplete="off"></label>
+    <p class="form-error ${errorMsg ? "" : "hidden"}"></p>
+    <div class="actions"><button type="submit" class="btn primary">Access Administration</button></div>
+  `;
+
+  const errEl = form.querySelector(".form-error");
+  if (errorMsg) errEl.textContent = errorMsg;
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const secret = String(new FormData(form).get("adminSecret") || "").trim();
+    if (!secret) {
+      errEl.textContent = "Admin secret is required.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+    appState.adminSecret = secret;
+    await loadAdminRoute();
+  });
+
+  panel.append(form);
+  root.append(panel);
+  root.classList.remove("hidden");
+}
+
+function renderAdminDashboard(payload) {
+  hideAllViews();
+  const root = $("adminView");
+  root.innerHTML = "";
+
+  const frames = Array.isArray(payload?.frames)
+    ? payload.frames
+    : (Array.isArray(payload?.data) ? payload.data : (Array.isArray(payload) ? payload : []));
+
+  const bar = document.createElement("div");
+  bar.className = "manage-bar no-print";
+  bar.innerHTML = `<span class="badge">${frames.length} Frames</span>`;
+  const signOutBtn = document.createElement("button");
+  signOutBtn.type = "button";
+  signOutBtn.className = "btn small mutedbtn";
+  signOutBtn.textContent = "Lock Admin";
+  signOutBtn.addEventListener("click", () => {
+    appState.adminSecret = "";
+    renderAdminLogin();
+  });
+  bar.append(signOutBtn);
+  root.append(bar);
+
+  // Create Frame Panel
+  const createPanel = document.createElement("div");
+  createPanel.className = "panel no-print";
+  createPanel.innerHTML = `
+    <h3>Generate New Frame</h3>
+    <p class="panel-sub">Create a new physical frame record with front and back QR codes.</p>
+  `;
+  const createForm = document.createElement("form");
+  createForm.noValidate = true;
+  createForm.innerHTML = `
+    <label class="field"><span>Frame code (optional, e.g. 01)</span><input type="text" name="frameCode" placeholder="Leave blank if auto-generated"></label>
+    <label class="field"><span>Label / Batch note (optional)</span><input type="text" name="label" placeholder="e.g. Oak Edition Batch 1"></label>
+    <p class="form-error hidden"></p>
+    <div class="actions"><button type="submit" class="btn primary">Generate Frame</button></div>
+  `;
+  const createErr = createForm.querySelector(".form-error");
+  createForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    createErr.classList.add("hidden");
+    const fd = new FormData(createForm);
+    const frameCode = String(fd.get("frameCode") || "").trim();
+    const label = String(fd.get("label") || "").trim();
+    const body = {};
+    if (frameCode) { body.frameCode = frameCode; body.frame_code = frameCode; }
+    if (label) body.label = label;
+
+    try {
+      if (frameCode) {
+        const listRes = await apiRequest("/api/admin/frames", { adminSecret: appState.adminSecret });
+        const existingFrames = Array.isArray(listRes?.frames)
+          ? listRes.frames
+          : (Array.isArray(listRes?.data) ? listRes.data : (Array.isArray(listRes) ? listRes : []));
+        const alreadyExists = existingFrames.some(f =>
+          String(f.frame_code || f.frameCode || f.code || "").trim().toLowerCase() === frameCode.toLowerCase()
+        );
+        if (alreadyExists) {
+          throw new Error(`Frame ${frameCode} already exists in D1.`);
+        }
+      }
+      await apiRequest("/api/admin/frames", {
+        method: "POST",
+        adminSecret: appState.adminSecret,
+        json: body
+      });
+      await loadAdminRoute();
+    } catch (err) {
+      createErr.textContent = err.message || "Could not create frame.";
+      createErr.classList.remove("hidden");
+    }
+  });
+  createPanel.append(createForm);
+  root.append(createPanel);
+
+  // Frames Registry
+  const listPanel = document.createElement("div");
+  listPanel.className = "panel no-print";
+  listPanel.innerHTML = `<h3>Frame Registry</h3>`;
+  const list = document.createElement("div");
+  list.className = "manage-list";
+
+  if (!frames.length) {
+    list.innerHTML = `<div class="empty" style="padding:20px">No frames registered yet.</div>`;
+  } else {
+    frames.forEach(f => {
+      const id = f.id ?? f.frameId ?? f.frame_code ?? f.frameCode;
+      const code = f.frame_code || f.frameCode || f.code || id;
+      const claimed = Boolean(f.claimed ?? f.is_claimed ?? f.owner_user_id ?? (f.status === "claimed" || f.status === "active"));
+      const owner = f.owner_name || f.ownerName || f.owner_phone || f.ownerPhone || (claimed ? "Claimed" : "Unclaimed");
+
+      const row = document.createElement("div");
+      row.className = "manage-item";
+      row.innerHTML = `
+        <div class="manage-item-body">
+          <p class="manage-item-title"></p>
+          <div class="manage-item-meta"></div>
+        </div>
+        <div class="manage-item-actions"></div>
+      `;
+      row.querySelector(".manage-item-title").textContent = `Frame ${code}`;
+      row.querySelector(".manage-item-meta").textContent = `${claimed ? "Claimed" : "Unclaimed"} · ${owner}`;
+
+      const act = row.querySelector(".manage-item-actions");
+      const qrBtn = document.createElement("button");
+      qrBtn.type = "button";
+      qrBtn.className = "btn small primary";
+      qrBtn.textContent = "QR Sheet";
+      qrBtn.addEventListener("click", () => loadAndRenderQrSheet(id, code, qrSheetArea));
+      act.append(qrBtn);
+
+      list.append(row);
+    });
+  }
+  listPanel.append(list);
+  root.append(listPanel);
+
+  const qrSheetArea = document.createElement("div");
+  qrSheetArea.id = "qrSheetArea";
+  root.append(qrSheetArea);
+
+  root.classList.remove("hidden");
+}
+
+async function loadAndRenderQrSheet(frameId, frameCode, container) {
+  container.innerHTML = `<div class="panel"><p class="panel-sub">Loading QR sheet for Frame ${frameCode}...</p></div>`;
+  try {
+    const res = await apiRequest(`/api/admin/frames/${encodeURIComponent(frameId)}/qr`, {
+      adminSecret: appState.adminSecret
+    });
+    const d = res.data || res;
+    const code = d.frameCode || d.frame_code || frameCode;
+    const origin = window.location.origin;
+    const frontUrl = d.frontUrl || d.publicUrl || `${origin}/${encodeURIComponent(code)}`;
+    const backUrl = d.claimUrl || d.claim_url || d.backUrl || d.manageUrl || `${origin}/${encodeURIComponent(code)}/manage`;
+
+    const panel = document.createElement("div");
+    panel.className = "panel";
+
+    const header = document.createElement("div");
+    header.className = "manage-bar no-print";
+    header.innerHTML = `<h3>QR Sheet · Frame ${code}</h3>`;
+    const printBtn = document.createElement("button");
+    printBtn.type = "button";
+    printBtn.className = "btn small primary";
+    printBtn.textContent = "Print QR Sheet";
+    printBtn.addEventListener("click", () => window.print());
+    header.append(printBtn);
+
+    const grid = document.createElement("div");
+    grid.className = "qr-grid";
+
+    const frontCard = document.createElement("div");
+    frontCard.className = "qr-card";
+    frontCard.innerHTML = `<h4>Front QR · Public Space</h4><p></p><div class="qr-box">${d.frontSvg || QR.toSvg(frontUrl)}</div>`;
+    frontCard.querySelector("p").textContent = frontUrl;
+
+    const backCard = document.createElement("div");
+    backCard.className = "qr-card";
+    backCard.innerHTML = `<h4>Back QR · Owner Portal</h4><p></p><div class="qr-box">${d.backSvg || QR.toSvg(backUrl)}</div>`;
+    backCard.querySelector("p").textContent = backUrl;
+
+    grid.append(frontCard, backCard);
+    panel.append(header, grid);
+    container.innerHTML = "";
+    container.append(panel);
+    panel.scrollIntoView({ behavior: "smooth" });
+  } catch (err) {
+    container.innerHTML = `<div class="panel"><p class="form-error"></p></div>`;
+    container.querySelector(".form-error").textContent = err.message || "Could not load QR sheet.";
+  }
+}
+
+/* ==========================================================================
+   11. GLOBAL EVENTS & BOOTSTRAP
+   ========================================================================== */
+$("backBtn").addEventListener("click", renderPublicHome);
+$("backToEditBtn").addEventListener("click", () => {
+  appState.ownerPreviewMode = false;
+  if (appState.activeCollectionId) {
+    openCollection(appState.activeCollectionId);
+  } else {
+    renderPublicHome();
+  }
+});
+$("orderMemoryBtn").addEventListener("click", openOrderMemoryModal);
+$("modal").addEventListener("click", e => { if (e.target === $("modal")) closeModal(); });
+
+document.addEventListener("keydown", e => {
+  if (!$("lightbox").classList.contains("hidden")) {
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowLeft") stepLightbox(-1);
+    else if (e.key === "ArrowRight") stepLightbox(1);
+    return;
+  }
+  if (e.key === "Escape" && !$("modal").classList.contains("hidden")) {
+    closeModal();
+  }
+});
+
+function createTemplatePreviewData() {
+  const mkSlot = (id, kind, title, slotLabel, aspect = "4 / 3") => ({
+    id,
+    kind,
+    title,
+    description: "",
+    slotLabel,
+    aspect,
+    src: "",
+    isPreview: true
+  });
+
+  return {
+    isPreview: true,
+    hasRealMemories: false,
+    frame: { id: "", code: "", claimed: false, activated: false, status: "preview" },
+    space: {
+      id: "",
+      familyName: "Family Memory Space",
+      tagline: "Photographs, film and voices kept in one quiet place.",
+      occasionTitle: "Selected Archive",
+      description: "Shared moments gathered across time.",
+      featuredPhoto: ""
+    },
+    storage: { usedBytes: 0, limitBytes: MAX_STORAGE_BYTES, remainingBytes: MAX_STORAGE_BYTES, totalPhotos: 0 },
+    collections: [
+      {
+        id: "preview-c1",
+        slotIndex: 0,
+        persisted: false,
+        name: "Collection One",
+        description: "Early portraits",
+        cover: "",
+        photoCount: 0,
+        media: [
+          mkSlot("pc1-1", "image", "Portrait Frame", "Photograph", "4 / 5"),
+          mkSlot("pc1-2", "image", "Still Moment", "Photograph", "4 / 3"),
+          mkSlot("pc1-3", "video", "Moving Film", "Video", "16 / 10")
+        ]
+      },
+      {
+        id: "preview-c2",
+        slotIndex: 1,
+        persisted: false,
+        name: "Collection Two",
+        description: "Shared gatherings",
+        cover: "",
+        photoCount: 0,
+        media: [
+          mkSlot("pc2-1", "image", "Morning Light", "Photograph", "4 / 3"),
+          mkSlot("pc2-2", "image", "Family Table", "Photograph", "4 / 5")
+        ]
+      },
+      {
+        id: "preview-c3",
+        slotIndex: 2,
+        persisted: false,
+        name: "Collection Three",
+        description: "Quiet afternoons",
+        cover: "",
+        photoCount: 0,
+        media: [
+          mkSlot("pc3-1", "image", "Afternoon Walk", "Photograph", "4 / 3")
+        ]
+      },
+      {
+        id: "preview-c4",
+        slotIndex: 3,
+        persisted: false,
+        name: "Collection Four",
+        description: "Milestone moments",
+        cover: "",
+        photoCount: 0,
+        media: [
+          mkSlot("pc4-1", "image", "Keepsake Portrait", "Photograph", "4 / 5")
+        ]
+      }
+    ],
+    standaloneVisual: [
+      mkSlot("ps-1", "image", "Portrait Study", "Photograph", "4 / 5"),
+      mkSlot("ps-2", "image", "Evening Light", "Photograph", "4 / 3"),
+      mkSlot("ps-3", "video", "Moving Film", "Video", "16 / 10")
+    ],
+    audioMemories: [
+      {
+        id: "pa-1",
+        kind: "audio",
+        title: "Voice Recording",
+        description: "Spoken reflection",
+        src: "",
+        isPreview: true
+      },
+      {
+        id: "pa-2",
+        kind: "audio",
+        title: "Ambient Sound",
+        description: "Captured atmosphere",
+        src: "",
+        isPreview: true
+      }
+    ],
+    allMemories: []
+  };
+}
+
+async function bootstrap() {
+  const route = parseRoute();
+  appState.route = route;
+
+  if (route.mode === "admin") {
+    await loadAdminRoute();
+    return;
+  }
+
+  if (route.mode === "manage") {
+    await loadManageRoute(route.frameCode, route.claimToken);
+    return;
+  }
+
+  if (route.mode === "public") {
+    await loadPublicFrame(route.frameCode);
+    return;
+  }
+
+  // Root owner portal validates ?claim= token for registration or offers Sign In
+  await loadManageRoute("", route.claimToken);
+}
+
+bootstrap();
+</script>
+</body>
+</html>
