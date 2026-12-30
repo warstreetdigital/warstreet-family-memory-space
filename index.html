@@ -41,9 +41,9 @@ button,input,textarea,select{font:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
 
-.app{width:min(100%,800px);margin:auto;min-height:100vh;padding:24px 18px 96px;display:flex;flex-direction:column}
+.app{width:min(100%,800px);margin:auto;min-height:100vh;padding:28px 18px 40px;display:flex;flex-direction:column}
 .main-content{flex:1}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;margin-bottom:34px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;margin-bottom:26px}
 .brand{font-size:11px;font-weight:600;letter-spacing:2.6px;color:var(--accent);text-align:center;flex:1;text-transform:uppercase;opacity:.92}
 
 .iconbtn,.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:10px 18px;font-size:14px;font-weight:500;line-height:1.2;transition:background-color .22s ease,border-color .22s ease,transform .2s ease,box-shadow .22s ease,opacity .2s ease}
@@ -63,22 +63,24 @@ a{color:inherit;text-decoration:none}
 
 /* Editorial typography & hero stage */
 .serif{font-family:var(--serif)}
-.hero{text-align:center}
+.hero{text-align:center;padding-top:10px}
 .family{font-family:var(--serif);font-size:clamp(36px,8vw,56px);font-weight:600;line-height:1.05;margin:4px 0 12px;letter-spacing:-0.015em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
-.tagline{color:var(--muted);font-weight:400;line-height:1.65;margin:0 auto 30px;max-width:54ch;font-size:15.5px}
-.heroimage{width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:0 20px 48px rgba(0,0,0,.38);display:block;margin:0 auto;transition:transform .5s ease,box-shadow .4s ease}
+.tagline{color:var(--muted);font-weight:400;line-height:1.65;margin:0 auto 28px;max-width:54ch;font-size:15.5px}
+.hero-stage{position:relative;width:100%;border-radius:14px;overflow:hidden}
+.heroimage{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:0 20px 48px rgba(0,0,0,.38);display:block;margin:0 auto;transition:transform .5s ease,box-shadow .4s ease}
 .heroimage-fallback{
-  width:100%;min-height:clamp(210px,46vw,340px);border-radius:14px;
+  width:100%;aspect-ratio:16/9;border-radius:14px;
   background:radial-gradient(circle at 50% 32%, rgba(201,181,141,.1), transparent 64%),linear-gradient(155deg,#312d28 0%,#24211e 100%);
   border:1px solid var(--line);
   box-shadow:0 20px 46px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.04);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:30px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6
 }
 .heroimage-fallback strong{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--ink);letter-spacing:.3px}
+.hero-preview-pill{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:6px;background:rgba(24,22,20,.84);border:1px solid rgba(201,181,141,.5);color:var(--accent);font-size:10.5px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;pointer-events:none}
 .feature-title{font-family:var(--serif);font-size:clamp(28px,6.2vw,38px);font-weight:600;line-height:1.15;letter-spacing:-0.01em;margin:30px 0 10px}
 .feature-copy{color:var(--muted);font-weight:400;line-height:1.65;margin:0 auto 36px;max-width:56ch;font-size:15px}
 
-.section-block{margin-top:46px;padding-top:30px;position:relative}
+.section-block{margin-top:42px;padding-top:28px;position:relative}
 .section-block::before{
   content:"";position:absolute;top:0;left:0;right:0;height:1px;
   background:linear-gradient(90deg,transparent 0%,rgba(201,181,141,.38) 50%,transparent 100%);
@@ -88,81 +90,124 @@ a{color:inherit;text-decoration:none}
 .section-submeta{font-size:11.5px;color:var(--accent);letter-spacing:1.4px;text-transform:uppercase;opacity:.88}
 .section-kicker{font-size:11px;font-weight:600;letter-spacing:2.2px;color:var(--accent);text-transform:uppercase;margin:0 0 18px}
 
-/* Four primary collections (luminous 2x2 gallery cards) */
+/* Collections grid (no artificial limit, 2 columns) */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .tile{
-  min-width:0;cursor:pointer;display:flex;flex-direction:column;
+  position:relative;min-width:0;cursor:pointer;display:flex;flex-direction:column;
   background:linear-gradient(168deg, rgba(50,46,41,.94) 0%, rgba(38,35,31,.98) 100%);
-  border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  border:1px solid var(--line);border-radius:14px;overflow:visible;
   box-shadow:0 12px 28px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.04);
   transition:transform .34s cubic-bezier(.22,1,.36,1),border-color .3s ease,box-shadow .34s ease;
 }
+.tile.menu-open{z-index:25}
 .tile:hover{
-  transform:translateY(-4px);
+  transform:translateY(-3px);
   border-color:var(--line-strong);
   box-shadow:0 20px 42px rgba(0,0,0,.38),0 0 28px rgba(201,181,141,.08);
 }
 .tile:active{transform:translateY(-1px) scale(.99)}
-.cover-wrap{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#211e1b}
+.cover-wrap{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#211e1b;border-radius:13px 13px 0 0}
 .cover{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .25s ease}
-.tile:hover .cover{transform:scale(1.05)}
+.tile:hover .cover{transform:scale(1.04)}
 .cover-fallback{
   width:100%;height:100%;
-  background:radial-gradient(circle at 50% 35%,rgba(201,181,141,.11),transparent 66%),linear-gradient(158deg,#34302a 0%,#24211d 100%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;text-align:center;color:var(--ink);
+  background:radial-gradient(circle at 50% 35%,rgba(201,181,141,.09),transparent 66%),linear-gradient(158deg,#322e28 0%,#23201c 100%);
+  display:flex;align-items:center;justify-content:center;padding:18px;color:rgba(201,181,141,.42);
   transition:transform .55s cubic-bezier(.22,1,.36,1);
 }
+.cover-fallback svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.25}
 .tile:hover .cover-fallback{transform:scale(1.03)}
-.cover-fallback-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);opacity:.9}
-.cover-fallback-title{font-family:var(--serif);font-size:20px;font-weight:500;color:var(--ink);line-height:1.2}
-.tile-body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
-.tile-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.tile h3{font-family:var(--serif);font-size:clamp(18px,4.5vw,21px);font-weight:600;line-height:1.2;margin:0;min-width:0}
-.tile-count{font-size:11.5px;font-weight:600;letter-spacing:1.1px;color:var(--accent);font-variant-numeric:tabular-nums;flex-shrink:0;opacity:.92}
-.tile p{color:var(--muted);font-weight:400;margin:2px 0 0;line-height:1.48;font-size:13.5px}
+.tile-body{padding:15px 14px 16px;display:flex;align-items:center;justify-content:center;flex:1;text-align:center}
+.tile h3{font-family:var(--serif);font-size:clamp(19px,4.5vw,22px);font-weight:600;line-height:1.2;margin:0;min-width:0}
 
-/* Moments & Collection Gallery (object-fit: cover + natural proportion preservation + captions) */
-.viewhead{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin:0 0 18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.back-nav{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;font-size:13px;font-weight:500;transition:background-color .22s ease,border-color .22s ease,transform .2s ease}
+/* Collection view — clean uniform album grid */
+.collection-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%}
+.viewhead{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.back-nav{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;font-size:13.5px;font-weight:500;transition:background-color .22s ease,border-color .22s ease,transform .2s ease}
 .back-nav:hover{background:var(--panel2);border-color:var(--line-strong);transform:translateX(-2px)}
-.viewhead h1{font-family:var(--serif);font-size:clamp(30px,6vw,42px);font-weight:600;line-height:1.12;margin:0}
-.description{color:var(--muted);font-weight:400;line-height:1.65;margin:0 0 26px;max-width:58ch;font-size:15px}
-.gallery{column-count:2;column-gap:14px}
+.viewhead h1{font-family:var(--serif);font-size:clamp(32px,6.5vw,44px);font-weight:600;line-height:1.1;margin:0}
+.add-memories-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:46px;height:46px;border-radius:999px;border:0;
+  background:var(--accent);color:#252321;font-size:26px;font-weight:500;line-height:1;
+  box-shadow:0 8px 22px rgba(0,0,0,.32);
+  transition:transform .2s ease,opacity .2s ease,box-shadow .2s ease;
+}
+.add-memories-btn:hover{transform:translateY(-1px) scale(1.04);opacity:.94}
+.add-memories-btn:active{transform:scale(.97)}
+.add-memories-btn:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .media-card{
-  position:relative;break-inside:avoid;margin-bottom:14px;border-radius:12px;overflow:hidden;
+  position:relative;min-width:0;border-radius:12px;overflow:visible;
   background:linear-gradient(170deg, rgba(49,45,40,.94), rgba(37,34,30,.98));
   border:1px solid var(--line);cursor:pointer;
   box-shadow:0 10px 24px rgba(0,0,0,.24);
   transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s ease,box-shadow .3s ease;
 }
+.media-card.menu-open{z-index:25}
 .media-card:hover{
   transform:translateY(-3px);
   border-color:var(--line-strong);
   box-shadow:0 16px 36px rgba(0,0,0,.36),0 0 22px rgba(201,181,141,.07);
 }
 .media-card:active{transform:scale(.99)}
-.media-stage{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#1e1b18}
-.media-card.is-video .media-stage{aspect-ratio:16/10;background:#1a1815}
+.media-stage{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#1e1b18;border-radius:11px 11px 0 0}
+.media-card.no-caption .media-stage{border-radius:11px}
 .photo{width:100%;height:100%;object-fit:cover;display:block;transition:transform .52s cubic-bezier(.22,1,.36,1)}
 .media-card:hover .photo{transform:scale(1.04)}
-.media-caption{padding:11px 13px 12px;border-top:1px solid rgba(201,181,141,.1)}
-.media-caption-title{font-family:var(--serif);font-size:17.5px;font-weight:500;line-height:1.25;margin:0;color:var(--ink)}
+.media-caption{padding:10px 12px 11px;border-top:1px solid rgba(201,181,141,.1)}
+.media-caption-title{font-family:var(--serif);font-size:16.5px;font-weight:500;line-height:1.25;margin:0;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .media-caption-sub{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4}
 .media-preview-slot{
-  width:100%;height:100%;min-height:150px;
-  background:radial-gradient(circle at 50% 35%,rgba(201,181,141,.09),transparent 65%),linear-gradient(160deg,#332f2a 0%,#25221e 100%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 14px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.45;
+  width:100%;height:100%;
+  background:radial-gradient(circle at 50% 35%,rgba(201,181,141,.08),transparent 65%),linear-gradient(160deg,#332f2a 0%,#25221e 100%);
+  display:flex;align-items:center;justify-content:center;padding:14px;color:rgba(201,181,141,.42);
 }
-.media-preview-slot strong{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent);font-weight:600}
+.media-preview-slot svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.25}
 .lightbox-preview-frame{width:min(82vw,540px);aspect-ratio:4/3;border-radius:12px;background:radial-gradient(circle at 50% 35%,rgba(201,181,141,.1),transparent 65%),linear-gradient(160deg,#302d29 0%,#252321 100%);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
 .lightbox-preview-frame strong{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--ink)}
-.video-chip{position:absolute;top:10px;left:10px;padding:3px 8px;border-radius:4px;background:rgba(24,22,20,.82);border:1px solid rgba(201,181,141,.45);color:var(--accent);font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;z-index:2}
-.video-badge{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 50% 50%,rgba(20,18,16,.24),rgba(18,16,14,.52));color:var(--ink);padding:12px;text-align:center;transition:background-color .3s ease}
-.media-card:hover .video-badge{background:rgba(18,16,14,.28)}
-.play-circle{width:48px;height:48px;border-radius:999px;background:rgba(37,35,33,.84);backdrop-filter:blur(6px);border:1px solid var(--accent);box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:15px;padding-left:3px;color:var(--accent);transition:transform .28s ease,background-color .28s ease}
-.media-card:hover .play-circle{transform:scale(1.08);background:rgba(201,181,141,.18)}
-.video-label{font-size:12.5px;font-weight:500;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.media-fallback{width:100%;aspect-ratio:4/3;margin-bottom:14px;break-inside:avoid;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;color:var(--muted);font-size:13px;line-height:1.4}
+.video-badge{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,rgba(20,18,16,.22),rgba(18,16,14,.48));color:var(--ink);pointer-events:none;transition:background-color .3s ease}
+.media-card:hover .video-badge{background:rgba(18,16,14,.26)}
+.play-circle{width:46px;height:46px;border-radius:999px;background:rgba(28,25,22,.82);backdrop-filter:blur(6px);border:1px solid var(--accent);box-shadow:0 6px 20px rgba(0,0,0,.38);display:flex;align-items:center;justify-content:center;font-size:14px;padding-left:3px;color:var(--accent);transition:transform .28s ease,background-color .28s ease}
+.media-card:hover .play-circle{transform:scale(1.08);background:rgba(201,181,141,.2)}
+.media-fallback{width:100%;aspect-ratio:4/3;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;color:var(--muted);font-size:13px;line-height:1.4}
+
+/* Discreet three-dot popover menus for collections & memories */
+.card-menu-anchor{position:absolute;top:10px;right:10px;z-index:8}
+.card-menu-btn{
+  width:36px;height:36px;border-radius:999px;border:1px solid rgba(245,240,232,.22);
+  background:rgba(24,22,20,.74);backdrop-filter:blur(8px);color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:18px;line-height:1;letter-spacing:1px;padding:0;
+  transition:background-color .18s ease,border-color .18s ease,transform .18s ease;
+}
+.card-menu-btn:hover{background:rgba(24,22,20,.92);border-color:var(--accent);color:var(--accent)}
+.card-menu-popover{
+  position:absolute;top:calc(100% + 6px);right:0;min-width:168px;
+  background:#2d2925;border:1px solid rgba(201,181,141,.28);border-radius:10px;
+  padding:5px;box-shadow:0 18px 40px rgba(0,0,0,.55);
+  display:flex;flex-direction:column;gap:2px;z-index:30;
+  animation:fadeIn .14s ease;
+}
+.card-menu-item{
+  width:100%;text-align:left;border:0;background:transparent;color:var(--ink);
+  border-radius:7px;padding:10px 12px;font-size:13.5px;font-weight:500;
+  transition:background-color .16s ease,color .16s ease;
+}
+.card-menu-item:hover{background:rgba(201,181,141,.14)}
+.card-menu-item.danger{color:var(--error)}
+.card-menu-item.danger:hover{background:rgba(217,155,140,.14)}
+
+/* Cover photo picker grid inside modal */
+.cover-picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.cover-picker-option{
+  position:relative;padding:0;border:2px solid var(--line);border-radius:9px;
+  overflow:hidden;aspect-ratio:4/3;background:#1e1b18;cursor:pointer;
+  transition:border-color .18s ease,transform .18s ease;
+}
+.cover-picker-option:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.cover-picker-option.selected{border-color:var(--accent)}
+.cover-picker-option img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* VOICES & SOUNDS audio player + waveform */
 .audio-list{display:flex;flex-direction:column;gap:14px}
@@ -209,11 +254,9 @@ a{color:inherit;text-decoration:none}
 .status-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
 .status-card .actions{justify-content:center;margin-top:20px}
 
-/* Order entry & Footer */
-.order-entry{margin-top:48px;text-align:center}
-.order-btn{padding:12px 28px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14px;font-weight:500;letter-spacing:.35px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
-.order-btn:hover{border-color:var(--line-strong);background:var(--panel2);transform:translateY(-1px)}
-.footer{text-align:center;color:var(--accent);font-size:11px;font-weight:500;letter-spacing:1.2px;margin:42px 0 8px;opacity:.9}
+/* Minimal Footer Link */
+a.footer,.footer{display:block;width:fit-content;margin:48px auto 8px;padding:8px 14px;text-align:center;color:var(--accent);font-size:12px;font-weight:500;letter-spacing:0.6px;text-transform:lowercase;opacity:.82;transition:opacity .2s ease}
+a.footer:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 
 /* Modal & Lightbox */
 .hidden{display:none!important}
@@ -253,13 +296,22 @@ a{color:inherit;text-decoration:none}
 .auth-tab.active{background:var(--accent);color:#252321;border-color:var(--accent);font-weight:600}
 .manage-bar,.owner-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px;padding:10px 14px;border-radius:10px;background:rgba(46,42,38,.78);border:1px solid var(--line)}
 .owner-bar-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.owner-bar-note{font-size:12px;color:var(--muted);line-height:1.35}
 .space-switcher{padding:6px 10px;border-radius:6px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font-size:12.5px;font-weight:500;outline:none;max-width:220px}
 .space-switcher:focus{border-color:var(--accent)}
-.storage-chip{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;padding:4px 9px;border-radius:6px;background:rgba(30,27,24,.7);border:1px solid var(--line)}
+.storage-chip{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;padding:4px 9px;border-radius:6px;background:rgba(30,27,24,.7);border:1px solid var(--line)}
+.storage-chip.is-near{border-color:rgba(201,181,141,.5);color:var(--accent-hi)}
+.storage-chip.is-full{border-color:rgba(217,155,140,.55);color:var(--error)}
+.storage-meter{width:46px;height:4px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;flex-shrink:0}
+.storage-meter>span{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .2s ease}
+.storage-chip.is-near .storage-meter>span{background:var(--accent-hi)}
+.storage-chip.is-full .storage-meter>span{background:var(--error)}
 .owner-preview-exit{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}
 .owner-inline-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 8px}
 .section-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.owner-card-bar{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;padding:8px 12px 10px;border-top:1px solid rgba(201,181,141,.1);background:rgba(30,27,24,.45)}
+.owner-card-bar{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:9px 10px 11px;border-top:1px solid rgba(201,181,141,.1);background:rgba(30,27,24,.45)}
+.owner-notice{margin:10px auto 0;max-width:560px;padding:8px 12px;border-radius:8px;border:1px solid rgba(201,181,141,.28);background:rgba(30,27,24,.72);color:var(--muted);font-size:12.5px;line-height:1.45;text-align:center}
+.owner-notice.is-error{border-color:rgba(217,155,140,.45);color:var(--error)}
 .edit-chip{border:1px solid rgba(201,181,141,.3);background:rgba(46,42,38,.92);color:var(--ink);border-radius:6px;padding:6px 11px;font-size:12px;font-weight:500;line-height:1.2;transition:border-color .2s ease,background-color .2s ease,color .2s ease}
 .edit-chip:hover{border-color:var(--accent);background:var(--panel2)}
 .edit-chip.accent{border-color:var(--accent);color:var(--accent)}
@@ -298,8 +350,8 @@ a{color:inherit;text-decoration:none}
 
 @media(min-width:620px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-  .gallery{column-count:3;column-gap:16px}
-  .app{padding-top:36px}
+  .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .app{padding-top:42px}
   .modal{align-items:center}
   .dialog{border-radius:14px}
 }
@@ -319,7 +371,7 @@ a{color:inherit;text-decoration:none}
 </head>
 <body>
 <main class="app">
-  <header class="topbar no-print">
+  <header class="topbar no-print hidden" id="topbar">
     <div class="brand" id="brandHeader">WARSTREET PRESENTS</div>
   </header>
 
@@ -336,61 +388,33 @@ a{color:inherit;text-decoration:none}
       <div class="hero">
         <h1 class="family" id="familyName"></h1>
         <div id="heroTitleControls" class="owner-inline-row hidden"></div>
+        <div id="familyNameNotice" class="hidden"></div>
         <p class="tagline" id="familyTagline"></p>
         <div id="heroMediaContainer"></div>
-        <div id="heroMediaEditBar" class="owner-inline-row hidden"></div>
-        <div id="heroUploadStatus" class="hidden"></div>
-        <h2 class="feature-title" id="featureTitle"></h2>
-        <div id="occasionTitleControls" class="owner-inline-row hidden"></div>
-        <p class="feature-copy" id="featureCopy"></p>
+        <div id="heroMediaControls" class="owner-inline-row hidden"></div>
+        <div id="heroMediaNotice" class="hidden"></div>
       </div>
 
       <div id="collectionsSection" class="section-block">
-        <div class="section-head">
+        <div class="section-head" style="align-items:center">
           <h2 id="collectionsHeading">Collections</h2>
-          <span class="section-submeta" id="collectionsSubmeta"></span>
+          <div id="collectionsOwnerActions" class="hidden"></div>
         </div>
+        <div id="collectionsNotice" class="hidden"></div>
         <div class="grid" id="collectionGrid"></div>
-      </div>
-
-      <div id="standaloneSection" class="section-block hidden">
-        <div class="section-head">
-          <h2 id="momentsHeading">Moments</h2>
-          <div id="momentsControls" class="section-actions hidden"></div>
-        </div>
-        <div id="momentsUploadStatus" class="hidden"></div>
-        <div class="gallery" id="standaloneGallery"></div>
-      </div>
-
-      <div id="audioSection" class="section-block hidden">
-        <div class="section-head" style="margin-bottom:16px">
-          <p class="section-kicker" id="voicesHeading" style="margin:0">VOICES &amp; SOUNDS</p>
-          <div id="audioControls" class="section-actions hidden"></div>
-        </div>
-        <div id="audioUploadStatus" class="hidden"></div>
-        <div class="audio-list" id="audioList"></div>
-      </div>
-
-      <div class="order-entry" id="orderEntry">
-        <button class="btn order-btn" id="orderMemoryBtn" type="button">Order Memory</button>
       </div>
     </section>
 
     <!-- PUBLIC & OWNER COLLECTION VIEW -->
     <section id="collectionView" class="hidden">
       <div class="viewhead">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;flex-wrap:wrap">
-          <button class="back-nav" id="backBtn" type="button" aria-label="Return to memory space">‹ Back to Memory Space</button>
-          <div id="collectionOwnerActions" class="owner-inline-row hidden" style="margin:0"></div>
+        <div class="collection-topbar">
+          <button class="back-nav" id="backBtn" type="button" aria-label="Return to gallery">‹ Back</button>
+          <div id="collectionAddMemoryWrap" class="hidden"></div>
         </div>
-        <div style="width:100%">
-          <h1 id="collectionTitle"></h1>
-          <div id="collectionTitleEditor" class="hidden"></div>
-          <div class="brand" id="collectionFamilyBrand" style="text-align:left;margin-top:6px"></div>
-        </div>
+        <h1 id="collectionTitle"></h1>
         <div id="collectionUploadStatus" class="hidden" style="width:100%"></div>
       </div>
-      <p class="description" id="collectionDescription"></p>
       <div class="gallery" id="gallery"></div>
     </section>
 
@@ -398,7 +422,7 @@ a{color:inherit;text-decoration:none}
     <section id="manageView" class="hidden"></section>
   </div>
 
-  <footer class="footer">POWERED BY WARSTREET EXPERIENCE MODEL</footer>
+  <a class="footer" href="https://wa.me/263779068932" target="_blank" rel="noopener noreferrer">powered-by warstreet experience model</a>
 </main>
 
 <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -426,20 +450,21 @@ a{color:inherit;text-decoration:none}
    1. CONFIGURATION & CONSTANTS
    ========================================================================== */
 const WORKER_API_BASE = "https://warstreet-memory-api.warstreett.workers.dev";
-const MAX_STORAGE_BYTES = 500 * 1024 * 1024; // 500 MB per frame
-const MAX_COLLECTION_PHOTOS = 10;
-const MAX_FRAME_PHOTOS = 40;
+const MAX_STORAGE_BYTES = 2 * 1024 * 1024 * 1024; // 2 GB per frame
+const MAX_COLLECTION_PHOTOS = 10; // Max 10 photos in the photographs collection
 const PRIMARY_COLLECTION_COUNT = 4;
 const MAX_IMAGE_TARGET_BYTES = 2 * 1024 * 1024; // Compressed target preserving visual quality
 const MAX_IMAGE_DIMENSION = 2048;
+const FRAME_CODE_RE = /^WS\d{6,}$/;
 const DEFAULT_COLLECTIONS = [
-  { key: "photographs", name: "Photographs", mediaKind: "image", description: "Still frames and portraits" },
-  { key: "films", name: "Films", mediaKind: "video", description: "Moving film memories" },
-  { key: "voices", name: "Voices & Sounds", mediaKind: "audio", description: "Spoken reflections and atmosphere" },
-  { key: "family_moments", name: "Family Moments", mediaKind: "mixed", description: "Shared gatherings and milestones" }
+  { key: "photographs", name: "Our Story", mediaKind: "mixed", description: "" },
+  { key: "films", name: "Celebrations", mediaKind: "mixed", description: "" },
+  { key: "voices", name: "Our People", mediaKind: "mixed", description: "" },
+  { key: "family_moments", name: "Life Together", mediaKind: "mixed", description: "" }
 ];
 const DEFAULT_COLLECTION_NAMES = DEFAULT_COLLECTIONS.map(c => c.name);
-const OWNER_SESSION_KEY = "warstreet_owner_session_v1";
+const OWNER_SESSION_KEY = "warstreet_owner_session_v2";
+const LEGACY_SESSION_KEY = "warstreet_owner_session_v1";
 const ORDER_OCCASIONS = [
   "Birthday",
   "Wedding",
@@ -450,11 +475,12 @@ const ORDER_OCCASIONS = [
 ];
 
 const appState = {
-  route: { mode: "landing", frameCode: "", claimToken: "" },
+  route: { mode: "landing", frameCode: "" },
   publicData: null,
   manageData: null,
-  ownerSpaces: [],
-  activeCollectionId: null,
+  ownerUser: null,
+  ownerFrames: [],
+  activeCollectionKey: null,
   lightbox: { items: [], index: 0 },
   activeAudio: null,
   ownerEditMode: false,
@@ -462,6 +488,12 @@ const appState = {
   ownerSession: null,
   ownerFrameCode: "",
   activeTitleEditor: null,
+  openMenuId: null,
+  pendingHeroFile: null,
+  pendingHeroPreviewUrl: "",
+  familyNameNotice: null,
+  heroNotice: null,
+  collectionsNotice: null,
   uploadStatus: {},
   modalCleanup: null
 };
@@ -471,59 +503,47 @@ const $ = id => document.getElementById(id);
 /* ==========================================================================
    2. ROUTE PARSING & NAVIGATION
    ========================================================================== */
-function getClaimTokenFromUrl() {
-  try {
-    const params = new URLSearchParams(window.location.search || "");
-    return (params.get("claim") || "").trim();
-  } catch {
-    return "";
-  }
+function normalizeFrameCode(raw) {
+  const code = String(raw || "").trim().toUpperCase();
+  return code;
 }
 
-function stripClaimTokenFromUrl() {
-  try {
-    const params = new URLSearchParams(window.location.search || "");
-    if (!params.has("claim")) return;
-    params.delete("claim");
-    const qs = params.toString();
-    const nextUrl = window.location.pathname + (qs ? `?${qs}` : "");
-    window.history.replaceState({}, "", nextUrl);
-  } catch {}
+function isValidFrameCode(raw) {
+  return FRAME_CODE_RE.test(normalizeFrameCode(raw));
 }
 
 function parseRoute() {
   const path = (window.location.pathname || "/").replace(/\/+$/, "") || "/";
   const params = new URLSearchParams(window.location.search || "");
-  const claimToken = (params.get("claim") || "").trim();
-  const qFrame = (params.get("frame") || "").trim();
+  const qFrame = normalizeFrameCode(params.get("frame") || "");
   const qMode = (params.get("mode") || "").trim().toLowerCase();
 
   if (path.toLowerCase() === "/manage") {
-    return { mode: "manage", frameCode: qFrame, claimToken };
+    return { mode: "manage", frameCode: qFrame };
   }
 
   const manageMatch = path.match(/^\/([^/]+)\/manage$/i);
   if (manageMatch) {
-    return { mode: "manage", frameCode: decodeURIComponent(manageMatch[1]), claimToken };
+    return { mode: "manage", frameCode: normalizeFrameCode(decodeURIComponent(manageMatch[1])) };
   }
 
   const frameMatch = path.match(/^\/([^/]+)$/);
   if (frameMatch) {
     const segment = decodeURIComponent(frameMatch[1]);
     if (segment.toLowerCase() !== "index.html") {
-      return { mode: "public", frameCode: segment, claimToken };
+      return { mode: "public", frameCode: normalizeFrameCode(segment) };
     }
   }
 
   if (qFrame) {
-    return { mode: qMode === "manage" ? "manage" : "public", frameCode: qFrame, claimToken };
+    return { mode: qMode === "manage" ? "manage" : "public", frameCode: qFrame };
   }
 
-  if (qMode === "manage" || claimToken) {
-    return { mode: "manage", frameCode: "", claimToken };
+  if (qMode === "manage") {
+    return { mode: "manage", frameCode: "" };
   }
 
-  return { mode: "landing", frameCode: "", claimToken: "" };
+  return { mode: "landing", frameCode: "" };
 }
 
 function navigateTo(pathname) {
@@ -540,10 +560,12 @@ function getOwnerSession() {
   try {
     if (typeof localStorage !== "undefined") {
       localStorage.removeItem(OWNER_SESSION_KEY);
+      localStorage.removeItem(LEGACY_SESSION_KEY);
     }
   } catch {}
   try {
     if (typeof sessionStorage !== "undefined") {
+      sessionStorage.removeItem(LEGACY_SESSION_KEY);
       const raw = sessionStorage.getItem(OWNER_SESSION_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
@@ -565,17 +587,19 @@ function saveOwnerSession(session) {
     token: String(session.token || ""),
     phone: String(session.phone || ""),
     fullName: String(session.fullName || ""),
-    frameCode: String(session.frameCode || ""),
-    spaceId: String(session.spaceId || "")
+    userId: session.userId != null ? String(session.userId) : "",
+    frameCode: normalizeFrameCode(session.frameCode || "")
   };
   appState.ownerSession = safeSession;
   try {
     if (typeof localStorage !== "undefined") {
       localStorage.removeItem(OWNER_SESSION_KEY);
+      localStorage.removeItem(LEGACY_SESSION_KEY);
     }
   } catch {}
   try {
     if (typeof sessionStorage !== "undefined") {
+      sessionStorage.removeItem(LEGACY_SESSION_KEY);
       sessionStorage.setItem(OWNER_SESSION_KEY, JSON.stringify(safeSession));
     }
   } catch {}
@@ -583,20 +607,23 @@ function saveOwnerSession(session) {
 
 function clearOwnerSession() {
   appState.ownerSession = null;
-  appState.ownerSpaces = [];
+  appState.ownerUser = null;
+  appState.ownerFrames = [];
   appState.ownerEditMode = false;
   appState.ownerPreviewMode = false;
-  appState.activeCollectionId = null;
+  appState.activeCollectionKey = null;
   appState.activeTitleEditor = null;
   appState.uploadStatus = {};
   try {
     if (typeof sessionStorage !== "undefined") {
       sessionStorage.removeItem(OWNER_SESSION_KEY);
+      sessionStorage.removeItem(LEGACY_SESSION_KEY);
     }
   } catch {}
   try {
     if (typeof localStorage !== "undefined") {
       localStorage.removeItem(OWNER_SESSION_KEY);
+      localStorage.removeItem(LEGACY_SESSION_KEY);
     }
   } catch {}
 }
@@ -679,236 +706,292 @@ function inferCollectionMediaKind(name, key, slotIndex) {
   return (DEFAULT_COLLECTIONS[slotIndex] && DEFAULT_COLLECTIONS[slotIndex].mediaKind) || "mixed";
 }
 
-function normalizeMemoryItem(raw, fallbackSpaceId) {
+function normalizeMediaItem(raw, fallbackCollectionKey = "", fallbackCollectionId = "") {
   if (!raw || typeof raw !== "object") return null;
-  const media = raw.media && typeof raw.media === "object" ? raw.media : {};
-  const mediaId = String(media.id ?? raw.media_id ?? raw.mediaId ?? "").trim();
-  const rawUrl = media.url || raw.url || raw.src || raw.mediaUrl || raw.media_url || (raw.r2_key ? `/api/media/${raw.r2_key}` : "") || (raw.mediaKey ? `/api/media/${raw.mediaKey}` : "") || (raw.key ? `/api/media/${raw.key}` : "");
+  const mediaId = raw.id != null ? String(raw.id).trim() : (raw.mediaId != null ? String(raw.mediaId).trim() : (raw.media_id != null ? String(raw.media_id).trim() : ""));
+  const rawUrl = raw.url || raw.mediaUrl || raw.media_url || raw.src || "";
   const mediaSrc = mediaId
     ? `${WORKER_API_BASE}/api/media/${encodeURIComponent(mediaId)}`
     : resolveMediaUrl(rawUrl);
 
   const typeSource = {
-    mediaType: media.type || media.mediaType || raw.mediaType || raw.media_type,
-    mimeType: media.mimeType || media.mime_type || raw.mimeType || raw.mime_type || raw.contentType,
-    type: media.type || raw.type,
-    filename: media.filename || raw.filename || raw.original_filename,
+    mediaType: raw.mediaType || raw.media_type || raw.type,
+    mimeType: raw.mimeType || raw.mime_type || raw.contentType,
+    filename: raw.filename || raw.fileName || raw.file_name || raw.originalFilename || raw.original_filename,
     url: mediaSrc
   };
 
+  const rawSize = raw.fileSize ?? raw.file_size ?? raw.sizeBytes ?? raw.size_bytes ?? raw.size;
+  const parsedSize = rawSize !== undefined && rawSize !== null && Number.isFinite(Number(rawSize))
+    ? Number(rawSize)
+    : null;
+
   return {
-    id: String(raw.id ?? raw.memory_id ?? ""),
-    mediaId,
-    spaceId: String(raw.memory_space_id ?? raw.spaceId ?? fallbackSpaceId ?? ""),
-    collectionId: raw.collection_id != null ? String(raw.collection_id) : (raw.collectionId != null ? String(raw.collectionId) : ""),
-    status: String(raw.status || "active").trim().toLowerCase(),
+    id: mediaId,
+    collectionId: raw.collectionId != null ? String(raw.collectionId) : (raw.collection_id != null ? String(raw.collection_id) : String(fallbackCollectionId || "")),
+    collectionKey: String(raw.collectionKey || raw.collection_key || fallbackCollectionKey || "").trim().toLowerCase(),
     kind: detectMediaKind(typeSource),
-    mimeType: String(media.mimeType || media.mime_type || raw.mime_type || raw.mimeType || raw.contentType || ""),
-    title: String(media.title ?? raw.title ?? raw.name ?? media.filename ?? raw.filename ?? "").trim(),
+    mimeType: String(raw.mimeType || raw.mime_type || raw.contentType || ""),
+    title: String(raw.title ?? raw.name ?? raw.originalFilename ?? raw.original_filename ?? raw.filename ?? raw.fileName ?? "").trim(),
     caption: String(raw.caption ?? raw.description ?? "").trim(),
     description: String(raw.caption ?? raw.description ?? "").trim(),
-    filename: String(media.filename ?? raw.original_filename ?? raw.filename ?? "").trim(),
-    durationMs: Number(media.durationMs ?? raw.duration_ms ?? 0) || 0,
-    width: Number(media.width ?? raw.width_px ?? 0) || 0,
-    height: Number(media.height ?? raw.height_px ?? 0) || 0,
+    filename: String(raw.originalFilename ?? raw.original_filename ?? raw.filename ?? raw.fileName ?? "").trim(),
     src: mediaSrc,
-    sizeBytes: Number(media.fileSize ?? media.file_size ?? raw.size_bytes ?? raw.sizeBytes ?? raw.file_size ?? raw.fileSize ?? raw.size ?? 0) || 0,
-    createdAt: raw.created_at || raw.createdAt || raw.capturedAt || raw.captured_at || ""
+    sizeBytes: parsedSize,
+    createdAt: raw.createdAt || raw.created_at || ""
   };
 }
 
-function normalizeOwnerSpaces(payload) {
-  const rawList = Array.isArray(payload?.spaces)
-    ? payload.spaces
-    : (Array.isArray(payload?.data?.spaces)
-      ? payload.data.spaces
-      : (Array.isArray(payload?.data)
-        ? payload.data
-        : (Array.isArray(payload) ? payload : [])));
+function normalizeAuthMe(payload) {
+  const root = payload && typeof payload === "object" ? payload : {};
+  const userObj = (root.user && typeof root.user === "object") ? root.user : ((root.account && typeof root.account === "object") ? root.account : {});
+  const user = {
+    id: userObj.id != null ? String(userObj.id) : (root.userId != null ? String(root.userId) : ""),
+    fullName: String(userObj.fullName || userObj.full_name || userObj.name || root.fullName || root.name || "").trim(),
+    phone: String(userObj.phone || root.phone || "").trim()
+  };
 
-  return rawList
-    .filter(item => item && typeof item === "object")
+  const rawFrames = Array.isArray(root.frames)
+    ? root.frames
+    : (Array.isArray(userObj.frames)
+      ? userObj.frames
+      : (Array.isArray(root.data?.frames) ? root.data.frames : []));
+
+  const frames = rawFrames
     .map(item => {
-      const space = item.space && typeof item.space === "object" ? item.space : item;
-      const frame = item.frame && typeof item.frame === "object" ? item.frame : {};
-      const spaceId = String(space.id ?? item.spaceId ?? item.space_id ?? item.memory_space_id ?? "").trim();
-      const frameCode = String(
-        frame.frameCode || frame.frame_code || frame.code ||
-        item.frameCode || item.frame_code || space.frameCode || space.frame_code || ""
-      ).trim();
-      const publicId = String(
-        frame.publicId || frame.public_id ||
-        item.publicId || item.public_id || space.publicId || space.public_id || ""
-      ).trim();
-      const title = String(
-        space.occasion_title || space.occasionTitle || space.title ||
-        space.family_name || space.name ||
-        (frameCode ? `Frame ${frameCode}` : "Memory Space")
-      ).trim();
-      const description = String(space.occasion_description || space.occasionDescription || space.description || "").trim();
-      return { spaceId, frameCode, publicId, title, description };
+      if (typeof item === "string") {
+        const code = normalizeFrameCode(item);
+        return code ? { frameCode: code, title: `Frame ${code}` } : null;
+      }
+      if (!item || typeof item !== "object") return null;
+      const code = normalizeFrameCode(item.frameCode || item.frame_code || item.code || "");
+      if (!code) return null;
+      return {
+        frameCode: code,
+        title: String(item.title || item.name || `Frame ${code}`).trim()
+      };
     })
-    .filter(s => s.spaceId);
+    .filter(Boolean);
+
+  return { user, frames };
 }
 
 function normalizeFrameResponse(payload, fallbackFrameCode) {
-  const root = payload && payload.data && typeof payload.data === "object" ? payload.data : (payload || {});
-  const frame = root.frame && typeof root.frame === "object" ? root.frame : {};
-  const space = root.space && typeof root.space === "object"
-    ? root.space
-    : (root.memorySpace && typeof root.memorySpace === "object" ? root.memorySpace : root);
-  const family = root.family && typeof root.family === "object" ? root.family : {};
-  const occasion = root.occasion && typeof root.occasion === "object" ? root.occasion : {};
+  const root = payload && typeof payload === "object" ? payload : {};
+  const frameObj = root.frame && typeof root.frame === "object" ? root.frame : {};
+  const ownerObj = root.owner && typeof root.owner === "object" ? root.owner : {};
 
-  const frameCode = String(frame.frame_code || frame.frameCode || frame.code || space.frameCode || space.frame_code || root.frameCode || fallbackFrameCode || "").trim();
-  const frameId = String(frame.id || root.frameId || "").trim();
-  const publicId = String(frame.publicId || frame.public_id || root.publicId || root.public_id || space.publicId || space.public_id || "").trim();
-  const spaceId = String(space.id || root.spaceId || root.space_id || frame.memory_space_id || "").trim();
-
-  const statusLower = String(frame.status || "").trim().toLowerCase();
-  const explicitClaimed = frame.claimed ?? frame.is_claimed ?? frame.isClaimed;
-  const claimed = Boolean(
-    explicitClaimed !== undefined && explicitClaimed !== null
-      ? explicitClaimed
-      : (statusLower === "claimed" || statusLower === "active" || statusLower === "activated" || Boolean(frame.owner_user_id || frame.ownerId || root.ownerId))
+  const frameCode = normalizeFrameCode(root.frameCode || root.frame_code || frameObj.frameCode || frameObj.frame_code || fallbackFrameCode || "");
+  const registered = Boolean(
+    root.registered !== undefined
+      ? root.registered
+      : (frameObj.registered !== undefined
+        ? frameObj.registered
+        : (root.claimed !== undefined ? root.claimed : Boolean(ownerObj.id || root.ownerId || root.owner_id)))
   );
+
+  const ownerId = root.ownerId != null
+    ? String(root.ownerId)
+    : (root.owner_id != null
+      ? String(root.owner_id)
+      : (ownerObj.id != null ? String(ownerObj.id) : (frameObj.ownerId != null ? String(frameObj.ownerId) : (frameObj.owner_id != null ? String(frameObj.owner_id) : ""))));
+
+  const ownerPhone = String(ownerObj.phone || root.ownerPhone || frameObj.ownerPhone || "").trim();
+  const isOwnerFlag = typeof root.isOwner === "boolean"
+    ? root.isOwner
+    : (typeof frameObj.isOwner === "boolean" ? frameObj.isOwner : null);
 
   const rawCollections = Array.isArray(root.collections)
     ? root.collections
-    : (Array.isArray(space.collections) ? space.collections : []);
+    : (Array.isArray(frameObj.collections) ? frameObj.collections : []);
 
-  const rawMemories = Array.isArray(root.memories)
-    ? root.memories
-    : (Array.isArray(space.memories) ? space.memories : []);
+  const rawTopMedia = Array.isArray(root.media)
+    ? root.media
+    : (Array.isArray(root.memories)
+      ? root.memories
+      : (Array.isArray(root.items) ? root.items : []));
 
-  const allMemories = rawMemories
-    .map(m => normalizeMemoryItem(m, spaceId))
-    .filter(m => m && m.status !== "deleted" && (!spaceId || !m.spaceId || m.spaceId === spaceId));
+  const topMediaItems = rawTopMedia
+    .map(m => normalizeMediaItem(m))
+    .filter(Boolean);
 
-  const mappedCollections = rawCollections
-    .filter(c => c && typeof c === "object")
-    .slice(0, PRIMARY_COLLECTION_COUNT)
-    .map((c, idx) => {
-      const colId = String(c.id ?? `collection-${idx + 1}`);
-      const colKey = String(c.collection_key ?? c.key ?? c.slug ?? (DEFAULT_COLLECTIONS[idx] ? DEFAULT_COLLECTIONS[idx].key : ""));
-      const colName = String(c.title ?? c.name ?? DEFAULT_COLLECTION_NAMES[idx]).trim() || DEFAULT_COLLECTION_NAMES[idx];
-      const mediaKind = inferCollectionMediaKind(colName, colKey, idx);
-      const nestedMedia = Array.isArray(c.memories || c.media)
-        ? (c.memories || c.media)
-            .map(m => normalizeMemoryItem(m, spaceId))
-            .filter(m => m && m.status !== "deleted" && (!spaceId || !m.spaceId || m.spaceId === spaceId))
-        : [];
-      const linkedMedia = nestedMedia.length
-        ? nestedMedia
-        : allMemories.filter(m => m.collectionId === colId);
+  // Start every frame with the four default collections, and keep every additional collection returned by the backend.
+  const byKey = new Map();
+  const matchedKeys = new Set();
+  rawCollections.forEach(c => {
+    if (!c || typeof c !== "object") return;
+    const key = String(c.key || c.collectionKey || c.collection_key || c.slug || "").trim().toLowerCase();
+    if (key) byKey.set(key, c);
+  });
 
-      const visualMedia = linkedMedia.filter(m => m.kind !== "audio");
-      const audioMedia = linkedMedia.filter(m => m.kind === "audio");
-      const firstImage = visualMedia.find(m => m.kind === "image" && m.src);
-      const coverSrc = resolveMediaUrl(c.cover_url || c.coverUrl || c.cover || "") || (firstImage ? firstImage.src : "");
+  const buildCollectionObj = (rawCol, key, fallbackName, idx) => {
+    const colId = rawCol && rawCol.id != null ? String(rawCol.id) : "";
+    const colName = rawCol ? (String(rawCol.title || rawCol.name || fallbackName).trim() || fallbackName) : fallbackName;
+    const colDesc = rawCol ? String(rawCol.description ?? "").trim() : "";
 
-      return {
-        id: colId,
-        key: colKey,
-        slotIndex: idx,
-        persisted: Boolean(c.id && !/^collection-\d+$/.test(String(c.id))),
-        mediaKind,
-        name: colName,
-        description: String(c.description ?? "").trim(),
-        cover: coverSrc,
-        media: mediaKind === "audio" ? audioMedia : visualMedia,
-        allItems: linkedMedia,
-        photoCount: visualMedia.filter(m => m.kind === "image").length,
-        videoCount: visualMedia.filter(m => m.kind === "video").length,
-        audioCount: audioMedia.length
-      };
-    });
+    const nestedRaw = rawCol && Array.isArray(rawCol.media || rawCol.items || rawCol.memories)
+      ? (rawCol.media || rawCol.items || rawCol.memories)
+      : [];
 
-  // Always display the 4 existing primary collections in template order
-  const collections = [];
-  for (let i = 0; i < PRIMARY_COLLECTION_COUNT; i++) {
-    if (mappedCollections[i]) {
-      collections.push(mappedCollections[i]);
-    } else {
-      const def = DEFAULT_COLLECTIONS[i];
-      collections.push({
-        id: "",
-        key: def.key,
-        slotIndex: i,
-        persisted: false,
-        mediaKind: def.mediaKind,
-        name: def.name,
-        description: "",
-        cover: "",
-        media: [],
-        allItems: [],
-        photoCount: 0,
-        videoCount: 0,
-        audioCount: 0
+    const nestedItems = nestedRaw
+      .map(m => normalizeMediaItem(m, key, colId))
+      .filter(Boolean);
+
+    const linkedItems = nestedItems.length
+      ? nestedItems
+      : topMediaItems.filter(m =>
+          (m.collectionKey && m.collectionKey === key) ||
+          (colId && m.collectionId && m.collectionId === colId)
+        );
+
+    const visualMedia = linkedItems.filter(m => m.kind !== "audio");
+    const audioMedia = linkedItems.filter(m => m.kind === "audio");
+    const firstImage = visualMedia.find(m => m.kind === "image" && m.src);
+    const coverMediaId = rawCol ? String(rawCol.coverMediaId || rawCol.cover_media_id || "") : "";
+    const coverById = coverMediaId ? visualMedia.find(m => m.id === coverMediaId && m.src) : null;
+    const coverSrc = rawCol
+      ? (resolveMediaUrl(rawCol.coverUrl || rawCol.cover_url || rawCol.cover || "") || (coverById ? coverById.src : (firstImage ? firstImage.src : "")))
+      : "";
+
+    return {
+      id: colId,
+      key,
+      slotIndex: idx,
+      persisted: Boolean(colId),
+      mediaKind: "mixed",
+      name: colName,
+      description: colDesc,
+      coverMediaId,
+      cover: coverSrc,
+      media: visualMedia,
+      audioItems: audioMedia,
+      allItems: linkedItems,
+      photoCount: visualMedia.filter(m => m.kind === "image").length,
+      videoCount: visualMedia.filter(m => m.kind === "video").length,
+      audioCount: audioMedia.length
+    };
+  };
+
+  // New/empty frames start with the four default collections.
+  // When the backend returns persisted collections, preserve them as-is so deleted defaults do not reappear.
+  let collections;
+  if (rawCollections.length === 0) {
+    collections = DEFAULT_COLLECTIONS.map((def, idx) => buildCollectionObj(null, def.key, def.name, idx));
+  } else {
+    const defaultMeta = new Map(DEFAULT_COLLECTIONS.map(d => [d.key, d]));
+    collections = rawCollections
+      .filter(c => c && typeof c === "object")
+      .map((rawCol, idx) => {
+        const rawKey = String(rawCol.key || rawCol.collectionKey || rawCol.collection_key || rawCol.slug || "").trim().toLowerCase();
+        const colId = rawCol.id != null ? String(rawCol.id) : "";
+        const stableKey = rawKey || (colId ? `col-${colId}` : `custom-${idx}`);
+        const def = defaultMeta.get(stableKey);
+        const fallbackName = def ? def.name : (rawCol.title || rawCol.name || "Untitled Collection");
+        if (stableKey) matchedKeys.add(stableKey);
+        return buildCollectionObj(rawCol, stableKey, fallbackName, idx);
       });
-    }
   }
 
-  const mergedMemories = allMemories.length
-    ? allMemories
-    : collections.flatMap(c => c.allItems);
+  // Deduplicate all media items across top-level + collection arrays
+  const seenIds = new Set();
+  const allMedia = [];
+  collections.forEach(col => {
+    col.allItems.forEach(m => {
+      const dedupeKey = m.id || `${col.key}:${m.src}:${m.title}`;
+      if (!seenIds.has(dedupeKey)) {
+        seenIds.add(dedupeKey);
+        allMedia.push(m);
+      }
+    });
+  });
+  topMediaItems.forEach(m => {
+    const dedupeKey = m.id || `${m.collectionKey}:${m.src}:${m.title}`;
+    if (!seenIds.has(dedupeKey)) {
+      seenIds.add(dedupeKey);
+      allMedia.push(m);
+    }
+  });
 
-  const familyMomentsCol = collections.find(c => c.mediaKind === "mixed");
-  const audioCol = collections.find(c => c.mediaKind === "audio");
-  const visualCollectionIds = new Set(collections.filter(c => c.persisted && c.mediaKind !== "audio").map(c => c.id));
+  const familyMomentsCol = collections.find(c => c.key === "family_moments");
+  const audioCol = collections.find(c => c.key === "voices");
 
-  const standaloneVisual = mergedMemories.filter(m => {
+  const standaloneVisual = allMedia.filter(m => {
     if (m.kind === "audio") return false;
-    if (familyMomentsCol && familyMomentsCol.persisted && m.collectionId === familyMomentsCol.id) return true;
-    return !m.collectionId || !visualCollectionIds.has(m.collectionId);
+    if (m.collectionKey === "family_moments") return true;
+    if (familyMomentsCol && familyMomentsCol.id && m.collectionId === familyMomentsCol.id) return true;
+    return !m.collectionKey && !m.collectionId;
   });
 
-  const audioMemories = mergedMemories.filter(m => {
+  const audioMemories = allMedia.filter(m => {
     if (m.kind === "audio") return true;
-    return Boolean(audioCol && audioCol.persisted && m.collectionId === audioCol.id);
+    if (m.collectionKey === "voices") return true;
+    return Boolean(audioCol && audioCol.id && m.collectionId === audioCol.id);
   });
 
-  const storageObj = root.storage || space.storage || {};
-  const computedUsed = mergedMemories.reduce((sum, m) => sum + (m.sizeBytes || 0), 0);
-  const usedBytes = Number(storageObj.usedBytes ?? storageObj.used_bytes ?? space.storage_used_bytes ?? computedUsed) || 0;
-  const serverLimit = Number(storageObj.limitBytes ?? storageObj.limit_bytes ?? space.storage_limit_bytes ?? MAX_STORAGE_BYTES) || MAX_STORAGE_BYTES;
-  const limitBytes = Math.min(MAX_STORAGE_BYTES, serverLimit);
-  const totalPhotos = mergedMemories.filter(m => m.kind === "image").length;
-  const hasRealMemories = mergedMemories.length > 0;
+  // Only populate storage figures when the backend actually supplies real numbers — never invent usage.
+  const storageObj = (root.storage && typeof root.storage === "object")
+    ? root.storage
+    : ((frameObj.storage && typeof frameObj.storage === "object") ? frameObj.storage : null);
 
-  const featuredRaw = space.featured_photo_url || space.featuredPhoto || space.heroImage || occasion.featuredPhoto || "";
-  const firstVisual = mergedMemories.find(m => m.kind === "image" && m.src);
+  const rawUsed = storageObj
+    ? (storageObj.usedBytes ?? storageObj.used_bytes ?? storageObj.used ?? storageObj.bytesUsed ?? storageObj.totalBytes)
+    : (root.storageUsed ?? root.storage_used ?? root.storageUsedBytes ?? root.storage_used_bytes ?? frameObj.storageUsed ?? frameObj.storage_used_bytes);
 
-  return {
-    frame: {
-      id: frameId,
-      code: frameCode,
-      publicId,
-      claimed,
-      activated: Boolean(frame.activated ?? frame.is_activated ?? claimed),
-      status: String(frame.status || (claimed ? "claimed" : "available")),
-      claimValid: root.claimValid ?? frame.claimValid ?? null,
-      claimError: String(root.claimError || frame.claimError || "").trim()
-    },
-    space: {
-      id: spaceId,
-      familyName: String(space.title || space.family_name || family.name || space.name || "Memory Space").trim(),
-      tagline: String(space.tagline || space.subtitle || family.tagline || "").trim(),
-      occasionTitle: String(space.occasion_title || space.occasionTitle || occasion.name || "").trim(),
-      description: String(space.description || occasion.description || "").trim(),
-      featuredPhoto: resolveMediaUrl(featuredRaw) || (firstVisual ? firstVisual.src : "")
-    },
-    storage: {
+  const rawLimit = storageObj
+    ? (storageObj.limitBytes ?? storageObj.limit_bytes ?? storageObj.limit ?? storageObj.maxBytes ?? storageObj.quotaBytes)
+    : (root.storageLimit ?? root.storage_limit ?? root.storageLimitBytes ?? root.storage_limit_bytes ?? frameObj.storageLimit ?? frameObj.storage_limit_bytes);
+
+  let storage = null;
+  if (rawUsed !== undefined && rawUsed !== null && Number.isFinite(Number(rawUsed))) {
+    const usedBytes = Math.max(0, Number(rawUsed));
+    const limitBytes = (rawLimit !== undefined && rawLimit !== null && Number.isFinite(Number(rawLimit)) && Number(rawLimit) > 0)
+      ? Number(rawLimit)
+      : MAX_STORAGE_BYTES;
+    storage = {
       usedBytes,
       limitBytes,
       remainingBytes: Math.max(0, limitBytes - usedBytes),
-      totalPhotos
+      hasServerData: true
+    };
+  } else if (allMedia.length > 0 && allMedia.some(m => typeof m.sizeBytes === "number" && Number.isFinite(m.sizeBytes) && m.sizeBytes >= 0)) {
+    const usedBytes = allMedia.reduce((sum, m) => sum + (typeof m.sizeBytes === "number" && Number.isFinite(m.sizeBytes) ? Math.max(0, m.sizeBytes) : 0), 0);
+    const limitBytes = (rawLimit !== undefined && rawLimit !== null && Number.isFinite(Number(rawLimit)) && Number(rawLimit) > 0)
+      ? Number(rawLimit)
+      : MAX_STORAGE_BYTES;
+    storage = {
+      usedBytes,
+      limitBytes,
+      remainingBytes: Math.max(0, limitBytes - usedBytes),
+      hasServerData: true
+    };
+  }
+
+  const rawHeroUrl = root.heroUrl ?? root.hero_url ?? root.featuredPhoto ?? frameObj.heroUrl ?? frameObj.hero_url ?? frameObj.featuredPhoto ?? "";
+  const heroPhoto = resolveMediaUrl(rawHeroUrl || "");
+  const frameTitle = String(root.familyName || root.family_name || frameObj.familyName || frameObj.family_name || root.title || frameObj.title || (frameCode ? `Frame ${frameCode}` : "Family Memory Space")).trim();
+  const frameSubtitle = String(root.subtitle || frameObj.subtitle || root.tagline || "").trim();
+  const frameDesc = String(root.description || frameObj.description || "").trim();
+
+  return {
+    frame: {
+      code: frameCode,
+      registered,
+      ownerId,
+      ownerPhone,
+      isOwner: isOwnerFlag
     },
-    hasRealMemories,
+    space: {
+      title: frameTitle,
+      tagline: frameSubtitle,
+      description: frameDesc,
+      featuredPhoto: heroPhoto
+    },
+    storage,
+    hasRealMemories: allMedia.length > 0,
     collections,
     standaloneVisual,
     audioMemories,
-    allMemories: mergedMemories
+    allMemories: allMedia
   };
 }
 
@@ -967,39 +1050,42 @@ function syncOwnerBars() {
   badge.textContent = appState.ownerFrameCode ? `Frame ${appState.ownerFrameCode}` : "Memory Space";
   left.append(badge);
 
-  if (Array.isArray(appState.ownerSpaces) && appState.ownerSpaces.length > 1 && appState.ownerSession) {
+  if (Array.isArray(appState.ownerFrames) && appState.ownerFrames.length > 1 && appState.ownerSession) {
     const switcher = document.createElement("select");
     switcher.className = "space-switcher";
     switcher.setAttribute("aria-label", "Switch memory frame");
-    const activeSpaceId = appState.publicData?.space?.id || appState.ownerSession.spaceId || "";
-    appState.ownerSpaces.forEach(sp => {
+    const activeCode = appState.ownerFrameCode || appState.publicData?.frame?.code || "";
+    appState.ownerFrames.forEach(fr => {
       const opt = document.createElement("option");
-      opt.value = sp.spaceId;
-      opt.textContent = sp.frameCode ? `${sp.frameCode} · ${sp.title}` : sp.title;
-      if (sp.spaceId === activeSpaceId) opt.selected = true;
+      opt.value = fr.frameCode;
+      opt.textContent = fr.title && fr.title !== `Frame ${fr.frameCode}` ? `${fr.frameCode} · ${fr.title}` : fr.frameCode;
+      if (fr.frameCode === activeCode) opt.selected = true;
       switcher.append(opt);
     });
     switcher.addEventListener("change", async () => {
-      const chosen = appState.ownerSpaces.find(sp => sp.spaceId === switcher.value);
-      if (!chosen || !appState.ownerSession) return;
-      appState.activeCollectionId = null;
-      appState.activeTitleEditor = null;
-      appState.uploadStatus = {};
-      const nextSession = {
-        ...appState.ownerSession,
-        frameCode: chosen.frameCode || "",
-        spaceId: chosen.spaceId
-      };
-      saveOwnerSession(nextSession);
-      await enterAuthenticatedWorkspace(chosen.frameCode || "", null, nextSession, false);
+      const chosen = switcher.value;
+      if (!chosen) return;
+      navigateTo(`/${encodeURIComponent(chosen)}/manage`);
     });
     left.append(switcher);
   }
 
-  if (appState.publicData?.storage) {
+  if (appState.publicData?.storage && appState.publicData.storage.hasServerData) {
+    const st = appState.publicData.storage;
+    const pct = st.limitBytes > 0 ? Math.min(100, Math.round((st.usedBytes / st.limitBytes) * 100)) : 0;
     const storageChip = document.createElement("span");
-    storageChip.className = "storage-chip";
-    storageChip.textContent = `${formatBytes(appState.publicData.storage.usedBytes)} / ${formatBytes(appState.publicData.storage.limitBytes)}`;
+    storageChip.className = `storage-chip${pct >= 100 ? " is-full" : (pct >= 85 ? " is-near" : "")}`;
+    storageChip.title = `Shared across all collections on this frame (${pct}% used)`;
+
+    const meter = document.createElement("span");
+    meter.className = "storage-meter";
+    const fill = document.createElement("span");
+    fill.style.width = `${pct}%`;
+    meter.append(fill);
+
+    const label = document.createElement("span");
+    label.textContent = `${formatBytes(st.usedBytes)} / ${formatBytes(st.limitBytes)}`;
+    storageChip.append(meter, label);
     left.append(storageChip);
   }
 
@@ -1011,9 +1097,10 @@ function syncOwnerBars() {
   previewBtn.className = "btn small mutedbtn";
   previewBtn.textContent = "Preview";
   previewBtn.addEventListener("click", () => {
+    closeAllCardMenus();
     appState.ownerPreviewMode = true;
-    if (appState.activeCollectionId) {
-      openCollection(appState.activeCollectionId);
+    if (appState.activeCollectionKey) {
+      openCollection(appState.activeCollectionKey);
     } else {
       renderPublicHome();
     }
@@ -1032,7 +1119,7 @@ function syncOwnerBars() {
         await apiRequest("/api/auth/logout", { method: "POST", token: tok });
       } catch {}
       clearOwnerSession();
-      renderManageAuth(code, null, "login", "", "You have signed out.");
+      renderManageAuth(code, appState.manageData, "login", "", "You have signed out.");
     });
     right.append(signOutBtn);
   }
@@ -1086,16 +1173,41 @@ function createFallbackElement(className, text) {
 /* ==========================================================================
    6. PUBLIC MEMORY VIEWER (/:frameCode)
    ========================================================================== */
-function renderFeaturedMedia(src, altText) {
+function clearPendingHero() {
+  if (appState.pendingHeroPreviewUrl && typeof URL !== "undefined" && URL.revokeObjectURL) {
+    try { URL.revokeObjectURL(appState.pendingHeroPreviewUrl); } catch {}
+  }
+  appState.pendingHeroFile = null;
+  appState.pendingHeroPreviewUrl = "";
+}
+
+function renderOwnerNotice(el, notice) {
+  if (!el) return;
+  if (!notice || !notice.text || !isEditingActive()) {
+    el.textContent = "";
+    el.className = "hidden";
+    return;
+  }
+  el.textContent = notice.text;
+  el.className = `owner-notice${notice.isError ? " is-error" : ""}`;
+}
+
+function renderFeaturedMedia(src, altText, isPendingPreview = false) {
   const container = $("heroMediaContainer");
   container.innerHTML = "";
+  const stage = document.createElement("div");
+  stage.className = "hero-stage";
+
   if (!src) {
     const box = document.createElement("div");
     box.className = "heroimage-fallback";
     const strong = document.createElement("strong");
     strong.textContent = "Featured Photograph";
-    box.append(strong);
-    container.append(box);
+    const sub = document.createElement("span");
+    sub.textContent = "Landscape 16:9";
+    box.append(strong, sub);
+    stage.append(box);
+    container.append(stage);
     return;
   }
 
@@ -1107,7 +1219,16 @@ function renderFeaturedMedia(src, altText) {
     container.innerHTML = "";
     container.append(createFallbackElement("heroimage-fallback", "Featured photograph unavailable."));
   }, { once: true });
-  container.append(img);
+  stage.append(img);
+
+  if (isPendingPreview) {
+    const pill = document.createElement("span");
+    pill.className = "hero-preview-pill";
+    pill.textContent = "Preview — unsaved";
+    stage.append(pill);
+  }
+
+  container.append(stage);
 }
 
 function observeReveals(rootEl) {
@@ -1140,112 +1261,110 @@ function observeReveals(rootEl) {
   targets.forEach(el => io.observe(el));
 }
 
+function createEmptyMediaIcon() {
+  const svg = document.createElement("span");
+  svg.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 16-5-5-6 6-2-2-5 4"/></svg>';
+  return svg.firstChild || svg;
+}
+
+function closeAllCardMenus() {
+  appState.openMenuId = null;
+  document.querySelectorAll(".card-menu-popover").forEach(p => p.classList.add("hidden"));
+  document.querySelectorAll(".menu-open").forEach(c => c.classList.remove("menu-open"));
+}
+
+function createCardMenu(menuId, hostCard, items) {
+  const anchor = document.createElement("div");
+  anchor.className = "card-menu-anchor";
+
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "card-menu-btn";
+  trigger.setAttribute("aria-label", "More options");
+  trigger.setAttribute("aria-haspopup", "menu");
+  trigger.textContent = "⋯";
+
+  const popover = document.createElement("div");
+  popover.className = "card-menu-popover hidden";
+  popover.setAttribute("role", "menu");
+
+  items.forEach(item => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `card-menu-item${item.danger ? " danger" : ""}`;
+    btn.setAttribute("role", "menuitem");
+    btn.textContent = item.label;
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      closeAllCardMenus();
+      item.onSelect();
+    });
+    popover.append(btn);
+  });
+
+  trigger.addEventListener("click", e => {
+    e.stopPropagation();
+    const isCurrentlyOpen = !popover.classList.contains("hidden");
+    closeAllCardMenus();
+    if (!isCurrentlyOpen) {
+      appState.openMenuId = menuId;
+      popover.classList.remove("hidden");
+      hostCard.classList.add("menu-open");
+    }
+  });
+
+  anchor.append(trigger, popover);
+  return anchor;
+}
+
 function createVisualMediaCard(item, list, index, options = {}) {
   const editing = isEditingActive();
   const data = appState.publicData;
   const session = appState.ownerSession;
   const frameCode = appState.ownerFrameCode;
+  const colContext = options.collectionContext || null;
 
-  function appendOwnerControls(cardEl) {
+  function attachMenu(cardEl) {
     if (!editing || item.isPreview) return cardEl;
-    const editorKey = `memory-${item.id}`;
-    const bar = document.createElement("div");
-    bar.className = "owner-card-bar";
-
-    const editBtn = document.createElement("button");
-    editBtn.type = "button";
-    editBtn.className = "edit-chip";
-    editBtn.textContent = "Edit Title";
-    editBtn.addEventListener("click", e => {
-      e.stopPropagation();
-      appState.activeTitleEditor = { key: editorKey, value: item.title || "", caption: item.caption || item.description || "" };
-      if (options.collectionContext) {
-        openCollection(options.collectionContext.id);
-      } else {
-        renderPublicHome();
+    const menuItems = [
+      {
+        label: "Edit Title",
+        onSelect: () => openEditMemoryTitleModal(frameCode, session, item)
       }
-    });
-
-    const delBtn = document.createElement("button");
-    delBtn.type = "button";
-    delBtn.className = "edit-chip danger";
-    delBtn.textContent = "Delete";
-    delBtn.addEventListener("click", e => {
-      e.stopPropagation();
-      openDeleteMemoryModal(frameCode, data, session, item);
-    });
-
-    bar.append(editBtn, delBtn);
-    cardEl.append(bar);
-
-    if (appState.activeTitleEditor && appState.activeTitleEditor.key === editorKey) {
-      const editorEl = createInlineTitleEditor({
-        key: editorKey,
-        initialValue: appState.activeTitleEditor.value,
-        initialCaption: appState.activeTitleEditor.caption || "",
-        showCaption: true,
-        placeholder: "Title",
-        captionPlaceholder: "Caption (optional)",
-        onCancel: () => {
-          appState.activeTitleEditor = null;
-          if (options.collectionContext) openCollection(options.collectionContext.id);
-          else renderPublicHome();
-        },
-        onSave: async (newTitle, newCaption) => {
-          try {
-            await apiRequest(`/api/memories/${encodeURIComponent(item.id)}`, {
-              method: "PUT",
-              token: session.token,
-              json: {
-                title: newTitle,
-                caption: newCaption
-              }
-            });
-          } catch (err) {
-            if (handleProtectedAuthError(err, frameCode)) return;
-            throw err;
-          }
-          appState.activeTitleEditor = null;
-          await enterAuthenticatedWorkspace(frameCode, data, session, false);
-        }
+    ];
+    if (colContext && colContext.persisted && item.kind === "image" && item.src) {
+      menuItems.push({
+        label: "Set as Cover",
+        onSelect: () => setCollectionCover(frameCode, session, colContext, item)
       });
-      cardEl.append(editorEl);
     }
-
+    menuItems.push({
+      label: "Delete",
+      danger: true,
+      onSelect: () => openDeleteMemoryModal(frameCode, data, session, item)
+    });
+    cardEl.append(createCardMenu(`mem-${item.id}`, cardEl, menuItems));
     return cardEl;
   }
 
   if (item.isPreview) {
     const card = document.createElement("article");
-    card.className = item.kind === "video" ? "media-card is-video" : "media-card";
-
+    card.className = `media-card${item.kind === "video" ? " is-video" : ""}${!item.title ? " no-caption" : ""}`;
     const stage = document.createElement("div");
     stage.className = "media-stage";
-    if (item.aspect) stage.style.aspectRatio = item.aspect;
-
+    const slot = document.createElement("div");
+    slot.className = "media-preview-slot";
+    slot.append(createEmptyMediaIcon());
+    stage.append(slot);
     if (item.kind === "video") {
-      const chip = document.createElement("div");
-      chip.className = "video-chip";
-      chip.textContent = "Video";
-      const slot = document.createElement("div");
-      slot.className = "media-preview-slot";
       const badge = document.createElement("div");
       badge.className = "video-badge";
-      badge.style.background = "transparent";
       const play = document.createElement("div");
       play.className = "play-circle";
       play.textContent = "▶";
       badge.append(play);
-      stage.append(chip, slot, badge);
-    } else {
-      const slot = document.createElement("div");
-      slot.className = "media-preview-slot";
-      const strong = document.createElement("strong");
-      strong.textContent = item.slotLabel || "Photograph";
-      slot.append(strong);
-      stage.append(slot);
+      stage.append(badge);
     }
-
     card.append(stage);
     if (item.title) {
       const cap = document.createElement("div");
@@ -1256,9 +1375,8 @@ function createVisualMediaCard(item, list, index, options = {}) {
       cap.append(h);
       card.append(cap);
     }
-
     card.addEventListener("click", () => openLightbox(list, index));
-    return appendOwnerControls(card);
+    return card;
   }
 
   if (!item.src) {
@@ -1266,16 +1384,12 @@ function createVisualMediaCard(item, list, index, options = {}) {
   }
 
   const card = document.createElement("article");
-  card.className = item.kind === "video" ? "media-card is-video" : "media-card";
+  card.className = `media-card${item.kind === "video" ? " is-video" : ""}${!item.title ? " no-caption" : ""}`;
 
   const stage = document.createElement("div");
   stage.className = "media-stage";
 
   if (item.kind === "video") {
-    const chip = document.createElement("div");
-    chip.className = "video-chip";
-    chip.textContent = "Video";
-
     const vid = document.createElement("video");
     vid.className = "photo";
     vid.src = item.src;
@@ -1290,7 +1404,7 @@ function createVisualMediaCard(item, list, index, options = {}) {
     play.textContent = "▶";
     badge.append(play);
 
-    stage.append(chip, vid, badge);
+    stage.append(vid, badge);
   } else {
     const img = document.createElement("img");
     img.className = "photo";
@@ -1298,12 +1412,6 @@ function createVisualMediaCard(item, list, index, options = {}) {
     img.decoding = "async";
     img.alt = item.title || "Family memory photograph";
     img.src = item.src;
-    img.addEventListener("load", () => {
-      if (img.naturalWidth && img.naturalHeight) {
-        const ratio = Math.max(0.65, Math.min(1.85, img.naturalWidth / img.naturalHeight));
-        stage.style.aspectRatio = String(ratio);
-      }
-    }, { once: true });
     img.addEventListener("error", () => {
       card.replaceWith(createFallbackElement("media-fallback", "Photograph unavailable"));
     }, { once: true });
@@ -1312,26 +1420,18 @@ function createVisualMediaCard(item, list, index, options = {}) {
 
   card.append(stage);
 
-  if (item.title || item.description) {
+  if (item.title) {
     const cap = document.createElement("div");
     cap.className = "media-caption";
-    if (item.title) {
-      const h = document.createElement("p");
-      h.className = "media-caption-title";
-      h.textContent = item.title;
-      cap.append(h);
-    }
-    if (item.description) {
-      const sub = document.createElement("p");
-      sub.className = "media-caption-sub";
-      sub.textContent = item.description;
-      cap.append(sub);
-    }
+    const h = document.createElement("p");
+    h.className = "media-caption-title";
+    h.textContent = item.title;
+    cap.append(h);
     card.append(cap);
   }
 
   card.addEventListener("click", () => openLightbox(list, index));
-  return appendOwnerControls(card);
+  return attachMenu(card);
 }
 
 function stopActiveAudio() {
@@ -1521,95 +1621,61 @@ function handleProtectedAuthError(err, frameCode) {
   return false;
 }
 
-async function handleDirectSectionUpload({ files, kind, statusKey, collectionId = "", isFeaturedPhoto = false }) {
+function detectMemoryFileType(file) {
+  const mime = (file && file.type ? file.type : "").toLowerCase();
+  if (mime.startsWith("video/")) return "video";
+  if (mime.startsWith("image/")) return "image";
+  if (mime.startsWith("audio/")) return "audio";
+  const name = (file && file.name ? file.name : "").toLowerCase();
+  if (/\.(mp4|mov|webm|m4v|mkv|avi|3gp)$/.test(name)) return "video";
+  if (/\.(mp3|m4a|wav|ogg|aac)$/.test(name)) return "audio";
+  return "image";
+}
+
+async function handleMixedMemoryUpload({ files, statusKey, collectionKey = "" }) {
   const data = appState.publicData;
   const session = appState.ownerSession;
-  const frameCode = appState.ownerFrameCode;
-  if (!data || !session || !data.space?.id) return;
+  const frameCode = normalizeFrameCode(appState.ownerFrameCode || data?.frame?.code || "");
+  if (!data || !session || !frameCode) return;
 
-  const mediaType = normalizeUploadMediaType(kind);
+  const colKey = String(collectionKey || "").trim().toLowerCase();
   const setStatus = (state, message, progress = null) => {
     appState.uploadStatus[statusKey] = { state, message, progress };
-    if (appState.activeCollectionId) {
+    if (appState.activeCollectionKey) {
       renderUploadStatusBox($("collectionUploadStatus"), statusKey);
-    } else if (statusKey === "hero") {
-      renderUploadStatusBox($("heroUploadStatus"), statusKey);
-    } else if (statusKey === "moments") {
-      renderUploadStatusBox($("momentsUploadStatus"), statusKey);
-    } else if (statusKey === "audio") {
-      renderUploadStatusBox($("audioUploadStatus"), statusKey);
     } else {
       const targetEl = findStatusElementByKey(statusKey);
       if (targetEl) renderUploadStatusBox(targetEl, statusKey);
     }
   };
 
+  if (!colKey) {
+    setStatus("error", "Select a collection before uploading memories.");
+    return;
+  }
+
+  const validFiles = [];
   for (const f of files) {
     if (!f || f.size <= 0) {
       setStatus("error", "Selected file is empty.");
       return;
     }
-    const mime = (f.type || "").toLowerCase();
-    if (mediaType === "image" && mime && !mime.startsWith("image/")) {
-      setStatus("error", `${f.name} is not an image file.`);
+    const type = detectMemoryFileType(f);
+    if (type !== "image" && type !== "video") {
+      setStatus("error", `${f.name} must be a photograph or video.`);
       return;
     }
-    if (mediaType === "video" && mime && !mime.startsWith("video/")) {
-      setStatus("error", `${f.name} is not a video file.`);
-      return;
-    }
-    if (mediaType === "audio" && mime && !mime.startsWith("audio/")) {
-      setStatus("error", `${f.name} is not an audio file.`);
-      return;
-    }
+    validFiles.push({ file: f, type });
   }
 
-  let resolvedCollectionId = collectionId || "";
-  if (resolvedCollectionId) {
-    const matchedCol = data.collections.find(c => c.id === resolvedCollectionId);
-    if (!matchedCol || !matchedCol.persisted) {
-      resolvedCollectionId = "";
-    }
-  }
-
-  if (!resolvedCollectionId) {
-    setStatus("error", "Collection is not available from the server yet. Please refresh and try again.");
-    return;
-  }
-
-  const targetCol = data.collections.find(c => c.id === resolvedCollectionId) || null;
-  if (targetCol) {
-    const colKey = String(targetCol.key || "").toLowerCase();
-    if (colKey === "photographs" && mediaType !== "image") {
-      setStatus("error", "The photographs collection only accepts images.");
-      return;
-    }
-    if (colKey === "films" && mediaType !== "video") {
-      setStatus("error", "The films collection only accepts videos.");
-      return;
-    }
-    if (colKey === "voices" && mediaType !== "audio") {
-      setStatus("error", "The voices collection only accepts audio.");
-      return;
-    }
-  }
-
-  if (mediaType === "image" && targetCol && (String(targetCol.key || "").toLowerCase() === "photographs" || targetCol.mediaKind === "image")) {
-    if (targetCol.photoCount + files.length > MAX_COLLECTION_PHOTOS) {
-      const avail = Math.max(0, MAX_COLLECTION_PHOTOS - targetCol.photoCount);
-      setStatus("error", `"${targetCol.name}" has ${targetCol.photoCount}/${MAX_COLLECTION_PHOTOS} photos (${avail} remaining).`);
-      return;
-    }
-  }
-
-  const namesList = files.map(f => f.name).join(", ");
+  const namesList = validFiles.map(v => v.file.name).join(", ");
   let uploadedCount = 0;
-  let remainingBytes = data.storage.remainingBytes;
+  let remainingBytes = (data.storage && data.storage.hasServerData) ? data.storage.remainingBytes : null;
 
   try {
-    for (let i = 0; i < files.length; i++) {
-      const rawFile = files[i];
-      const prefix = files.length > 1 ? `(${i + 1}/${files.length}) ` : "";
+    for (let i = 0; i < validFiles.length; i++) {
+      const { file: rawFile, type: mediaType } = validFiles[i];
+      const prefix = validFiles.length > 1 ? `(${i + 1}/${validFiles.length}) ` : "";
       let uploadFile = rawFile;
 
       if (mediaType === "image") {
@@ -1617,44 +1683,42 @@ async function handleDirectSectionUpload({ files, kind, statusKey, collectionId 
         uploadFile = await optimizeImageFile(rawFile);
       }
 
-      if (uploadFile.size > remainingBytes) {
-        throw new Error(`${rawFile.name} (${formatBytes(uploadFile.size)}) exceeds remaining frame storage.`);
+      if (remainingBytes !== null && uploadFile.size > remainingBytes) {
+        const limitLabel = formatBytes(data.storage?.limitBytes || MAX_STORAGE_BYTES);
+        if (remainingBytes <= 0) {
+          throw new Error(`This frame has reached its ${limitLabel} total storage limit across all collections. Delete a memory to free space.`);
+        }
+        throw new Error(`${rawFile.name} (${formatBytes(uploadFile.size)}) exceeds the ${formatBytes(remainingBytes)} remaining in this frame's ${limitLabel} shared storage.`);
       }
 
-      setStatus("uploading", `${prefix}Encoding ${rawFile.name}...`, 0);
-      const base64Data = await fileToBase64(uploadFile);
-      const cleanTitle = (rawFile.name || mediaType).replace(/\.[^.]+$/, "").trim() || rawFile.name;
-      const mimeType = uploadFile.type || (mediaType === "image" ? "image/jpeg" : mediaType === "video" ? "video/mp4" : "audio/mpeg");
+      const mimeType = uploadFile.type || (mediaType === "video" ? "video/mp4" : "image/jpeg");
+      const filename = uploadFile.name || rawFile.name || `${mediaType}-memory`;
 
       setStatus("uploading", `${prefix}Uploading ${rawFile.name}... 0%`, 0);
-      await uploadMediaJsonViaXhr({
-        spaceId: data.space.id,
+      await uploadMediaBinaryViaXhr({
+        frameCode,
         token: session.token,
-        payload: {
-          collectionId: resolvedCollectionId,
-          filename: uploadFile.name || rawFile.name || `${mediaType}-upload`,
-          mimeType,
-          mediaType,
-          title: cleanTitle,
-          caption: "",
-          fileSize: uploadFile.size,
-          data: base64Data
-        },
+        collectionKey: colKey,
+        filename,
+        mimeType,
+        file: uploadFile,
         onProgress: pct => {
           setStatus("uploading", `${prefix}Uploading ${rawFile.name}... ${pct}%`, pct);
         }
       });
 
-      remainingBytes = Math.max(0, remainingBytes - uploadFile.size);
+      if (remainingBytes !== null) {
+        remainingBytes = Math.max(0, remainingBytes - uploadFile.size);
+      }
       uploadedCount++;
     }
 
     appState.uploadStatus[statusKey] = {
       state: "ok",
-      message: `Uploaded: ${namesList}`,
+      message: `Added ${uploadedCount === 1 ? validFiles[0].file.name : `${uploadedCount} memories`}.`,
       progress: 100
     };
-    await enterAuthenticatedWorkspace(frameCode, data, session, false);
+    await refreshOwnerWorkspace(frameCode, session);
   } catch (err) {
     if (handleProtectedAuthError(err, frameCode)) return;
     appState.uploadStatus[statusKey] = {
@@ -1662,7 +1726,7 @@ async function handleDirectSectionUpload({ files, kind, statusKey, collectionId 
       message: err.message || `Upload failed for ${namesList}.`
     };
     if (uploadedCount > 0) {
-      await enterAuthenticatedWorkspace(frameCode, data, session, false);
+      await refreshOwnerWorkspace(frameCode, session);
     } else {
       setStatus("error", err.message || `Upload failed for ${namesList}.`);
     }
@@ -1843,30 +1907,24 @@ function createAudioCardElement(item, options = {}) {
       card.append(createInlineTitleEditor({
         key: editorKey,
         initialValue: appState.activeTitleEditor.value,
-        initialCaption: appState.activeTitleEditor.caption || "",
-        showCaption: true,
         placeholder: "Recording title",
-        captionPlaceholder: "Caption (optional)",
         onCancel: () => {
           appState.activeTitleEditor = null;
           refreshFn();
         },
-        onSave: async (newTitle, newCaption) => {
+        onSave: async newTitle => {
           try {
-            await apiRequest(`/api/memories/${encodeURIComponent(item.id)}`, {
+            await apiRequest(`/api/media/${encodeURIComponent(item.id)}`, {
               method: "PUT",
               token: session.token,
-              json: {
-                title: newTitle,
-                caption: newCaption
-              }
+              json: { title: newTitle }
             });
           } catch (err) {
             if (handleProtectedAuthError(err, frameCode)) return;
             throw err;
           }
           appState.activeTitleEditor = null;
-          await enterAuthenticatedWorkspace(frameCode, data, session, false);
+          await refreshOwnerWorkspace(frameCode, session);
         }
       }));
     }
@@ -1875,277 +1933,248 @@ function createAudioCardElement(item, options = {}) {
   return card;
 }
 
-function renderAudioSection(audioItems) {
-  const section = $("audioSection");
-  const listEl = $("audioList");
-  const controlsEl = $("audioControls");
-  const statusEl = $("audioUploadStatus");
-  const editing = isEditingActive();
-  const data = appState.publicData;
-  const audioCol = data?.collections?.find(c => c.mediaKind === "audio" && c.persisted);
-  const audioColId = audioCol ? audioCol.id : "";
-
-  listEl.innerHTML = "";
-  controlsEl.innerHTML = "";
-
-  if (editing) {
-    controlsEl.append(createNativeUploadButton({
-      label: "Upload Audio",
-      accept: "audio/*",
-      multiple: false,
-      statusKey: "audio",
-      onFiles: files => handleDirectSectionUpload({
-        files,
-        kind: "audio",
-        statusKey: "audio",
-        collectionId: audioColId
-      })
-    }));
-    controlsEl.classList.remove("hidden");
-  } else {
-    controlsEl.classList.add("hidden");
-  }
-
-  renderUploadStatusBox(statusEl, "audio");
-
-  if (!audioItems.length && !editing) {
-    section.classList.add("hidden");
-    return;
-  }
-
-  section.classList.remove("hidden");
-  audioItems.forEach(item => {
-    listEl.append(createAudioCardElement(item, { onRefresh: renderPublicHome }));
-  });
-}
-
 function getCollectionRef(col) {
-  return (col && (col.id || col.key)) || "";
+  return (col && (col.key || col.id)) || "";
 }
 
 function getCollectionCountLabel(col) {
   if (!col) return "00";
-  if (col.mediaKind === "image") {
+  const total = (col.photoCount || 0) + (col.videoCount || 0) + (col.audioCount || 0);
+  if (col.key === "photographs") {
     return `${String(col.photoCount || 0).padStart(2, "0")}/${MAX_COLLECTION_PHOTOS}`;
   }
-  if (col.mediaKind === "video") {
-    return String(col.videoCount || 0).padStart(2, "0");
-  }
-  if (col.mediaKind === "audio") {
-    return String(col.audioCount || 0).padStart(2, "0");
-  }
-  return String((col.photoCount || 0) + (col.videoCount || 0)).padStart(2, "0");
+  return String(total).padStart(2, "0");
 }
 
-function appendCollectionUploadButtons(container, col, statusKey) {
-  const targetColId = col.persisted ? col.id : "";
-  if (col.mediaKind === "audio") {
-    container.append(createNativeUploadButton({
-      label: "Upload Audio",
-      accept: "audio/*",
-      multiple: false,
-      statusKey,
-      onFiles: files => handleDirectSectionUpload({
-        files: files.slice(0, 1),
-        kind: "audio",
-        statusKey,
-        collectionId: targetColId
-      })
-    }));
-    return;
+async function setCollectionCover(frameCode, session, col, photoItem) {
+  if (!session || !col || !col.persisted || !photoItem) return;
+  try {
+    await apiRequest(`/api/collections/${encodeURIComponent(col.id)}`, {
+      method: "PUT",
+      token: session.token,
+      json: {
+        title: col.name,
+        description: col.description || "",
+        coverMediaId: photoItem.id,
+        coverUrl: photoItem.src
+      }
+    });
+    appState.collectionsNotice = null;
+    await refreshOwnerWorkspace(frameCode, session);
+  } catch (err) {
+    if (handleProtectedAuthError(err, frameCode)) return;
+    appState.collectionsNotice = {
+      text: err.message || "Could not update collection cover.",
+      isError: true
+    };
+    if (appState.activeCollectionKey) openCollection(col.key);
+    else renderPublicHome();
   }
-  if (col.mediaKind === "video") {
-    container.append(createNativeUploadButton({
-      label: "Upload Video",
-      accept: "video/*",
-      multiple: false,
-      statusKey,
-      onFiles: files => handleDirectSectionUpload({
-        files: files.slice(0, 1),
-        kind: "video",
-        statusKey,
-        collectionId: targetColId
-      })
-    }));
-    return;
-  }
-  if (col.mediaKind === "mixed") {
-    container.append(
-      createNativeUploadButton({
-        label: "Upload Image",
-        accept: "image/*",
-        multiple: true,
-        statusKey,
-        onFiles: files => handleDirectSectionUpload({
-          files,
-          kind: "image",
-          statusKey,
-          collectionId: targetColId
-        })
-      }),
-      createNativeUploadButton({
-        label: "Upload Video",
-        accept: "video/*",
-        multiple: false,
-        statusKey,
-        onFiles: files => handleDirectSectionUpload({
-          files: files.slice(0, 1),
-          kind: "video",
-          statusKey,
-          collectionId: targetColId
-        })
-      })
-    );
-    return;
-  }
-
-  const uploadBtn = createNativeUploadButton({
-    label: col.photoCount >= MAX_COLLECTION_PHOTOS ? "10/10 Full" : "Upload Images",
-    accept: "image/*",
-    multiple: true,
-    statusKey,
-    onFiles: files => handleDirectSectionUpload({
-      files,
-      kind: "image",
-      statusKey,
-      collectionId: targetColId
-    })
-  });
-  if (col.photoCount >= MAX_COLLECTION_PHOTOS) {
-    const innerBtn = uploadBtn.querySelector("button");
-    if (innerBtn) innerBtn.disabled = true;
-  }
-  container.append(uploadBtn);
 }
 
 function renderPublicHome() {
   const data = appState.publicData;
   if (!data) return;
 
+  closeAllCardMenus();
   hideAllViews();
-  appState.activeCollectionId = null;
+  appState.activeCollectionKey = null;
+
+  const topbar = $("topbar");
+  if (topbar) topbar.classList.add("hidden");
 
   const editing = isEditingActive();
   const isEmptyArchive = Boolean(data.isPreview || !data.hasRealMemories);
   const tpl = isEmptyArchive ? createTemplatePreviewData() : null;
 
-  const displayFamilyName = data.space.familyName || (tpl ? tpl.space.familyName : "Memory Space");
-  const displayTagline = data.space.tagline || (isEmptyArchive && tpl ? tpl.space.tagline : "");
-  const displayOccasion = data.space.occasionTitle || (isEmptyArchive && tpl ? tpl.space.occasionTitle : "");
-  const displayDescription = data.space.description || (isEmptyArchive && tpl ? tpl.space.description : "");
+  const displayTitle = data.space.title || (tpl ? tpl.space.title : "Family Memory Space");
+  const displayTagline = data.space.tagline || "Welcome to our digital gallery.";
 
-  $("brandHeader").textContent = "WARSTREET PRESENTS";
   document.title = editing
-    ? `Edit ${displayFamilyName} | Warstreet Memory`
-    : `${displayFamilyName} | Warstreet Memory`;
+    ? `Manage ${displayTitle} | Warstreet Memory`
+    : `${displayTitle} | Warstreet Memory`;
 
-  $("familyName").textContent = displayFamilyName;
+  $("familyName").textContent = displayTitle;
   const taglineEl = $("familyTagline");
   taglineEl.textContent = displayTagline;
-  taglineEl.classList.toggle("hidden", !displayTagline);
+  taglineEl.classList.remove("hidden");
 
-  // Main Hero Title Editor (updates space title via PUT /api/spaces/:id)
+  // Family name editor (owner mode only — saves via PUT /api/frames/{frameCode})
   const heroTitleControls = $("heroTitleControls");
   heroTitleControls.innerHTML = "";
-  if (editing && data.space.id) {
-    if (appState.activeTitleEditor && appState.activeTitleEditor.key === "hero-title") {
+  const frameCode = normalizeFrameCode(appState.ownerFrameCode || data.frame.code || "");
+  if (editing && frameCode) {
+    const nameEditorKey = "family-name";
+    if (appState.activeTitleEditor && appState.activeTitleEditor.key === nameEditorKey) {
       heroTitleControls.append(createInlineTitleEditor({
-        key: "hero-title",
+        key: nameEditorKey,
         initialValue: appState.activeTitleEditor.value,
-        placeholder: "Memory space title",
+        placeholder: "Family name",
         onCancel: () => {
           appState.activeTitleEditor = null;
           renderPublicHome();
         },
-        onSave: async newTitle => {
+        onSave: async newName => {
           try {
-            await apiRequest(`/api/spaces/${encodeURIComponent(data.space.id)}`, {
+            await apiRequest(`/api/frames/${encodeURIComponent(frameCode)}`, {
               method: "PUT",
               token: appState.ownerSession.token,
               json: {
-                occasionTitle: newTitle,
-                occasionDescription: data.space.description || ""
+                familyName: newName,
+                title: newName
               }
             });
           } catch (err) {
-            if (handleProtectedAuthError(err, appState.ownerFrameCode)) return;
+            if (handleProtectedAuthError(err, frameCode)) return;
             throw err;
           }
           appState.activeTitleEditor = null;
-          await enterAuthenticatedWorkspace(appState.ownerFrameCode, data, appState.ownerSession, false);
+          appState.familyNameNotice = null;
+          await refreshOwnerWorkspace(frameCode, appState.ownerSession);
         }
       }));
     } else {
-      const editTitleBtn = document.createElement("button");
-      editTitleBtn.type = "button";
-      editTitleBtn.className = "edit-chip";
-      editTitleBtn.textContent = "Edit Title";
-      editTitleBtn.addEventListener("click", () => {
-        appState.activeTitleEditor = { key: "hero-title", value: displayFamilyName };
+      const editNameBtn = document.createElement("button");
+      editNameBtn.type = "button";
+      editNameBtn.className = "edit-chip";
+      editNameBtn.textContent = "Edit Name";
+      editNameBtn.addEventListener("click", () => {
+        appState.activeTitleEditor = { key: nameEditorKey, value: displayTitle };
         renderPublicHome();
       });
-      heroTitleControls.append(editTitleBtn);
+      heroTitleControls.append(editNameBtn);
     }
     heroTitleControls.classList.remove("hidden");
   } else {
     heroTitleControls.classList.add("hidden");
   }
+  renderOwnerNotice($("familyNameNotice"), appState.familyNameNotice);
 
-  // Featured Photograph + Direct Upload Image
-  renderFeaturedMedia(
-    data.space.featuredPhoto,
-    displayOccasion || displayFamilyName
-  );
+  // Landscape 16:9 hero photograph
+  const hasPendingHero = Boolean(editing && appState.pendingHeroPreviewUrl);
+  const shownHeroSrc = hasPendingHero ? appState.pendingHeroPreviewUrl : data.space.featuredPhoto;
+  renderFeaturedMedia(shownHeroSrc, displayTitle, hasPendingHero);
 
-  const heroMediaEditBar = $("heroMediaEditBar");
-  heroMediaEditBar.innerHTML = "";
-  if (editing && data.space.id) {
-    const photosCol = data.collections.find(c => c.mediaKind === "image" && c.persisted);
-    heroMediaEditBar.append(createNativeUploadButton({
-      label: "Upload Image",
-      accept: "image/*",
-      multiple: false,
-      statusKey: "hero",
-      onFiles: files => handleDirectSectionUpload({
-        files: files.slice(0, 1),
-        kind: "image",
+  const heroMediaControls = $("heroMediaControls");
+  heroMediaControls.innerHTML = "";
+  if (editing && frameCode) {
+    if (hasPendingHero) {
+      const saveHeroBtn = document.createElement("button");
+      saveHeroBtn.type = "button";
+      saveHeroBtn.className = "btn small primary";
+      saveHeroBtn.textContent = "Save Hero Photo";
+      saveHeroBtn.addEventListener("click", async () => {
+        saveHeroBtn.disabled = true;
+        try {
+          const rawFile = appState.pendingHeroFile;
+          const uploadFile = await optimizeImageFile(rawFile);
+          const mimeType = uploadFile.type || "image/jpeg";
+          const res = await fetch(`${WORKER_API_BASE}/api/frames/${encodeURIComponent(frameCode)}/hero`, {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${appState.ownerSession.token}`,
+              "Content-Type": mimeType,
+              "X-File-Name": uploadFile.name || rawFile.name || "hero.jpg"
+            },
+            body: uploadFile
+          });
+          const bodyText = await res.text();
+          let json = null;
+          try { json = bodyText ? JSON.parse(bodyText) : null; } catch {}
+          if (!res.ok) {
+            const err = new Error((json && json.error) || `Could not save hero photograph (HTTP ${res.status}).`);
+            err.status = res.status;
+            throw err;
+          }
+          clearPendingHero();
+          appState.heroNotice = null;
+          await refreshOwnerWorkspace(frameCode, appState.ownerSession);
+        } catch (err) {
+          if (handleProtectedAuthError(err, frameCode)) return;
+          saveHeroBtn.disabled = false;
+          appState.heroNotice = {
+            text: err.message || "Could not save hero photograph.",
+            isError: true
+          };
+          renderOwnerNotice($("heroMediaNotice"), appState.heroNotice);
+        }
+      });
+
+      const cancelHeroBtn = document.createElement("button");
+      cancelHeroBtn.type = "button";
+      cancelHeroBtn.className = "btn small mutedbtn";
+      cancelHeroBtn.textContent = "Cancel";
+      cancelHeroBtn.addEventListener("click", () => {
+        clearPendingHero();
+        appState.heroNotice = null;
+        renderPublicHome();
+      });
+      heroMediaControls.append(saveHeroBtn, cancelHeroBtn);
+    } else {
+      heroMediaControls.append(createNativeUploadButton({
+        label: data.space.featuredPhoto ? "Replace Photo" : "Add Hero Photo",
+        accept: "image/*",
+        multiple: false,
         statusKey: "hero",
-        collectionId: photosCol ? photosCol.id : "",
-        isFeaturedPhoto: true
-      })
-    }));
-    heroMediaEditBar.classList.remove("hidden");
+        onFiles: files => {
+          const file = files && files[0];
+          if (!file) return;
+          const mime = (file.type || "").toLowerCase();
+          if (mime && !mime.startsWith("image/")) {
+            appState.heroNotice = { text: `${file.name} is not an image file.`, isError: true };
+            renderOwnerNotice($("heroMediaNotice"), appState.heroNotice);
+            return;
+          }
+          clearPendingHero();
+          appState.pendingHeroFile = file;
+          appState.pendingHeroPreviewUrl = (typeof URL !== "undefined" && URL.createObjectURL)
+            ? URL.createObjectURL(file)
+            : "";
+          appState.heroNotice = null;
+          renderPublicHome();
+        }
+      }));
+      if (data.space.featuredPhoto) {
+        const removeHeroBtn = document.createElement("button");
+        removeHeroBtn.type = "button";
+        removeHeroBtn.className = "edit-chip danger";
+        removeHeroBtn.textContent = "Remove";
+        removeHeroBtn.addEventListener("click", () => openDeleteHeroModal(frameCode, appState.ownerSession));
+        heroMediaControls.append(removeHeroBtn);
+      }
+    }
+    heroMediaControls.classList.remove("hidden");
   } else {
-    heroMediaEditBar.classList.add("hidden");
+    heroMediaControls.classList.add("hidden");
   }
-  renderUploadStatusBox($("heroUploadStatus"), "hero");
+  renderOwnerNotice($("heroMediaNotice"), appState.heroNotice);
 
-  // Subtitle / Archive Heading (no occasion_title write until backend schema supports it)
-  const featureTitleEl = $("featureTitle");
-  featureTitleEl.textContent = displayOccasion;
-  featureTitleEl.classList.toggle("hidden", !displayOccasion);
-  $("occasionTitleControls").innerHTML = "";
-  $("occasionTitleControls").classList.add("hidden");
-
-  const featureCopyEl = $("featureCopy");
-  featureCopyEl.textContent = displayDescription;
-  featureCopyEl.classList.toggle("hidden", !displayDescription);
-
-  // Four Existing Collections (Photographs, Films, Voices & Sounds, Family Moments)
+  // Collections overview — NO artificial 4-collection limit
   const collectionsSection = $("collectionsSection");
   const grid = $("collectionGrid");
   grid.innerHTML = "";
   collectionsSection.classList.remove("hidden");
   $("collectionsHeading").textContent = "Collections";
-  $("collectionsSubmeta").textContent = "04 Collections";
 
-  data.collections.slice(0, PRIMARY_COLLECTION_COUNT).forEach((col, idx) => {
-    const fallbackCol = tpl ? tpl.collections[idx] : null;
-    const colTitle = col.name || (fallbackCol ? fallbackCol.name : DEFAULT_COLLECTION_NAMES[idx]);
-    const colDesc = col.description || (isEmptyArchive && fallbackCol ? fallbackCol.description : "");
+  const collectionsOwnerActions = $("collectionsOwnerActions");
+  collectionsOwnerActions.innerHTML = "";
+  if (editing && frameCode) {
+    const addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "btn primary small";
+    addBtn.textContent = "+ Add Collection";
+    addBtn.addEventListener("click", () => openAddCollectionModal(frameCode, appState.ownerSession));
+    collectionsOwnerActions.append(addBtn);
+    collectionsOwnerActions.classList.remove("hidden");
+  } else {
+    collectionsOwnerActions.classList.add("hidden");
+  }
+  renderOwnerNotice($("collectionsNotice"), appState.collectionsNotice);
+
+  data.collections.forEach((col, idx) => {
+    const fallbackCol = tpl && tpl.collections[idx] ? tpl.collections[idx] : null;
+    const colTitle = col.name || (fallbackCol ? fallbackCol.name : "Collection");
     const colRef = getCollectionRef(col);
-    const colStatusKey = `collection-${colRef}`;
-    const countLabel = getCollectionCountLabel(col);
 
     const tile = document.createElement("article");
     tile.className = "tile";
@@ -2163,129 +2192,50 @@ function renderPublicHome() {
       img.addEventListener("error", () => {
         const fb = document.createElement("div");
         fb.className = "cover-fallback";
-        const lbl = document.createElement("span");
-        lbl.className = "cover-fallback-label";
-        lbl.textContent = `Collection 0${idx + 1}`;
-        const titleSpan = document.createElement("span");
-        titleSpan.className = "cover-fallback-title";
-        titleSpan.textContent = colTitle;
-        fb.append(lbl, titleSpan);
+        fb.append(createEmptyMediaIcon());
         img.replaceWith(fb);
       }, { once: true });
       coverWrap.append(img);
     } else {
       const coverBox = document.createElement("div");
       coverBox.className = "cover-fallback";
-      const label = document.createElement("span");
-      label.className = "cover-fallback-label";
-      label.textContent = `Collection 0${idx + 1}`;
-      const nameSpan = document.createElement("span");
-      nameSpan.className = "cover-fallback-title";
-      nameSpan.textContent = colTitle;
-      coverBox.append(label, nameSpan);
+      coverBox.append(createEmptyMediaIcon());
       coverWrap.append(coverBox);
     }
     tile.append(coverWrap);
 
     const body = document.createElement("div");
     body.className = "tile-body";
-
-    const topRow = document.createElement("div");
-    topRow.className = "tile-top";
     const h3 = document.createElement("h3");
     h3.textContent = colTitle;
-    const countSpan = document.createElement("span");
-    countSpan.className = "tile-count";
-    countSpan.textContent = countLabel;
-    topRow.append(h3, countSpan);
-    body.append(topRow);
-
-    if (colDesc) {
-      const p = document.createElement("p");
-      p.textContent = colDesc;
-      body.append(p);
-    }
-
-    if (editing) {
-      const statusBox = document.createElement("div");
-      statusBox.setAttribute("data-status-key", colStatusKey);
-      renderUploadStatusBox(statusBox, colStatusKey);
-      body.append(statusBox);
-    }
-
+    body.append(h3);
     tile.append(body);
 
-    if (editing) {
-      const cardBar = document.createElement("div");
-      cardBar.className = "owner-card-bar";
-      appendCollectionUploadButtons(cardBar, col, colStatusKey);
-      tile.append(cardBar);
+    if (editing && col.persisted) {
+      const menuItems = [
+        {
+          label: "Edit Title",
+          onSelect: () => openEditCollectionTitleModal(frameCode, appState.ownerSession, col)
+        }
+      ];
+      const photos = (col.media || []).filter(m => m.kind === "image" && m.src);
+      if (photos.length > 0) {
+        menuItems.push({
+          label: "Choose Cover",
+          onSelect: () => openChooseCoverModal(frameCode, appState.ownerSession, col)
+        });
+      }
+      menuItems.push({
+        label: "Delete Collection",
+        danger: true,
+        onSelect: () => openDeleteCollectionModal(frameCode, data, appState.ownerSession, col)
+      });
+      tile.append(createCardMenu(`col-${colRef}`, tile, menuItems));
     }
 
     tile.addEventListener("click", () => openCollection(colRef));
     grid.append(tile);
   });
-
-  // Moments visual gallery layout (linked to Family Moments collection when persisted)
-  const standaloneSection = $("standaloneSection");
-  const standaloneGallery = $("standaloneGallery");
-  const momentsControls = $("momentsControls");
-  standaloneGallery.innerHTML = "";
-  momentsControls.innerHTML = "";
-
-  const momentsCol = data.collections.find(c => c.mediaKind === "mixed" && c.persisted);
-  const momentsColId = momentsCol ? momentsCol.id : "";
-  const momentsItems = data.standaloneVisual.length > 0
-    ? data.standaloneVisual
-    : (isEmptyArchive ? tpl.standaloneVisual : []);
-
-  if (editing) {
-    momentsControls.append(
-      createNativeUploadButton({
-        label: "Upload Image",
-        accept: "image/*",
-        multiple: true,
-        statusKey: "moments",
-        onFiles: files => handleDirectSectionUpload({
-          files,
-          kind: "image",
-          statusKey: "moments",
-          collectionId: momentsColId
-        })
-      }),
-      createNativeUploadButton({
-        label: "Upload Video",
-        accept: "video/*",
-        multiple: false,
-        statusKey: "moments",
-        onFiles: files => handleDirectSectionUpload({
-          files: files.slice(0, 1),
-          kind: "video",
-          statusKey: "moments",
-          collectionId: momentsColId
-        })
-      })
-    );
-    momentsControls.classList.remove("hidden");
-  } else {
-    momentsControls.classList.add("hidden");
-  }
-  renderUploadStatusBox($("momentsUploadStatus"), "moments");
-
-  if (momentsItems.length > 0 || editing) {
-    standaloneSection.classList.remove("hidden");
-    momentsItems.forEach((item, idx) => {
-      standaloneGallery.append(createVisualMediaCard(item, momentsItems, idx));
-    });
-  } else {
-    standaloneSection.classList.add("hidden");
-  }
-
-  // Dedicated VOICES & SOUNDS audio experience
-  const audioItems = data.audioMemories.length > 0
-    ? data.audioMemories
-    : (isEmptyArchive ? tpl.audioMemories : []);
-  renderAudioSection(audioItems);
 
   syncOwnerBars();
   $("homeView").classList.remove("hidden");
@@ -2295,125 +2245,88 @@ function renderPublicHome() {
 function openCollection(collectionRef) {
   const data = appState.publicData;
   if (!data) return;
-  const colIndex = data.collections.findIndex(c => getCollectionRef(c) === collectionRef || c.id === collectionRef || c.key === collectionRef);
+  const colIndex = data.collections.findIndex(c => c.key === collectionRef || c.id === collectionRef);
   if (colIndex === -1) {
     renderPublicHome();
     return;
   }
+
+  closeAllCardMenus();
+  const topbar = $("topbar");
+  if (topbar) topbar.classList.add("hidden");
 
   const editing = isEditingActive();
   const col = data.collections[colIndex];
   const colRef = getCollectionRef(col);
   const isEmptyArchive = Boolean(data.isPreview || !data.hasRealMemories);
   const tpl = isEmptyArchive ? createTemplatePreviewData() : null;
-  const fallbackCol = tpl ? tpl.collections[colIndex] : null;
+  const fallbackCol = tpl && tpl.collections[colIndex] ? tpl.collections[colIndex] : null;
   const colTitle = col.name || (fallbackCol ? fallbackCol.name : "Collection");
   const colStatusKey = `collection-${colRef}`;
 
   hideAllViews();
-  appState.activeCollectionId = colRef;
+  appState.activeCollectionKey = col.key;
   $("collectionTitle").textContent = colTitle;
-  $("collectionFamilyBrand").textContent = (data.space.familyName || "Family Memory Space").toUpperCase();
 
-  const descEl = $("collectionDescription");
-  const colDesc = col.description || (isEmptyArchive && fallbackCol ? fallbackCol.description : "");
-  descEl.textContent = colDesc;
-  descEl.classList.toggle("hidden", !colDesc);
-
-  const colTitleEditor = $("collectionTitleEditor");
-  colTitleEditor.innerHTML = "";
-  const colEditorKey = `collection-title-${col.id}`;
-  if (editing && col.persisted && appState.activeTitleEditor && appState.activeTitleEditor.key === colEditorKey) {
-    colTitleEditor.append(createInlineTitleEditor({
-      key: colEditorKey,
-      initialValue: appState.activeTitleEditor.value,
-      initialCaption: appState.activeTitleEditor.caption || "",
-      showCaption: true,
-      placeholder: "Collection title",
-      captionPlaceholder: "Short description (optional)",
-      onCancel: () => {
-        appState.activeTitleEditor = null;
-        openCollection(colRef);
-      },
-      onSave: async (newTitle, newDesc) => {
-        try {
-          await apiRequest(`/api/collections/${encodeURIComponent(col.id)}`, {
-            method: "PUT",
-            token: appState.ownerSession.token,
-            json: {
-              title: newTitle,
-              description: newDesc
-            }
-          });
-        } catch (err) {
-          if (handleProtectedAuthError(err, appState.ownerFrameCode)) return;
-          throw err;
-        }
-        appState.activeTitleEditor = null;
-        await enterAuthenticatedWorkspace(appState.ownerFrameCode, data, appState.ownerSession, false);
-      }
-    }));
-    colTitleEditor.classList.remove("hidden");
-  } else {
-    colTitleEditor.classList.add("hidden");
-  }
-
-  const colActions = $("collectionOwnerActions");
-  colActions.innerHTML = "";
-  if (editing) {
-    const countSpan = document.createElement("span");
-    countSpan.className = "badge";
-    countSpan.textContent = getCollectionCountLabel(col);
-    colActions.append(countSpan);
-    if (col.persisted) {
-      const editColBtn = document.createElement("button");
-      editColBtn.type = "button";
-      editColBtn.className = "edit-chip";
-      editColBtn.textContent = "Edit Title";
-      editColBtn.addEventListener("click", () => {
-        appState.activeTitleEditor = {
-          key: colEditorKey,
-          value: col.name || "",
-          caption: col.description || ""
-        };
-        openCollection(colRef);
+  // One prominent "+" button opening the native picker for photos AND videos together
+  const addWrap = $("collectionAddMemoryWrap");
+  addWrap.innerHTML = "";
+  if (editing && appState.ownerSession && appState.ownerFrameCode) {
+    const picker = document.createElement("input");
+    picker.type = "file";
+    picker.accept = "image/*,video/*";
+    picker.multiple = true;
+    picker.className = "hidden";
+    picker.addEventListener("click", e => e.stopPropagation());
+    picker.addEventListener("change", async () => {
+      const files = picker.files ? Array.from(picker.files) : [];
+      picker.value = "";
+      if (!files.length) return;
+      await handleMixedMemoryUpload({
+        files,
+        statusKey: colStatusKey,
+        collectionKey: col.key
       });
-      colActions.append(editColBtn);
-    }
-    appendCollectionUploadButtons(colActions, col, colStatusKey);
-    colActions.classList.remove("hidden");
+    });
+
+    const plusBtn = document.createElement("button");
+    plusBtn.type = "button";
+    plusBtn.className = "add-memories-btn";
+    plusBtn.setAttribute("aria-label", "Add memories");
+    plusBtn.textContent = "+";
+    plusBtn.addEventListener("click", () => picker.click());
+    addWrap.append(plusBtn, picker);
+    addWrap.classList.remove("hidden");
   } else {
-    colActions.classList.add("hidden");
+    addWrap.classList.add("hidden");
   }
 
   renderUploadStatusBox($("collectionUploadStatus"), colStatusKey);
 
   const gallery = $("gallery");
   gallery.innerHTML = "";
-  const itemsToRender = col.media.length > 0
+  const visualItems = col.media.length > 0
     ? col.media
     : (isEmptyArchive && fallbackCol ? fallbackCol.media : []);
+  const audioItems = Array.isArray(col.audioItems) ? col.audioItems : [];
 
-  if (!itemsToRender.length) {
+  if (!visualItems.length && !audioItems.length) {
     const empty = document.createElement("div");
     empty.className = "empty";
-    empty.textContent = col.mediaKind === "audio"
-      ? "No audio recordings in this collection yet."
-      : col.mediaKind === "video"
-        ? "No films in this collection yet."
-        : "No memories in this collection yet.";
+    empty.textContent = editing ? "Tap + to add photographs and videos." : "No memories in this collection yet.";
     gallery.append(empty);
-  } else if (col.mediaKind === "audio") {
-    const audioWrap = document.createElement("div");
-    audioWrap.className = "collection-audio-list";
-    itemsToRender.forEach(item => {
-      audioWrap.append(createAudioCardElement(item, { onRefresh: () => openCollection(colRef) }));
-    });
-    gallery.append(audioWrap);
   } else {
-    itemsToRender.forEach((item, idx) => {
-      gallery.append(createVisualMediaCard(item, itemsToRender, idx, { collectionContext: col }));
+    visualItems.forEach((item, idx) => {
+      gallery.append(createVisualMediaCard(item, visualItems, idx, { collectionContext: col }));
     });
+    if (audioItems.length > 0) {
+      const audioWrap = document.createElement("div");
+      audioWrap.className = "collection-audio-list";
+      audioItems.forEach(item => {
+        audioWrap.append(createAudioCardElement(item, { onRefresh: () => openCollection(colRef) }));
+      });
+      gallery.append(audioWrap);
+    }
   }
 
   syncOwnerBars();
@@ -2423,42 +2336,39 @@ function openCollection(collectionRef) {
 }
 
 async function loadPublicFrame(frameCode) {
+  const normalizedCode = normalizeFrameCode(frameCode);
+  clearPendingHero();
+  closeAllCardMenus();
   appState.ownerEditMode = false;
   appState.ownerPreviewMode = false;
   appState.ownerSession = null;
-  appState.ownerSpaces = [];
+  appState.ownerUser = null;
+  appState.ownerFrames = [];
   appState.activeTitleEditor = null;
+  appState.familyNameNotice = null;
+  appState.heroNotice = null;
+  appState.collectionsNotice = null;
   appState.uploadStatus = {};
   appState.publicData = null;
 
+  if (!isValidFrameCode(normalizedCode)) {
+    showStatus(
+      "Invalid frame number",
+      `Frame "${normalizedCode || frameCode}" is not a valid Warstreet Memory frame code (for example WS000001).`
+    );
+    return;
+  }
+
   showStatus("Loading memory space", "Opening archive...");
   try {
-    // Step 1: Resolve publicId from frameCode
-    const framePayload = await apiRequest(`/api/frames/${encodeURIComponent(frameCode)}`);
-    const frameObj = framePayload?.frame || framePayload?.data?.frame || framePayload?.data || framePayload || {};
-    const publicId = String(frameObj.publicId || frameObj.public_id || framePayload?.publicId || framePayload?.public_id || "").trim();
-
-    if (!publicId) {
-      throw new Error("This frame does not have an available public gallery identifier yet.");
-    }
-
-    // Step 2: Load public gallery memories and collections
-    const viewPayload = await apiRequest(`/api/view/${encodeURIComponent(publicId)}`);
-    const mergedPayload = {
-      ...(viewPayload && typeof viewPayload === "object" ? viewPayload : {}),
-      frame: {
-        ...(frameObj && typeof frameObj === "object" ? frameObj : {}),
-        ...(viewPayload?.frame && typeof viewPayload.frame === "object" ? viewPayload.frame : {}),
-        publicId
-      }
-    };
-    appState.publicData = normalizeFrameResponse(mergedPayload, frameCode);
+    const payload = await apiRequest(`/api/frames/${encodeURIComponent(normalizedCode)}`);
+    appState.publicData = normalizeFrameResponse(payload, normalizedCode);
     renderPublicHome();
   } catch (err) {
     showStatus(
       "Memory space unavailable",
       err.message || "This memory frame could not be loaded right now.",
-      [{ label: "Try again", onClick: () => loadPublicFrame(frameCode) }]
+      [{ label: "Try again", onClick: () => loadPublicFrame(normalizedCode) }]
     );
   }
 }
@@ -2534,8 +2444,12 @@ function stepLightbox(delta) {
 }
 
 function closeLightbox() {
+  const wrap = $("lightboxMediaWrap");
+  wrap.querySelectorAll("video").forEach(v => {
+    try { v.pause(); v.removeAttribute("src"); v.load(); } catch {}
+  });
   $("lightbox").classList.add("hidden");
-  $("lightboxMediaWrap").innerHTML = "";
+  wrap.innerHTML = "";
 }
 
 // Swipe support for mobile lightbox
@@ -2653,7 +2567,6 @@ function openOrderMemoryModal() {
     window.dispatchEvent(new CustomEvent("warstreet:frame-request", {
       detail: {
         frameCode: appState.publicData?.frame?.code || "",
-        frameId: appState.publicData?.frame?.id || "",
         occasion,
         fullName,
         contactNumber,
@@ -2695,137 +2608,255 @@ function attachPasswordToggle(rowEl) {
   });
 }
 
-function validateClaimTokenState(claimToken, frameData) {
-  const token = String(claimToken || "").trim();
-  if (!token) {
-    return {
-      present: false,
-      valid: false,
-      message: "Open your frame's activation link to register a new owner account."
-    };
-  }
-  if (/[\s<>"]/.test(token)) {
-    return {
-      present: true,
-      valid: false,
-      message: "This activation link appears malformed. Scan your frame QR code again."
-    };
-  }
-  if (frameData?.frame?.claimValid === false || frameData?.frame?.claimError) {
-    return {
-      present: true,
-      valid: false,
-      message: frameData.frame.claimError || "This activation link is invalid or has already been used."
-    };
-  }
-  return {
-    present: true,
-    valid: true,
-    token,
-    message: "Secure frame activation link verified."
-  };
+async function fetchAuthMe(token) {
+  const payload = await apiRequest("/api/auth/me", { token });
+  const auth = normalizeAuthMe(payload);
+  appState.ownerUser = auth.user;
+  appState.ownerFrames = auth.frames;
+  return auth;
 }
 
-async function fetchOwnerSpaces(token) {
-  const payload = await apiRequest("/api/me/spaces", { token });
-  const spaces = normalizeOwnerSpaces(payload);
-  appState.ownerSpaces = spaces;
-  return spaces;
+function userOwnsFrame(auth, frameData, frameCode) {
+  const code = normalizeFrameCode(frameCode);
+  const dataCode = normalizeFrameCode(frameData?.frame?.code || "");
+  const codeMatches = !dataCode || dataCode === code;
+  if (codeMatches && frameData?.frame?.isOwner === true) return true;
+  if (codeMatches && frameData?.frame?.isOwner === false) return false;
+  if (auth && Array.isArray(auth.frames) && auth.frames.length) {
+    if (auth.frames.some(fr => normalizeFrameCode(fr.frameCode) === code)) return true;
+  }
+  if (codeMatches && auth?.user?.id && frameData?.frame?.ownerId && auth.user.id === frameData.frame.ownerId) {
+    return true;
+  }
+  if (codeMatches && auth?.user?.phone && frameData?.frame?.ownerPhone && auth.user.phone === frameData.frame.ownerPhone) {
+    return true;
+  }
+  return false;
 }
 
-async function loadManageRoute(frameCode = "", claimTokenArg = "") {
+async function loadManageRoute(frameCode = "") {
+  const normalizedCode = normalizeFrameCode(frameCode);
+  clearPendingHero();
+  closeAllCardMenus();
   appState.ownerEditMode = false;
   appState.ownerPreviewMode = false;
-  appState.ownerFrameCode = frameCode;
+  appState.ownerFrameCode = normalizedCode;
   appState.activeTitleEditor = null;
+  appState.familyNameNotice = null;
+  appState.heroNotice = null;
+  appState.collectionsNotice = null;
   appState.uploadStatus = {};
 
-  const claimToken = String(claimTokenArg || getClaimTokenFromUrl() || "").trim();
   const existingSession = getOwnerSession();
 
-  showStatus("Opening owner space", "Validating frame status...");
+  showStatus("Opening owner space", "Checking frame status...");
+  const topbar = $("topbar");
+  if (topbar) topbar.classList.remove("hidden");
   $("brandHeader").textContent = "WARSTREET PRESENTS";
-  document.title = frameCode ? `Frame ${frameCode} | Warstreet Memory` : "Owner Portal | Warstreet Memory";
+  document.title = normalizedCode ? `Frame ${normalizedCode} | Warstreet Memory` : "Owner Portal | Warstreet Memory";
 
-  let frameData = null;
-  let unavailableMessage = "";
-  let frameAlreadyActivated = false;
-
-  if (frameCode) {
-    try {
-      const qs = claimToken ? `?claim=${encodeURIComponent(claimToken)}` : "";
-      const raw = await apiRequest(`/api/frames/${encodeURIComponent(frameCode)}${qs}`);
-      frameData = normalizeFrameResponse(raw, frameCode);
-      appState.manageData = frameData;
-      frameAlreadyActivated = Boolean(frameData.frame.claimed || frameData.frame.activated);
-    } catch (err) {
-      unavailableMessage = err.message || `Frame ${frameCode} is currently unavailable.`;
-      if (/already/i.test(unavailableMessage) && /activat|claim|used/i.test(unavailableMessage)) {
-        frameAlreadyActivated = true;
-      }
-    }
-  }
-
-  // Resume active session directly if present and no unclaimed QR claim link is being activated
-  if (existingSession && existingSession.token && (!claimToken || frameAlreadyActivated)) {
-    try {
-      const spaces = await fetchOwnerSpaces(existingSession.token);
-      if (spaces.length) {
-        const matched = frameCode
-          ? spaces.find(sp => sp.frameCode && sp.frameCode.toLowerCase() === frameCode.toLowerCase())
-          : (spaces.find(sp => sp.spaceId === existingSession.spaceId) || spaces[0]);
-
-        if (matched) {
-          const nextSession = {
-            ...existingSession,
-            frameCode: matched.frameCode || frameCode || existingSession.frameCode,
-            spaceId: matched.spaceId
-          };
-          saveOwnerSession(nextSession);
-          await enterAuthenticatedWorkspace(nextSession.frameCode, frameData, nextSession, false);
-          return;
-        }
-      }
-      if (existingSession.spaceId && (!frameCode || existingSession.frameCode.toLowerCase() === frameCode.toLowerCase())) {
-        await enterAuthenticatedWorkspace(frameCode || existingSession.frameCode, frameData, existingSession, false);
-        return;
-      }
-    } catch (err) {
-      if (err.status === 401 || err.status === 403) {
-        clearOwnerSession();
-      } else if (existingSession.spaceId) {
-        await enterAuthenticatedWorkspace(frameCode || existingSession.frameCode, frameData, existingSession, false);
-        return;
-      }
-    }
-  }
-
-  if (frameAlreadyActivated) {
-    renderManageAuth(
-      frameCode,
-      frameData,
-      "login",
-      "",
-      claimToken ? "This frame has already been activated. Sign in to manage your memory space." : "",
-      { present: false, valid: false, message: "" }
+  if (normalizedCode && !isValidFrameCode(normalizedCode)) {
+    showStatus(
+      "Invalid frame number",
+      `Frame "${normalizedCode}" is not a valid Warstreet Memory frame code (for example WS000001).`
     );
     return;
   }
 
-  if (!frameCode && !claimToken) {
-    renderManageAuth("", null, "login", "", "", validateClaimTokenState("", null));
+  let auth = null;
+  if (existingSession && existingSession.token) {
+    try {
+      auth = await fetchAuthMe(existingSession.token);
+      saveOwnerSession({
+        ...existingSession,
+        userId: auth.user.id || existingSession.userId,
+        fullName: auth.user.fullName || existingSession.fullName,
+        phone: auth.user.phone || existingSession.phone
+      });
+    } catch (err) {
+      if (err.status === 401 || err.status === 403) {
+        clearOwnerSession();
+      }
+    }
+  }
+
+  // If no frame code was provided on /manage, route authenticated owners to their first frame or show login
+  if (!normalizedCode) {
+    if (auth && auth.frames.length) {
+      navigateTo(`/${encodeURIComponent(auth.frames[0].frameCode)}/manage`);
+      return;
+    }
+    renderManageAuth("", null, "login", "", "");
     return;
   }
 
-  const claimState = validateClaimTokenState(claimToken, frameData);
-  renderManageAuth(
-    frameCode,
-    frameData,
-    claimState.present ? "register" : "login",
-    claimState.present && !claimState.valid ? claimState.message : "",
-    unavailableMessage,
-    claimState
-  );
+  let frameData = null;
+  try {
+    const raw = await apiRequest(`/api/frames/${encodeURIComponent(normalizedCode)}`, {
+      token: auth && getOwnerSession() ? getOwnerSession().token : ""
+    });
+    frameData = normalizeFrameResponse(raw, normalizedCode);
+    appState.manageData = frameData;
+  } catch (err) {
+    showStatus(
+      "Frame unavailable",
+      err.message || `Frame ${normalizedCode} could not be loaded right now.`,
+      [{ label: "Try again", onClick: () => loadManageRoute(normalizedCode) }]
+    );
+    return;
+  }
+
+  const session = getOwnerSession();
+  const isRegistered = Boolean(frameData.frame.registered);
+
+  if (auth && session && session.token) {
+    if (!isRegistered) {
+      renderClaimFramePrompt(normalizedCode, frameData, session);
+      return;
+    }
+    if (userOwnsFrame(auth, frameData, normalizedCode)) {
+      await enterOwnerWorkspace(normalizedCode, frameData, session);
+      return;
+    }
+    renderAccessDeniedPanel(normalizedCode, auth);
+    return;
+  }
+
+  if (isRegistered) {
+    renderManageAuth(normalizedCode, frameData, "login", "", "");
+  } else {
+    renderManageAuth(normalizedCode, frameData, "register", "", "");
+  }
+}
+
+function renderAccessDeniedPanel(frameCode, auth) {
+  hideAllViews();
+  const root = $("manageView");
+  root.innerHTML = "";
+
+  const bar = document.createElement("div");
+  bar.className = "manage-bar";
+  const badge = document.createElement("span");
+  badge.className = "badge";
+  badge.textContent = `Frame ${frameCode}`;
+  const viewBtn = document.createElement("button");
+  viewBtn.type = "button";
+  viewBtn.className = "btn small mutedbtn";
+  viewBtn.textContent = "Public View";
+  viewBtn.addEventListener("click", () => navigateTo(`/${encodeURIComponent(frameCode)}`));
+  bar.append(badge, viewBtn);
+  root.append(bar);
+
+  const panel = document.createElement("div");
+  panel.className = "panel";
+  const h2 = document.createElement("h2");
+  h2.textContent = "Different owner account";
+  const p = document.createElement("p");
+  p.className = "panel-sub";
+  p.textContent = `Frame ${frameCode} is registered to another account.`;
+  const actions = document.createElement("div");
+  actions.className = "actions";
+
+  if (auth && auth.frames.length) {
+    const myFrameBtn = document.createElement("button");
+    myFrameBtn.type = "button";
+    myFrameBtn.className = "btn mutedbtn";
+    myFrameBtn.textContent = `Open ${auth.frames[0].frameCode}`;
+    myFrameBtn.addEventListener("click", () => navigateTo(`/${encodeURIComponent(auth.frames[0].frameCode)}/manage`));
+    actions.append(myFrameBtn);
+  }
+
+  const signOutBtn = document.createElement("button");
+  signOutBtn.type = "button";
+  signOutBtn.className = "btn primary";
+  signOutBtn.textContent = "Sign in with another account";
+  signOutBtn.addEventListener("click", async () => {
+    const tok = getOwnerSession()?.token || "";
+    try {
+      await apiRequest("/api/auth/logout", { method: "POST", token: tok });
+    } catch {}
+    clearOwnerSession();
+    renderManageAuth(frameCode, appState.manageData, "login", "", "");
+  });
+  actions.append(signOutBtn);
+
+  panel.append(h2, p, actions);
+  root.append(panel);
+  root.classList.remove("hidden");
+}
+
+function renderClaimFramePrompt(frameCode, frameData, session) {
+  hideAllViews();
+  const root = $("manageView");
+  root.innerHTML = "";
+
+  const bar = document.createElement("div");
+  bar.className = "manage-bar";
+  const badge = document.createElement("span");
+  badge.className = "badge";
+  badge.textContent = `Frame ${frameCode}`;
+  const viewBtn = document.createElement("button");
+  viewBtn.type = "button";
+  viewBtn.className = "btn small mutedbtn";
+  viewBtn.textContent = "Public View";
+  viewBtn.addEventListener("click", () => navigateTo(`/${encodeURIComponent(frameCode)}`));
+  bar.append(badge, viewBtn);
+  root.append(bar);
+
+  const panel = document.createElement("div");
+  panel.className = "panel";
+  const h2 = document.createElement("h2");
+  h2.textContent = `Claim Frame ${frameCode}`;
+  const p = document.createElement("p");
+  p.className = "panel-sub";
+  const ownerLabel = session.fullName || session.phone || "your account";
+  p.textContent = `You are signed in as ${ownerLabel}. Link Frame ${frameCode} to this account to start managing it.`;
+
+  const errEl = document.createElement("p");
+  errEl.className = "form-error hidden";
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+
+  const signOutBtn = document.createElement("button");
+  signOutBtn.type = "button";
+  signOutBtn.className = "btn mutedbtn";
+  signOutBtn.textContent = "Sign out";
+  signOutBtn.addEventListener("click", async () => {
+    try {
+      await apiRequest("/api/auth/logout", { method: "POST", token: session.token });
+    } catch {}
+    clearOwnerSession();
+    renderManageAuth(frameCode, frameData, "register", "", "");
+  });
+
+  const claimBtn = document.createElement("button");
+  claimBtn.type = "button";
+  claimBtn.className = "btn primary";
+  claimBtn.textContent = `Claim ${frameCode}`;
+  claimBtn.addEventListener("click", async () => {
+    claimBtn.disabled = true;
+    errEl.classList.add("hidden");
+    try {
+      await apiRequest("/api/frames/claim", {
+        method: "POST",
+        token: session.token,
+        json: { frameCode }
+      });
+      await fetchAuthMe(session.token);
+      await refreshOwnerWorkspace(frameCode, { ...session, frameCode });
+    } catch (err) {
+      if (handleProtectedAuthError(err, frameCode)) return;
+      claimBtn.disabled = false;
+      errEl.textContent = err.message || "Could not claim this frame.";
+      errEl.classList.remove("hidden");
+    }
+  });
+
+  actions.append(signOutBtn, claimBtn);
+  panel.append(h2, p, errEl, actions);
+  root.append(panel);
+  root.classList.remove("hidden");
 }
 
 function renderManageAuth(
@@ -2834,14 +2865,17 @@ function renderManageAuth(
   initialTab = "register",
   errorNotice = "",
   infoNotice = "",
-  claimState = null
+  prefillPhone = ""
 ) {
   hideAllViews();
   const root = $("manageView");
   root.innerHTML = "";
 
-  const resolvedClaimState = claimState || validateClaimTokenState(getClaimTokenFromUrl(), frameData);
-  const resolvedFrameLabel = frameCode ? `Frame ${frameCode}` : "Owner Portal";
+  const normalizedCode = normalizeFrameCode(frameCode);
+  const isRegistered = Boolean(frameData?.frame?.registered);
+  const showRegisterOption = Boolean(normalizedCode && !isRegistered);
+  const effectiveTab = showRegisterOption ? initialTab : "login";
+  const resolvedFrameLabel = normalizedCode ? `Frame ${normalizedCode}` : "Owner Portal";
 
   const bar = document.createElement("div");
   bar.className = "manage-bar";
@@ -2849,12 +2883,12 @@ function renderManageAuth(
   barBadge.className = "badge";
   barBadge.textContent = resolvedFrameLabel;
   bar.append(barBadge);
-  if (frameCode) {
+  if (normalizedCode) {
     const viewBtn = document.createElement("button");
     viewBtn.type = "button";
     viewBtn.className = "btn small mutedbtn";
     viewBtn.textContent = "Public View";
-    viewBtn.addEventListener("click", () => navigateTo(`/${encodeURIComponent(frameCode)}`));
+    viewBtn.addEventListener("click", () => navigateTo(`/${encodeURIComponent(normalizedCode)}`));
     bar.append(viewBtn);
   }
   root.append(bar);
@@ -2862,40 +2896,38 @@ function renderManageAuth(
   const panel = document.createElement("div");
   panel.className = "panel";
 
-  const tabs = document.createElement("div");
-  tabs.className = "auth-tabs";
-  const regTabBtn = document.createElement("button");
-  regTabBtn.type = "button";
-  regTabBtn.className = `auth-tab${initialTab === "register" ? " active" : ""}`;
-  regTabBtn.textContent = "Create Account";
-
-  const loginTabBtn = document.createElement("button");
-  loginTabBtn.type = "button";
-  loginTabBtn.className = `auth-tab${initialTab === "login" ? " active" : ""}`;
-  loginTabBtn.textContent = "Sign In";
-  tabs.append(regTabBtn, loginTabBtn);
-
   const body = document.createElement("div");
-  panel.append(tabs, body);
 
-  function renderRegisterForm(errText = errorNotice) {
+  let regTabBtn = null;
+  let loginTabBtn = null;
+  if (showRegisterOption) {
+    const tabs = document.createElement("div");
+    tabs.className = "auth-tabs";
+    regTabBtn = document.createElement("button");
+    regTabBtn.type = "button";
+    regTabBtn.className = `auth-tab${effectiveTab === "register" ? " active" : ""}`;
+    regTabBtn.textContent = "Create Account";
+
+    loginTabBtn = document.createElement("button");
+    loginTabBtn.type = "button";
+    loginTabBtn.className = `auth-tab${effectiveTab === "login" ? " active" : ""}`;
+    loginTabBtn.textContent = "Sign In";
+    tabs.append(regTabBtn, loginTabBtn);
+    panel.append(tabs);
+  }
+
+  panel.append(body);
+
+  function renderRegisterForm(errText = errorNotice, infoText = infoNotice) {
     body.innerHTML = "";
     const heading = document.createElement("h2");
-    heading.textContent = frameCode ? `Activate Frame ${frameCode}` : "Activate Memory Frame";
+    heading.textContent = normalizedCode ? `Register Frame ${normalizedCode}` : "Register Frame";
 
-    const infoEl = infoNotice ? document.createElement("p") : null;
+    const infoEl = infoText ? document.createElement("p") : null;
     if (infoEl) {
       infoEl.className = "panel-sub";
-      infoEl.textContent = infoNotice;
+      infoEl.textContent = infoText;
     }
-
-    const claimNotice = document.createElement("div");
-    claimNotice.className = `claim-status${
-      resolvedClaimState.present
-        ? (resolvedClaimState.valid ? " is-ok" : " is-error")
-        : ""
-    }`;
-    claimNotice.textContent = resolvedClaimState.message;
 
     const form = document.createElement("form");
     form.noValidate = true;
@@ -2909,13 +2941,6 @@ function renderManageAuth(
           <button type="button" class="password-toggle">Show</button>
         </div>
       </label>
-      <label class="field">
-        <span>Confirm password *</span>
-        <div class="password-row">
-          <input type="password" name="confirmPassword" autocomplete="new-password" required placeholder="Re-enter your password">
-          <button type="button" class="password-toggle">Show</button>
-        </div>
-      </label>
       <p class="form-error ${errText ? "" : "hidden"}"></p>
       <div class="actions">
         <button type="submit" class="btn primary">Create Account</button>
@@ -2926,9 +2951,6 @@ function renderManageAuth(
     const errEl = form.querySelector(".form-error");
     if (errText) errEl.textContent = errText;
     const submitBtn = form.querySelector('button[type="submit"]');
-    if (!resolvedClaimState.valid) {
-      submitBtn.disabled = true;
-    }
 
     form.addEventListener("submit", async e => {
       e.preventDefault();
@@ -2936,15 +2958,8 @@ function renderManageAuth(
       const fullName = String(fd.get("fullName") || "").trim();
       const phone = String(fd.get("phone") || "").replace(/\s+/g, "").trim();
       const password = String(fd.get("password") || "");
-      const confirmPassword = String(fd.get("confirmPassword") || "");
-      const claimToken = resolvedClaimState.token || getClaimTokenFromUrl();
 
-      if (!claimToken || !resolvedClaimState.valid) {
-        errEl.textContent = resolvedClaimState.message || "Missing or invalid frame claim token.";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      if (!fullName || !phone || !password || !confirmPassword) {
+      if (!fullName || !phone || !password) {
         errEl.textContent = "Please complete all required fields.";
         errEl.classList.remove("hidden");
         return;
@@ -2954,22 +2969,17 @@ function renderManageAuth(
         errEl.classList.remove("hidden");
         return;
       }
-      if (password !== confirmPassword) {
-        errEl.textContent = "Passwords do not match.";
-        errEl.classList.remove("hidden");
-        return;
-      }
 
       errEl.classList.add("hidden");
       submitBtn.disabled = true;
       try {
-        const res = await apiRequest("/api/auth/activate", {
+        const res = await apiRequest("/api/auth/register", {
           method: "POST",
           json: {
             fullName,
             phone,
             password,
-            claimToken
+            frameCode: normalizedCode
           }
         });
 
@@ -2978,75 +2988,61 @@ function renderManageAuth(
           throw new Error("Account created, but no session token was returned. Please sign in.");
         }
 
-        let resolvedCode = String(
-          res.frameCode ||
-          res.frame_code ||
-          res.frame?.frame_code ||
-          res.frame?.frameCode ||
-          res.frame?.code ||
-          res.data?.frameCode ||
-          frameCode ||
-          ""
-        ).trim();
-
-        let resolvedSpaceId = String(
-          res.memorySpaceId ||
-          res.spaceId ||
-          res.space_id ||
-          res.space?.id ||
-          res.data?.memorySpaceId ||
-          res.data?.spaceId ||
-          frameData?.space?.id ||
-          ""
-        ).trim();
-
-        // Remove single-use claim token from URL immediately after activation
-        stripClaimTokenFromUrl();
-
-        // Fetch owned spaces to populate multi-frame state & resolve spaceId if omitted
-        try {
-          const spaces = await fetchOwnerSpaces(token);
-          if (!resolvedSpaceId && spaces.length) {
-            const match = (resolvedCode && spaces.find(sp => sp.frameCode && sp.frameCode.toLowerCase() === resolvedCode.toLowerCase())) || spaces[0];
-            resolvedSpaceId = match.spaceId;
-            if (!resolvedCode && match.frameCode) resolvedCode = match.frameCode;
-          }
-        } catch {}
-
         const session = {
           token,
           phone,
-          fullName,
-          frameCode: resolvedCode,
-          spaceId: resolvedSpaceId
+          fullName: res.user?.fullName || res.user?.full_name || fullName,
+          userId: res.user?.id != null ? String(res.user.id) : "",
+          frameCode: normalizedCode
         };
-
         saveOwnerSession(session);
-        await enterAuthenticatedWorkspace(resolvedCode, frameData, session, false);
+        if (normalizedCode) {
+          try {
+            const rawFrame = await apiRequest(`/api/frames/${encodeURIComponent(normalizedCode)}`, { token });
+            const checkFrame = normalizeFrameResponse(rawFrame, normalizedCode);
+            if (!checkFrame.frame.registered) {
+              await apiRequest("/api/frames/claim", {
+                method: "POST",
+                token,
+                json: { frameCode: normalizedCode }
+              });
+            }
+          } catch (claimErr) {
+            if (claimErr.status && claimErr.status !== 409) throw claimErr;
+          }
+        }
+        try {
+          await fetchAuthMe(token);
+        } catch {}
+        await refreshOwnerWorkspace(normalizedCode, session);
       } catch (err) {
         submitBtn.disabled = false;
         const msg = err.message || "Could not create account.";
+        if (err.status === 409 || /already.*(account|registered|exists|in use)/i.test(msg)) {
+          if (loginTabBtn && regTabBtn) {
+            loginTabBtn.classList.add("active");
+            regTabBtn.classList.remove("active");
+          }
+          renderLoginForm("", `${msg} Sign in below to claim Frame ${normalizedCode}.`, phone);
+          return;
+        }
         errEl.textContent = msg;
         errEl.classList.remove("hidden");
-        if (/already.*(used|activated|claimed)/i.test(msg)) {
-          claimNotice.className = "claim-status is-error";
-          claimNotice.textContent = msg;
-        }
       }
     });
 
-    if (infoEl) body.append(heading, infoEl, claimNotice, form);
-    else body.append(heading, claimNotice, form);
+    if (infoEl) body.append(heading, infoEl, form);
+    else body.append(heading, form);
   }
 
-  function renderLoginForm(errText = errorNotice) {
+  function renderLoginForm(errText = errorNotice, infoText = infoNotice, phoneVal = prefillPhone) {
     body.innerHTML = "";
     const heading = document.createElement("h2");
     heading.textContent = "Sign In";
-    const sub = infoNotice && initialTab === "login" ? document.createElement("p") : null;
+    const sub = infoText ? document.createElement("p") : null;
     if (sub) {
       sub.className = "panel-sub";
-      sub.textContent = infoNotice;
+      sub.textContent = infoText;
     }
 
     const form = document.createElement("form");
@@ -3065,6 +3061,8 @@ function renderManageAuth(
         <button type="submit" class="btn primary">Sign In</button>
       </div>
     `;
+    const phoneInput = form.querySelector('input[name="phone"]');
+    if (phoneInput && phoneVal) phoneInput.value = phoneVal;
     attachPasswordToggle(form.querySelector(".password-row"));
 
     const errEl = form.querySelector(".form-error");
@@ -3093,46 +3091,43 @@ function renderManageAuth(
         const token = res.token || res.sessionToken || res.accessToken || res.session?.token || res.data?.token || "";
         if (!token) throw new Error("Sign in succeeded without a session token.");
 
-        let resolvedCode = String(
-          res.frameCode ||
-          res.frame_code ||
-          res.frame?.frame_code ||
-          res.frame?.frameCode ||
-          res.frame?.code ||
-          res.data?.frameCode ||
-          frameCode ||
-          ""
-        ).trim();
-
-        let resolvedSpaceId = String(
-          res.spaceId ||
-          res.space_id ||
-          res.space?.id ||
-          res.data?.spaceId ||
-          frameData?.space?.id ||
-          ""
-        ).trim();
-
-        // Discover all owned frames/spaces from GET /api/me/spaces
-        const spaces = await fetchOwnerSpaces(token);
-        if (spaces.length) {
-          const matched = (frameCode && spaces.find(sp => sp.frameCode && sp.frameCode.toLowerCase() === frameCode.toLowerCase())) ||
-            (resolvedSpaceId && spaces.find(sp => sp.spaceId === resolvedSpaceId)) ||
-            spaces[0];
-          resolvedSpaceId = matched.spaceId;
-          resolvedCode = matched.frameCode || resolvedCode;
-        }
-
         const session = {
           token,
           phone,
           fullName: res.user?.fullName || res.user?.full_name || "",
-          frameCode: resolvedCode,
-          spaceId: resolvedSpaceId
+          userId: res.user?.id != null ? String(res.user.id) : "",
+          frameCode: normalizedCode
         };
-
         saveOwnerSession(session);
-        await enterAuthenticatedWorkspace(resolvedCode, frameData, session, false);
+
+        const auth = await fetchAuthMe(token);
+        if (!normalizedCode) {
+          if (auth.frames.length) {
+            navigateTo(`/${encodeURIComponent(auth.frames[0].frameCode)}/manage`);
+            return;
+          }
+          clearOwnerSession();
+          submitBtn.disabled = false;
+          errEl.textContent = "No memory frame is linked to this account yet.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        const rawFrame = await apiRequest(`/api/frames/${encodeURIComponent(normalizedCode)}`, { token });
+        const freshFrameData = normalizeFrameResponse(rawFrame, normalizedCode);
+        appState.manageData = freshFrameData;
+
+        if (!freshFrameData.frame.registered) {
+          renderClaimFramePrompt(normalizedCode, freshFrameData, session);
+          return;
+        }
+
+        if (!userOwnsFrame(auth, freshFrameData, normalizedCode)) {
+          renderAccessDeniedPanel(normalizedCode, auth);
+          return;
+        }
+
+        await enterOwnerWorkspace(normalizedCode, freshFrameData, session);
       } catch (err) {
         submitBtn.disabled = false;
         errEl.textContent = err.message || "Incorrect phone number or password.";
@@ -3144,157 +3139,73 @@ function renderManageAuth(
     else body.append(heading, form);
   }
 
-  regTabBtn.addEventListener("click", () => {
-    regTabBtn.classList.add("active");
-    loginTabBtn.classList.remove("active");
-    renderRegisterForm("");
-  });
-  loginTabBtn.addEventListener("click", () => {
-    loginTabBtn.classList.add("active");
-    regTabBtn.classList.remove("active");
-    renderLoginForm("");
-  });
+  if (regTabBtn && loginTabBtn) {
+    regTabBtn.addEventListener("click", () => {
+      regTabBtn.classList.add("active");
+      loginTabBtn.classList.remove("active");
+      renderRegisterForm("", "");
+    });
+    loginTabBtn.addEventListener("click", () => {
+      loginTabBtn.classList.add("active");
+      regTabBtn.classList.remove("active");
+      renderLoginForm("", "", prefillPhone);
+    });
+  }
 
-  if (initialTab === "login") renderLoginForm(errorNotice);
-  else renderRegisterForm(errorNotice);
+  if (effectiveTab === "login") renderLoginForm(errorNotice, infoNotice, prefillPhone);
+  else renderRegisterForm(errorNotice, infoNotice);
 
   root.append(panel);
   root.classList.remove("hidden");
 }
 
-async function enterAuthenticatedWorkspace(frameCode, frameData, session, refreshSpaces = false) {
-  const effectiveCode = String(frameCode || session?.frameCode || "").trim();
-  let spaceId = String(session?.spaceId || frameData?.space?.id || "").trim();
+async function enterOwnerWorkspace(frameCode, frameData, session) {
+  const normalizedCode = normalizeFrameCode(frameCode);
+  const syncedSession = { ...session, frameCode: normalizedCode };
+  saveOwnerSession(syncedSession);
 
-  if (refreshSpaces || !spaceId || !appState.ownerSpaces.length) {
-    try {
-      const spaces = await fetchOwnerSpaces(session.token);
-      if (spaces.length) {
-        const match = (effectiveCode && spaces.find(sp => sp.frameCode && sp.frameCode.toLowerCase() === effectiveCode.toLowerCase())) ||
-          (spaceId && spaces.find(sp => sp.spaceId === spaceId)) ||
-          spaces[0];
-        spaceId = match.spaceId;
-      }
-    } catch (err) {
-      if (handleProtectedAuthError(err, effectiveCode)) return;
-    }
+  appState.manageData = frameData;
+  appState.publicData = frameData;
+  appState.ownerEditMode = true;
+  appState.ownerPreviewMode = false;
+  appState.ownerSession = syncedSession;
+  appState.ownerFrameCode = normalizedCode;
+
+  if (appState.activeCollectionKey) {
+    openCollection(appState.activeCollectionKey);
+  } else {
+    renderPublicHome();
   }
+}
 
-  if (!spaceId) {
-    clearOwnerSession();
-    renderManageAuth(effectiveCode, frameData, "login", "No memory space is linked to this account yet.");
-    return;
-  }
-
-  showStatus("Loading workspace", "Fetching your memories...");
+async function refreshOwnerWorkspace(frameCode, session) {
+  const normalizedCode = normalizeFrameCode(frameCode || session?.frameCode || "");
+  if (!normalizedCode || !session?.token) return;
   try {
-    const activeSpaceMeta = appState.ownerSpaces.find(sp => sp.spaceId === spaceId) || null;
-    const publicIdForSpace = String(
-      activeSpaceMeta?.publicId ||
-      frameData?.frame?.publicId ||
-      ""
-    ).trim();
-
-    const [memoriesResult, viewResult] = await Promise.allSettled([
-      apiRequest(`/api/spaces/${encodeURIComponent(spaceId)}/memories`, {
-        token: session.token
-      }),
-      publicIdForSpace
-        ? apiRequest(`/api/view/${encodeURIComponent(publicIdForSpace)}`)
-        : Promise.resolve(null)
-    ]);
-
-    if (memoriesResult.status === "rejected") {
-      throw memoriesResult.reason;
-    }
-
-    const ownerPayload = memoriesResult.value;
-    const viewPayload = viewResult.status === "fulfilled" ? viewResult.value : null;
-
-    const cachedCols =
-      (frameData?.space?.id === spaceId && frameData?.collections?.some(c => c.persisted) ? frameData.collections : null) ||
-      (appState.publicData?.space?.id === spaceId && appState.publicData?.collections?.some(c => c.persisted) ? appState.publicData.collections : null) ||
-      null;
-
-    const existingCollections = Array.isArray(viewPayload?.collections) && viewPayload.collections.length
-      ? viewPayload.collections
-      : (cachedCols
-          ? cachedCols.map(c => ({
-              id: c.id,
-              collection_key: c.key,
-              title: c.name,
-              description: c.description
-            }))
-          : undefined);
-
-    const spaceMeta = viewPayload?.space || {
-      id: spaceId,
-      title: activeSpaceMeta?.title || frameData?.space?.familyName || "Memory Space",
-      description: activeSpaceMeta?.description || frameData?.space?.description || "",
-      frameCode: activeSpaceMeta?.frameCode || effectiveCode
-    };
-
-    const merged = normalizeFrameResponse({
-      ...ownerPayload,
-      frame: ownerPayload.frame || {
-        ...(frameData?.frame || {}),
-        frameCode: activeSpaceMeta?.frameCode || frameData?.frame?.code || effectiveCode,
-        publicId: publicIdForSpace || frameData?.frame?.publicId || "",
-        status: "activated"
-      },
-      space: spaceMeta,
-      collections: existingCollections
-    }, activeSpaceMeta?.frameCode || effectiveCode);
-
-    const activeCode = merged.frame.code || activeSpaceMeta?.frameCode || effectiveCode;
-    const syncedSession = {
-      ...session,
-      frameCode: activeCode,
-      spaceId: merged.space.id || spaceId
-    };
-    saveOwnerSession(syncedSession);
-
-    appState.manageData = merged;
-    appState.publicData = merged;
-    appState.ownerEditMode = true;
-    appState.ownerPreviewMode = false;
-    appState.ownerSession = syncedSession;
-    appState.ownerFrameCode = activeCode;
-
-    if (appState.activeCollectionId) {
-      openCollection(appState.activeCollectionId);
-    } else {
-      renderPublicHome();
-    }
+    const raw = await apiRequest(`/api/frames/${encodeURIComponent(normalizedCode)}`, {
+      token: session.token
+    });
+    const freshData = normalizeFrameResponse(raw, normalizedCode);
+    await enterOwnerWorkspace(normalizedCode, freshData, session);
   } catch (err) {
-    if (handleProtectedAuthError(err, effectiveCode)) return;
+    if (handleProtectedAuthError(err, normalizedCode)) return;
     showStatus(
-      "Unable to load owner workspace",
+      "Unable to refresh workspace",
       err.message || "Could not load memories for this frame.",
-      [{ label: "Try again", onClick: () => enterAuthenticatedWorkspace(effectiveCode, frameData, session, true) }]
+      [{ label: "Try again", onClick: () => refreshOwnerWorkspace(normalizedCode, session) }]
     );
   }
 }
 
-function fileToBase64(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = String(reader.result || "");
-      const commaIdx = result.indexOf(",");
-      resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
-    };
-    reader.onerror = () => reject(new Error("Could not read selected file."));
-    reader.readAsDataURL(file);
-  });
-}
-
-function uploadMediaJsonViaXhr({ spaceId, token, payload, onProgress }) {
+function uploadMediaBinaryViaXhr({ frameCode, token, collectionKey, filename, mimeType, file, onProgress }) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", `${WORKER_API_BASE}/api/spaces/${encodeURIComponent(spaceId)}/media`);
+    xhr.open("POST", `${WORKER_API_BASE}/api/frames/${encodeURIComponent(frameCode)}/media`);
     xhr.setRequestHeader("Authorization", `Bearer ${token}`);
-    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.setRequestHeader("Content-Type", mimeType || "application/octet-stream");
+    xhr.setRequestHeader("X-Collection-Key", collectionKey);
+    const safeHeaderName = String(filename || "upload").replace(/[^\x20-\x7E]/g, "_").replace(/["\r\n]/g, "");
+    xhr.setRequestHeader("X-File-Name", safeHeaderName || "upload");
 
     xhr.upload.onprogress = evt => {
       if (evt.lengthComputable && typeof onProgress === "function") {
@@ -3315,7 +3226,7 @@ function uploadMediaJsonViaXhr({ spaceId, token, payload, onProgress }) {
     };
 
     xhr.onerror = () => reject(new Error("Network error while uploading. Please check your connection."));
-    xhr.send(JSON.stringify(payload));
+    xhr.send(file);
   });
 }
 
@@ -3374,6 +3285,316 @@ async function optimizeImageFile(file) {
   }
 }
 
+function openAddCollectionModal(frameCode, session) {
+  $("modalTitle").textContent = "Add Collection";
+  const body = $("modalBody");
+  body.innerHTML = "";
+
+  const field = document.createElement("label");
+  field.className = "field";
+  const span = document.createElement("span");
+  span.textContent = "Collection title";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = "e.g. Summer Trips";
+  input.maxLength = 80;
+  field.append(span, input);
+
+  const errEl = document.createElement("p");
+  errEl.className = "form-error hidden";
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const cancelBtn = document.createElement("button");
+  cancelBtn.type = "button";
+  cancelBtn.className = "btn mutedbtn";
+  cancelBtn.textContent = "Cancel";
+  cancelBtn.addEventListener("click", closeModal);
+
+  const saveBtn = document.createElement("button");
+  saveBtn.type = "button";
+  saveBtn.className = "btn primary";
+  saveBtn.textContent = "Create Collection";
+  saveBtn.addEventListener("click", async () => {
+    const title = input.value.trim();
+    if (!title) {
+      errEl.textContent = "Enter a collection title.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+    saveBtn.disabled = true;
+    errEl.classList.add("hidden");
+    try {
+      await apiRequest(`/api/frames/${encodeURIComponent(frameCode)}/collections`, {
+        method: "POST",
+        token: session.token,
+        json: { title }
+      });
+      closeModal();
+      await refreshOwnerWorkspace(frameCode, session);
+    } catch (err) {
+      if (handleProtectedAuthError(err, frameCode)) return;
+      saveBtn.disabled = false;
+      errEl.textContent = err.message || "Could not create collection.";
+      errEl.classList.remove("hidden");
+    }
+  });
+
+  actions.append(cancelBtn, saveBtn);
+  body.append(field, errEl, actions);
+  $("modal").classList.remove("hidden");
+  if (input.focus) setTimeout(() => input.focus(), 40);
+}
+
+function openEditCollectionTitleModal(frameCode, session, col) {
+  $("modalTitle").textContent = "Edit Collection Title";
+  const body = $("modalBody");
+  body.innerHTML = "";
+
+  const field = document.createElement("label");
+  field.className = "field";
+  const span = document.createElement("span");
+  span.textContent = "Collection title";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.value = col.name || "";
+  input.maxLength = 80;
+  field.append(span, input);
+
+  const errEl = document.createElement("p");
+  errEl.className = "form-error hidden";
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const cancelBtn = document.createElement("button");
+  cancelBtn.type = "button";
+  cancelBtn.className = "btn mutedbtn";
+  cancelBtn.textContent = "Cancel";
+  cancelBtn.addEventListener("click", closeModal);
+
+  const saveBtn = document.createElement("button");
+  saveBtn.type = "button";
+  saveBtn.className = "btn primary";
+  saveBtn.textContent = "Save";
+  saveBtn.addEventListener("click", async () => {
+    const newTitle = input.value.trim();
+    if (!newTitle) {
+      errEl.textContent = "Title cannot be empty.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+    saveBtn.disabled = true;
+    errEl.classList.add("hidden");
+    try {
+      await apiRequest(`/api/collections/${encodeURIComponent(col.id)}`, {
+        method: "PUT",
+        token: session.token,
+        json: {
+          title: newTitle,
+          description: col.description || ""
+        }
+      });
+      closeModal();
+      await refreshOwnerWorkspace(frameCode, session);
+    } catch (err) {
+      if (handleProtectedAuthError(err, frameCode)) return;
+      saveBtn.disabled = false;
+      errEl.textContent = err.message || "Could not update collection title.";
+      errEl.classList.remove("hidden");
+    }
+  });
+
+  actions.append(cancelBtn, saveBtn);
+  body.append(field, errEl, actions);
+  $("modal").classList.remove("hidden");
+  if (input.focus) setTimeout(() => input.focus(), 40);
+}
+
+function openChooseCoverModal(frameCode, session, col) {
+  const photos = (col.media || []).filter(m => m.kind === "image" && m.src);
+  $("modalTitle").textContent = "Choose Cover";
+  const body = $("modalBody");
+  body.innerHTML = "";
+
+  const copy = document.createElement("p");
+  copy.className = "modal-copy";
+  copy.textContent = `Select a photograph from "${col.name}" to use as the collection cover.`;
+
+  const grid = document.createElement("div");
+  grid.className = "cover-picker-grid";
+  let selectedPhoto = photos.find(p => p.src === col.cover || (col.coverMediaId && p.id === col.coverMediaId)) || photos[0] || null;
+
+  const optionBtns = [];
+  photos.forEach(photo => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `cover-picker-option${selectedPhoto && photo.id === selectedPhoto.id ? " selected" : ""}`;
+    const img = document.createElement("img");
+    img.src = photo.src;
+    img.alt = photo.title || "Photograph";
+    btn.append(img);
+    btn.addEventListener("click", () => {
+      selectedPhoto = photo;
+      optionBtns.forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    });
+    optionBtns.push(btn);
+    grid.append(btn);
+  });
+
+  const errEl = document.createElement("p");
+  errEl.className = "form-error hidden";
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const cancelBtn = document.createElement("button");
+  cancelBtn.type = "button";
+  cancelBtn.className = "btn mutedbtn";
+  cancelBtn.textContent = "Cancel";
+  cancelBtn.addEventListener("click", closeModal);
+
+  const saveBtn = document.createElement("button");
+  saveBtn.type = "button";
+  saveBtn.className = "btn primary";
+  saveBtn.textContent = "Use as Cover";
+  saveBtn.addEventListener("click", async () => {
+    if (!selectedPhoto) return;
+    saveBtn.disabled = true;
+    errEl.classList.add("hidden");
+    try {
+      await apiRequest(`/api/collections/${encodeURIComponent(col.id)}`, {
+        method: "PUT",
+        token: session.token,
+        json: {
+          title: col.name,
+          description: col.description || "",
+          coverMediaId: selectedPhoto.id,
+          coverUrl: selectedPhoto.src
+        }
+      });
+      closeModal();
+      await refreshOwnerWorkspace(frameCode, session);
+    } catch (err) {
+      if (handleProtectedAuthError(err, frameCode)) return;
+      saveBtn.disabled = false;
+      errEl.textContent = err.message || "Could not update cover photograph.";
+      errEl.classList.remove("hidden");
+    }
+  });
+
+  actions.append(cancelBtn, saveBtn);
+  body.append(copy, grid, errEl, actions);
+  $("modal").classList.remove("hidden");
+}
+
+function openEditMemoryTitleModal(frameCode, session, item) {
+  $("modalTitle").textContent = "Edit Title";
+  const body = $("modalBody");
+  body.innerHTML = "";
+
+  const field = document.createElement("label");
+  field.className = "field";
+  const span = document.createElement("span");
+  span.textContent = "Memory title";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.value = item.title || "";
+  input.maxLength = 120;
+  field.append(span, input);
+
+  const errEl = document.createElement("p");
+  errEl.className = "form-error hidden";
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const cancelBtn = document.createElement("button");
+  cancelBtn.type = "button";
+  cancelBtn.className = "btn mutedbtn";
+  cancelBtn.textContent = "Cancel";
+  cancelBtn.addEventListener("click", closeModal);
+
+  const saveBtn = document.createElement("button");
+  saveBtn.type = "button";
+  saveBtn.className = "btn primary";
+  saveBtn.textContent = "Save";
+  saveBtn.addEventListener("click", async () => {
+    const newTitle = input.value.trim();
+    if (!newTitle) {
+      errEl.textContent = "Title cannot be empty.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+    saveBtn.disabled = true;
+    errEl.classList.add("hidden");
+    try {
+      await apiRequest(`/api/media/${encodeURIComponent(item.id)}`, {
+        method: "PUT",
+        token: session.token,
+        json: { title: newTitle }
+      });
+      closeModal();
+      await refreshOwnerWorkspace(frameCode, session);
+    } catch (err) {
+      if (handleProtectedAuthError(err, frameCode)) return;
+      saveBtn.disabled = false;
+      errEl.textContent = err.message || "Could not update memory title.";
+      errEl.classList.remove("hidden");
+    }
+  });
+
+  actions.append(cancelBtn, saveBtn);
+  body.append(field, errEl, actions);
+  $("modal").classList.remove("hidden");
+  if (input.focus) setTimeout(() => input.focus(), 40);
+}
+
+function openDeleteHeroModal(frameCode, session) {
+  $("modalTitle").textContent = "Remove Hero Photo";
+  const body = $("modalBody");
+  body.innerHTML = "";
+
+  const copy = document.createElement("p");
+  copy.className = "modal-copy";
+  copy.textContent = "Permanently remove the main hero photograph from this frame?";
+
+  const errEl = document.createElement("p");
+  errEl.className = "form-error hidden";
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const cancelBtn = document.createElement("button");
+  cancelBtn.type = "button";
+  cancelBtn.className = "btn mutedbtn";
+  cancelBtn.textContent = "Cancel";
+  cancelBtn.addEventListener("click", closeModal);
+
+  const confirmBtn = document.createElement("button");
+  confirmBtn.type = "button";
+  confirmBtn.className = "btn dangerbtn";
+  confirmBtn.textContent = "Remove Photo";
+  confirmBtn.addEventListener("click", async () => {
+    confirmBtn.disabled = true;
+    errEl.classList.add("hidden");
+    try {
+      await apiRequest(`/api/frames/${encodeURIComponent(frameCode)}/hero`, {
+        method: "DELETE",
+        token: session.token
+      });
+      closeModal();
+      await refreshOwnerWorkspace(frameCode, session);
+    } catch (err) {
+      if (handleProtectedAuthError(err, frameCode)) return;
+      confirmBtn.disabled = false;
+      errEl.textContent = err.message || "Could not remove hero photograph.";
+      errEl.classList.remove("hidden");
+    }
+  });
+
+  actions.append(cancelBtn, confirmBtn);
+  body.append(copy, errEl, actions);
+  $("modal").classList.remove("hidden");
+}
+
 function openDeleteMemoryModal(frameCode, data, session, item) {
   $("modalTitle").textContent = "Delete memory";
   const body = $("modalBody");
@@ -3381,7 +3602,9 @@ function openDeleteMemoryModal(frameCode, data, session, item) {
 
   const copy = document.createElement("p");
   copy.className = "modal-copy";
-  copy.textContent = `Permanently delete "${item.title || "this memory"}"? This removes it from the frame and frees ${formatBytes(item.sizeBytes)}.`;
+  copy.textContent = item.sizeBytes !== null && item.sizeBytes > 0
+    ? `Permanently delete "${item.title || "this memory"}"? This removes it from the frame and frees ${formatBytes(item.sizeBytes)}.`
+    : `Permanently delete "${item.title || "this memory"}" from this frame?`;
 
   const errEl = document.createElement("p");
   errEl.className = "form-error hidden";
@@ -3402,16 +3625,64 @@ function openDeleteMemoryModal(frameCode, data, session, item) {
     confirmBtn.disabled = true;
     errEl.classList.add("hidden");
     try {
-      await apiRequest(`/api/memories/${encodeURIComponent(item.id)}`, {
+      await apiRequest(`/api/media/${encodeURIComponent(item.id)}`, {
         method: "DELETE",
         token: session.token
       });
       closeModal();
-      await enterAuthenticatedWorkspace(frameCode, data, session, false);
+      await refreshOwnerWorkspace(frameCode, session);
     } catch (err) {
       if (handleProtectedAuthError(err, frameCode)) return;
       confirmBtn.disabled = false;
       errEl.textContent = err.message || "Could not delete memory.";
+      errEl.classList.remove("hidden");
+    }
+  });
+
+  actions.append(cancelBtn, confirmBtn);
+  body.append(copy, errEl, actions);
+  $("modal").classList.remove("hidden");
+}
+
+function openDeleteCollectionModal(frameCode, data, session, col) {
+  $("modalTitle").textContent = "Delete collection";
+  const body = $("modalBody");
+  body.innerHTML = "";
+
+  const copy = document.createElement("p");
+  copy.className = "modal-copy";
+  copy.textContent = `Permanently delete the "${col.name}" collection from this frame? This action cannot be undone.`;
+
+  const errEl = document.createElement("p");
+  errEl.className = "form-error hidden";
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const cancelBtn = document.createElement("button");
+  cancelBtn.type = "button";
+  cancelBtn.className = "btn mutedbtn";
+  cancelBtn.textContent = "Cancel";
+  cancelBtn.addEventListener("click", closeModal);
+
+  const confirmBtn = document.createElement("button");
+  confirmBtn.type = "button";
+  confirmBtn.className = "btn dangerbtn";
+  confirmBtn.textContent = "Delete Collection";
+  confirmBtn.addEventListener("click", async () => {
+    confirmBtn.disabled = true;
+    errEl.classList.add("hidden");
+    try {
+      await apiRequest(`/api/collections/${encodeURIComponent(col.id)}`, {
+        method: "DELETE",
+        token: session.token
+      });
+      closeModal();
+      appState.activeCollectionKey = null;
+      await refreshOwnerWorkspace(frameCode, session);
+    } catch (err) {
+      if (handleProtectedAuthError(err, frameCode)) return;
+      confirmBtn.disabled = false;
+      errEl.textContent = err.message || "Could not delete collection.";
       errEl.classList.remove("hidden");
     }
   });
@@ -3427,14 +3698,19 @@ function openDeleteMemoryModal(frameCode, data, session, item) {
 $("backBtn").addEventListener("click", renderPublicHome);
 $("backToEditBtn").addEventListener("click", () => {
   appState.ownerPreviewMode = false;
-  if (appState.activeCollectionId) {
-    openCollection(appState.activeCollectionId);
+  if (appState.activeCollectionKey) {
+    openCollection(appState.activeCollectionKey);
   } else {
     renderPublicHome();
   }
 });
-$("orderMemoryBtn").addEventListener("click", openOrderMemoryModal);
 $("modal").addEventListener("click", e => { if (e.target === $("modal")) closeModal(); });
+
+document.addEventListener("click", e => {
+  if (appState.openMenuId && (!e.target || !e.target.closest || !e.target.closest(".card-menu-anchor"))) {
+    closeAllCardMenus();
+  }
+});
 
 document.addEventListener("keydown", e => {
   if (!$("lightbox").classList.contains("hidden")) {
@@ -3445,136 +3721,45 @@ document.addEventListener("keydown", e => {
   }
   if (e.key === "Escape" && !$("modal").classList.contains("hidden")) {
     closeModal();
+    return;
+  }
+  if (e.key === "Escape" && appState.openMenuId) {
+    closeAllCardMenus();
   }
 });
 
 function createTemplatePreviewData() {
-  const mkSlot = (id, kind, title, slotLabel, aspect = "4 / 3") => ({
-    id,
-    kind,
-    title,
-    description: "",
-    slotLabel,
-    aspect,
-    src: "",
-    isPreview: true
-  });
-
   return {
     isPreview: true,
     hasRealMemories: false,
-    frame: { id: "", code: "", publicId: "", claimed: false, activated: false, status: "preview" },
+    frame: { code: "", registered: false, ownerId: "", ownerPhone: "", isOwner: null },
     space: {
-      id: "",
-      familyName: "Family Memory Space",
-      tagline: "Photographs, film and voices kept in one quiet place.",
-      occasionTitle: "Selected Archive",
-      description: "Shared moments gathered across time.",
+      title: "Family Memory Space",
+      tagline: "Welcome to our digital gallery.",
+      subtitle: "",
+      description: "",
       featuredPhoto: ""
     },
-    storage: { usedBytes: 0, limitBytes: MAX_STORAGE_BYTES, remainingBytes: MAX_STORAGE_BYTES, totalPhotos: 0 },
-    collections: [
-      {
-        id: "",
-        key: "photographs",
-        slotIndex: 0,
-        persisted: false,
-        mediaKind: "image",
-        name: "Photographs",
-        description: "Still frames and portraits",
-        cover: "",
-        photoCount: 0,
-        videoCount: 0,
-        audioCount: 0,
-        media: [
-          mkSlot("pc1-1", "image", "Portrait Frame", "Photograph", "4 / 5"),
-          mkSlot("pc1-2", "image", "Still Moment", "Photograph", "4 / 3")
-        ],
-        allItems: []
-      },
-      {
-        id: "",
-        key: "films",
-        slotIndex: 1,
-        persisted: false,
-        mediaKind: "video",
-        name: "Films",
-        description: "Moving film memories",
-        cover: "",
-        photoCount: 0,
-        videoCount: 0,
-        audioCount: 0,
-        media: [
-          mkSlot("pc2-1", "video", "Moving Film", "Video", "16 / 10")
-        ],
-        allItems: []
-      },
-      {
-        id: "",
-        key: "voices",
-        slotIndex: 2,
-        persisted: false,
-        mediaKind: "audio",
-        name: "Voices & Sounds",
-        description: "Spoken reflections and atmosphere",
-        cover: "",
-        photoCount: 0,
-        videoCount: 0,
-        audioCount: 0,
-        media: [
-          {
-            id: "pa-c1",
-            kind: "audio",
-            title: "Voice Recording",
-            description: "Spoken reflection",
-            src: "",
-            isPreview: true
-          }
-        ],
-        allItems: []
-      },
-      {
-        id: "",
-        key: "family_moments",
-        slotIndex: 3,
-        persisted: false,
-        mediaKind: "mixed",
-        name: "Family Moments",
-        description: "Shared gatherings and milestones",
-        cover: "",
-        photoCount: 0,
-        videoCount: 0,
-        audioCount: 0,
-        media: [
-          mkSlot("pc4-1", "image", "Family Table", "Photograph", "4 / 3"),
-          mkSlot("pc4-2", "image", "Keepsake Portrait", "Photograph", "4 / 5")
-        ],
-        allItems: []
-      }
-    ],
-    standaloneVisual: [
-      mkSlot("ps-1", "image", "Portrait Study", "Photograph", "4 / 5"),
-      mkSlot("ps-2", "image", "Evening Light", "Photograph", "4 / 3"),
-      mkSlot("ps-3", "video", "Moving Film", "Video", "16 / 10")
-    ],
-    audioMemories: [
-      {
-        id: "pa-1",
-        kind: "audio",
-        title: "Voice Recording",
-        description: "Spoken reflection",
-        src: "",
-        isPreview: true
-      },
-      {
-        id: "pa-2",
-        kind: "audio",
-        title: "Ambient Sound",
-        description: "Captured atmosphere",
-        src: "",
-        isPreview: true
-      }
-    ],
+    storage: null,
+    collections: DEFAULT_COLLECTIONS.map((def, idx) => ({
+      id: "",
+      key: def.key,
+      slotIndex: idx,
+      persisted: false,
+      mediaKind: "mixed",
+      name: def.name,
+      description: "",
+      coverMediaId: "",
+      cover: "",
+      photoCount: 0,
+      videoCount: 0,
+      audioCount: 0,
+      media: [],
+      audioItems: [],
+      allItems: []
+    })),
+    standaloneVisual: [],
+    audioMemories: [],
     allMemories: []
   };
 }
@@ -3584,7 +3769,7 @@ async function bootstrap() {
   appState.route = route;
 
   if (route.mode === "manage") {
-    await loadManageRoute(route.frameCode, route.claimToken);
+    await loadManageRoute(route.frameCode);
     return;
   }
 
@@ -3593,14 +3778,13 @@ async function bootstrap() {
     return;
   }
 
-  // Root route: if claim token or existing session is present, open owner portal; otherwise show template or login
-  const existingSession = getOwnerSession();
-  if (route.claimToken || (existingSession && existingSession.token)) {
-    await loadManageRoute("", route.claimToken);
-    return;
-  }
-
-  await loadManageRoute("", "");
+  // Root route displays the clean public gallery design with no simulated saves or preview warnings.
+  appState.ownerEditMode = false;
+  appState.ownerPreviewMode = false;
+  appState.ownerSession = null;
+  appState.ownerFrameCode = "";
+  appState.publicData = createTemplatePreviewData();
+  renderPublicHome();
 }
 
 bootstrap();
